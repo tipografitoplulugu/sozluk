@@ -717,12 +717,6 @@ select {
   color: var(--muted);
 }
 
-.term-english-tag {
-  font-weight: 500;
-  color: var(--ink);
-  margin-right: 0.35rem;
-}
-
 .term-card-excerpt {
   margin: 0;
   font-size: 0.93rem;
@@ -1210,18 +1204,30 @@ mark.search-hit {
 .term-citation-card {
   max-width: 780px;
   margin: 2.25rem auto 0;
-  padding: 1.2rem 1.35rem;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
+  overflow: hidden;
 }
 
-.term-citation-header {
+.term-citation-summary {
+  list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  padding: 1rem 1.35rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease;
+}
+
+.term-citation-summary::-webkit-details-marker {
+  display: none;
+}
+
+.term-citation-summary:hover {
+  background: var(--surface-subtle);
 }
 
 .term-citation-title {
@@ -1232,6 +1238,29 @@ mark.search-hit {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.term-citation-chevron {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.term-citation-card[open] .term-citation-chevron {
+  transform: rotate(180deg);
+}
+
+.term-citation-body {
+  padding: 1rem 1.35rem 1.2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.term-citation-body .term-action-btn {
+  flex-shrink: 0;
 }
 
 .term-citation-text {
@@ -1530,8 +1559,14 @@ mark.search-hit {
     grid-template-columns: 1fr;
   }
 
-  .term-citation-card {
-    padding: 1rem 1.05rem;
+  .term-citation-summary {
+    padding: 0.9rem 1.05rem;
+  }
+
+  .term-citation-body {
+    padding: 0.9rem 1.05rem 1.05rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .term-citation-text {

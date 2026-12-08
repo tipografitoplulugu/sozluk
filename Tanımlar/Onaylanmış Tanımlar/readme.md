@@ -1,3 +1,0 @@
-# Onaylanmış Tanımlar
-
-Geçici metin.

@@ -1,3 +1,0 @@
-# Taslak Tanımlar
-
-Geçici metin.

@@ -1,3 +1,0 @@
-# Tanımlar
-
-Geçici metin.

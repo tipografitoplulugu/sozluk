@@ -807,7 +807,6 @@ def render_term_page_html(
 
       <article class="term-article">
         <header class="term-article-header">
-          <p class="hero-eyebrow">TERİM · {letter_escaped}</p>
           <h1 class="term-article-title">{term_escaped}</h1>{english_block}
         </header>
 {figures_html}
@@ -816,9 +815,17 @@ def render_term_page_html(
         </div>
       </article>
 
-      <section class="term-citation-card" aria-labelledby="apa-citation-heading">
-        <div class="term-citation-header">
-          <h2 id="apa-citation-heading" class="term-citation-title">APA 7 Alıntısı</h2>
+      <details class="term-citation-card">
+        <summary class="term-citation-summary">
+          <span class="term-citation-title">APA 7 Alıntısı</span>
+          <svg class="term-citation-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <div class="term-citation-body">
+          <p id="apa-citation-text" class="term-citation-text" data-citation-plain="Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=True)}. {term_attr}. Tipografi Sözlüğü içinde. {canonical_url}">
+            Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=False)}. {term_escaped}. <em>Tipografi Sözlüğü</em> içinde. <span class="term-citation-url">{canonical_url}</span>
+          </p>
           <button id="apa-copy-btn" class="term-action-btn" type="button">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -827,10 +834,7 @@ def render_term_page_html(
             <span id="apa-copy-label">Kopyala</span>
           </button>
         </div>
-        <p id="apa-citation-text" class="term-citation-text" data-citation-plain="Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=True)}. {term_attr}. Tipografi Sözlüğü içinde. {canonical_url}">
-          Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=False)}. {term_escaped}. <em>Tipografi Sözlüğü</em> içinde. <span class="term-citation-url">{canonical_url}</span>
-        </p>
-      </section>
+      </details>
 
       <nav class="term-pagination" aria-label="Diğer terimler">
 {prev_html}

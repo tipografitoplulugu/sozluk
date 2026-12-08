@@ -437,7 +437,7 @@
       '      </svg>' +
       '    </button>' +
       '  </div>' +
-      '  <p class="term-english-line"><span class="term-english-tag">İng.</span>' + engHtml + '</p>' +
+      '  <p class="term-english-line">' + engHtml + '</p>' +
       '  <p class="term-card-excerpt">' + excerptHtml + '</p>' +
       '</div>' +
       '<div class="term-card-footer">' +
@@ -464,7 +464,7 @@
       '  <h3 class="term-list-title">' +
       '    <a class="term-list-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
       '  </h3>' +
-      '  <p class="term-list-english">İng. ' + engHtml + '</p>' +
+      '  <p class="term-list-english">' + engHtml + '</p>' +
       '</div>' +
       '<p class="term-list-excerpt">' + excerptHtml + '</p>' +
       '<div class="term-list-meta">' +
