@@ -1207,9 +1207,52 @@ mark.search-hit {
   margin: 0 0 1.1rem;
 }
 
+.term-citation-card {
+  max-width: 780px;
+  margin: 2.25rem auto 0;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.term-citation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.term-citation-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.term-citation-text {
+  margin: 0;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.term-citation-url {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--link);
+}
+
 .term-pagination {
   max-width: 780px;
-  margin: 2.75rem auto 0;
+  margin: 1.5rem auto 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   display: grid;
@@ -1485,6 +1528,16 @@ mark.search-hit {
 
   .term-pagination {
     grid-template-columns: 1fr;
+  }
+
+  .term-citation-card {
+    padding: 1rem 1.05rem;
+  }
+
+  .term-citation-text {
+    padding-left: 0;
+    text-indent: 0;
+    font-size: 0.9rem;
   }
 
   .term-page-next {

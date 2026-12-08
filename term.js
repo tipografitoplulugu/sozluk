@@ -5,8 +5,9 @@
   var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
 
   var themeToggle = document.getElementById('theme-toggle');
-  var copyBtn = document.getElementById('term-copy-btn');
-  var copyLabel = document.getElementById('term-copy-label');
+  var apaCopyBtn = document.getElementById('apa-copy-btn');
+  var apaCopyLabel = document.getElementById('apa-copy-label');
+  var apaCitationEl = document.getElementById('apa-citation-text');
   var liveAnnouncer = document.getElementById('live-announcer');
   var brandHomeLinks = document.querySelectorAll('.brand-logo-link, .brand-name');
 
@@ -56,13 +57,30 @@
     });
   }
 
-  function copyText(text) {
+  function copyCitation(plainText, htmlText) {
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.write === 'function' &&
+      typeof window.ClipboardItem === 'function'
+    ) {
+      try {
+        var item = new window.ClipboardItem({
+          'text/plain': new Blob([plainText], { type: 'text/plain' }),
+          'text/html': new Blob([htmlText], { type: 'text/html' }),
+        });
+        return navigator.clipboard.write([item]).catch(function () {
+          return navigator.clipboard.writeText(plainText).catch(function () {
+            return fallbackCopy(plainText);
+          });
+        });
+      } catch (e) {}
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return fallbackCopy(text);
+      return navigator.clipboard.writeText(plainText).catch(function () {
+        return fallbackCopy(plainText);
       });
     }
-    return fallbackCopy(text);
+    return fallbackCopy(plainText);
   }
 
   syncThemeUi();
@@ -71,16 +89,17 @@
     themeToggle.addEventListener('click', toggleTheme);
   }
 
-  if (copyBtn && copyLabel) {
-    copyBtn.addEventListener('click', function () {
-      var shareUrl = window.location.origin + window.location.pathname;
-      copyText(shareUrl).then(function () {
-        copyBtn.classList.add('is-copied');
-        copyLabel.textContent = 'Kopyalandı';
-        announce('Terim bağlantısı panoya kopyalandı.');
+  if (apaCopyBtn && apaCopyLabel && apaCitationEl) {
+    apaCopyBtn.addEventListener('click', function () {
+      var plain = apaCitationEl.dataset.citationPlain || apaCitationEl.textContent.trim();
+      var html = '<span>' + apaCitationEl.innerHTML.trim() + '</span>';
+      copyCitation(plain, html).then(function () {
+        apaCopyBtn.classList.add('is-copied');
+        apaCopyLabel.textContent = 'Kopyalandı';
+        announce('APA 7 alıntısı panoya kopyalandı.');
         window.setTimeout(function () {
-          copyBtn.classList.remove('is-copied');
-          copyLabel.textContent = 'Bağlantıyı kopyala';
+          apaCopyBtn.classList.remove('is-copied');
+          apaCopyLabel.textContent = 'Kopyala';
         }, 2000);
       });
     });

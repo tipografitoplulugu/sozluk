@@ -200,6 +200,15 @@ def parse_footer_section(footer_text: str) -> str:
     return m.group(1).strip() if m else cleaned
 
 
+def format_apa7_date(last_updated: str) -> str:
+    """Convert a Turkish date like '1 Kasım 2026' into APA 7 format '(2026, 1 Kasım)'."""
+    cleaned = (last_updated or "").strip()
+    m = re.match(r"^(\d{1,2}\s+\S+)\s+(\d{4})$", cleaned)
+    if m:
+        return f"({m.group(2)}, {m.group(1)})"
+    return "(t.y.)"
+
+
 def parse_term_block(block: str) -> dict[str, Any]:
     """Parse a single ### term block into structured verbatim fields and images."""
     lines = block.splitlines()
@@ -587,6 +596,7 @@ def render_term_page_html(
     entry: dict[str, Any],
     prev_entry: dict[str, Any] | None,
     next_entry: dict[str, Any] | None,
+    last_updated: str = "",
 ) -> str:
     """Render a standalone static HTML page for a single dictionary term."""
     term_escaped = html.escape(entry["term"], quote=False)
@@ -793,13 +803,6 @@ def render_term_page_html(
           <span class="nav-sep" aria-hidden="true">/</span>
           <a class="term-letter-link" href="../../?harf={letter_url}">{letter_escaped}</a>
         </nav>
-        <button id="term-copy-btn" class="term-action-btn" type="button">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <span id="term-copy-label">Bağlantıyı kopyala</span>
-        </button>
       </div>
 
       <article class="term-article">
@@ -812,6 +815,22 @@ def render_term_page_html(
 {chr(10).join(body_parts)}
         </div>
       </article>
+
+      <section class="term-citation-card" aria-labelledby="apa-citation-heading">
+        <div class="term-citation-header">
+          <h2 id="apa-citation-heading" class="term-citation-title">APA 7 Alıntısı</h2>
+          <button id="apa-copy-btn" class="term-action-btn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="apa-copy-label">Kopyala</span>
+          </button>
+        </div>
+        <p id="apa-citation-text" class="term-citation-text" data-citation-plain="Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=True)}. {term_attr}. Tipografi Sözlüğü içinde. {canonical_url}">
+          Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=False)}. {term_escaped}. <em>Tipografi Sözlüğü</em> içinde. <span class="term-citation-url">{canonical_url}</span>
+        </p>
+      </section>
 
       <nav class="term-pagination" aria-label="Diğer terimler">
 {prev_html}
@@ -868,7 +887,7 @@ def render_term_page_html(
 """
 
 
-def write_term_pages(target_dir: Path, terms: list[dict[str, Any]]) -> None:
+def write_term_pages(target_dir: Path, terms: list[dict[str, Any]], last_updated: str = "") -> None:
     """Generate all static per-term HTML pages under target_dir/<slug>/index.html."""
     if target_dir.exists():
         shutil.rmtree(target_dir)
@@ -881,12 +900,17 @@ def write_term_pages(target_dir: Path, terms: list[dict[str, Any]]) -> None:
         page_dir = target_dir / entry["slug"]
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(
-            render_term_page_html(entry, prev_entry, next_entry),
+            render_term_page_html(entry, prev_entry, next_entry, last_updated),
             encoding="utf-8",
         )
 
 
-def write_dist_bundle(dist_dir: Path, data_json_path: Path, terms: list[dict[str, Any]]) -> None:
+def write_dist_bundle(
+    dist_dir: Path,
+    data_json_path: Path,
+    terms: list[dict[str, Any]],
+    last_updated: str = "",
+) -> None:
     """Create a self-contained static bundle in dist/ for GitHub Pages."""
     if dist_dir.exists():
         shutil.rmtree(dist_dir)
@@ -906,7 +930,7 @@ def write_dist_bundle(dist_dir: Path, data_json_path: Path, terms: list[dict[str
     dist_data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
-    write_term_pages(dist_dir / "terim", terms)
+    write_term_pages(dist_dir / "terim", terms, last_updated)
 
 
 def main() -> int:
@@ -934,7 +958,8 @@ def main() -> int:
 
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
     DATA_JSON.write_text(rendered_json, encoding="utf-8")
-    write_term_pages(TERIM_DIR, payload["terms"])
+    last_updated = payload["meta"].get("lastUpdated", "")
+    write_term_pages(TERIM_DIR, payload["terms"], last_updated)
     print(
         f"BUILT data/sozluk.json + {stats['terms']} term pages: {stats['images']} illustrated, "
         f"{stats['notes']} notes, {stats['multiSense']} multi-sense, {stats['examples']} examples, "
@@ -943,7 +968,7 @@ def main() -> int:
 
     if args.out:
         out_dir = args.out if args.out.is_absolute() else (ROOT_DIR / args.out)
-        write_dist_bundle(out_dir, DATA_JSON, payload["terms"])
+        write_dist_bundle(out_dir, DATA_JSON, payload["terms"], last_updated)
         print(f"BUNDLED static site to {out_dir}")
 
     return 0
