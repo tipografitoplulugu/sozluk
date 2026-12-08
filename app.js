@@ -12,7 +12,6 @@
     terms: [],
     bySlug: new Map(),
     query: '',
-    filter: 'all',
     letter: null,
     sort: 'az',
     view: 'card',
@@ -31,10 +30,6 @@
     searchWrap: document.querySelector('.toolbar-search'),
     searchInput: document.getElementById('search-input'),
     searchClear: document.getElementById('search-clear'),
-    filterButtons: Array.from(document.querySelectorAll('.seg-btn[data-filter]')),
-    countAll: document.getElementById('count-all'),
-    countNotes: document.getElementById('count-notes'),
-    countMulti: document.getElementById('count-multi'),
     sortSelect: document.getElementById('sort-select'),
     viewButtons: Array.from(document.querySelectorAll('.view-btn[data-view]')),
     alphabetBar: document.getElementById('alphabet-bar'),
@@ -290,8 +285,6 @@
     var tokensEn = rawQuery ? normalizeEn(rawQuery).split(/\s+/).filter(Boolean) : [];
 
     var filtered = state.terms.filter(function (entry) {
-      if (state.filter === 'notes' && !entry.hasNote) return false;
-      if (state.filter === 'multi' && !entry.hasMultipleSenses) return false;
       if (state.letter && entry.letter !== state.letter) return false;
 
       if (tokensTr.length > 0) {
@@ -324,7 +317,7 @@
 
   function updateStatusBar() {
     var count = state.filteredTerms.length;
-    var hasActiveControl = Boolean(state.query.trim() || state.filter !== 'all' || state.letter);
+    var hasActiveControl = Boolean(state.query.trim() || state.letter);
     els.resetFiltersBtn.hidden = !hasActiveControl;
 
     var parts = [];
@@ -333,11 +326,6 @@
     }
     if (state.letter) {
       parts.push(escapeHtml(state.letter) + ' harfi');
-    }
-    if (state.filter === 'notes') {
-      parts.push('detay notlu');
-    } else if (state.filter === 'multi') {
-      parts.push('çoklu anlamlı');
     }
 
     if (parts.length === 0) {
@@ -672,17 +660,10 @@
   /* Filter reset */
   function resetAllControls() {
     state.query = '';
-    state.filter = 'all';
     state.letter = null;
     els.searchInput.value = '';
     els.searchClear.hidden = true;
     els.searchWrap.classList.remove('has-query');
-
-    els.filterButtons.forEach(function (btn) {
-      var active = btn.dataset.filter === 'all';
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
 
     syncAlphabetBarSelection();
     renderTerms();
@@ -726,20 +707,6 @@
       els.searchWrap.classList.remove('has-query');
       els.searchInput.focus();
       renderTerms();
-    });
-
-    els.filterButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var nextFilter = btn.dataset.filter;
-        if (!nextFilter || nextFilter === state.filter) return;
-        state.filter = nextFilter;
-        els.filterButtons.forEach(function (b) {
-          var active = b.dataset.filter === nextFilter;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        renderTerms();
-      });
     });
 
     els.sortSelect.addEventListener('change', function () {
@@ -910,10 +877,6 @@
         if (state.meta.lastUpdated) {
           els.heroUpdatedAt.textContent = 'Son güncelleme: ' + state.meta.lastUpdated;
         }
-
-        els.countAll.textContent = String(state.meta.termCount || state.terms.length);
-        els.countNotes.textContent = String(state.meta.noteCount || 0);
-        els.countMulti.textContent = String(state.meta.multiSenseCount || 0);
 
         renderAlphabetBar();
         renderTerms();
