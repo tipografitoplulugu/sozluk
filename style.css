@@ -591,13 +591,6 @@ select {
   color: var(--ink);
 }
 
-.letter-section-count {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-}
-
 /* Card View */
 .dictionary-grid {
   display: grid;
@@ -710,35 +703,10 @@ select {
 .term-card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
-}
-
-.term-badges {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.term-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
-  padding: 0.16rem 0.46rem;
-  border-radius: 5px;
-  background: var(--surface-subtle);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  white-space: nowrap;
-}
-
-.term-badge-accent {
-  background: var(--accent-soft);
-  color: var(--accent-soft-ink);
-  border-color: transparent;
 }
 
 .term-card-cta {
@@ -757,7 +725,7 @@ select {
 .term-list-row {
   position: relative;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 168px;
+  grid-template-columns: 280px minmax(0, 1fr) 36px;
   align-items: baseline;
   gap: 0.85rem 1.5rem;
   padding: 0.95rem 0.85rem;
@@ -1450,7 +1418,7 @@ mark.search-hit {
 
 @media (max-width: 960px) {
   .term-list-row {
-    grid-template-columns: 220px minmax(0, 1fr) 140px;
+    grid-template-columns: 220px minmax(0, 1fr) 36px;
     gap: 0.75rem 1rem;
   }
 }

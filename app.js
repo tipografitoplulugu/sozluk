@@ -396,17 +396,6 @@
     return result;
   }
 
-  function buildBadgesHtml(entry) {
-    var html = '';
-    if (entry.hasMultipleSenses) {
-      html += '<span class="term-badge term-badge-accent">' + entry.senses.length + ' anlam</span>';
-    }
-    if (entry.hasExamples) {
-      html += '<span class="term-badge">Örnek</span>';
-    }
-    return html;
-  }
-
   function createCardElement(entry, query) {
     var card = document.createElement('article');
     card.className = 'term-card';
@@ -416,7 +405,6 @@
     var titleHtml = highlightPlainText(entry.term, query);
     var engHtml = highlightPlainText(entry.englishRaw, query);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
-    var badgesHtml = buildBadgesHtml(entry);
 
     card.innerHTML =
       '<div class="term-card-top">' +
@@ -435,7 +423,6 @@
       '  <p class="term-card-excerpt">' + excerptHtml + '</p>' +
       '</div>' +
       '<div class="term-card-footer">' +
-      '  <div class="term-badges">' + badgesHtml + '</div>' +
       '  <span class="term-card-cta" aria-hidden="true">Detay →</span>' +
       '</div>';
 
@@ -451,7 +438,6 @@
     var titleHtml = highlightPlainText(entry.term, query);
     var engHtml = highlightPlainText(entry.englishRaw, query);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
-    var badgesHtml = buildBadgesHtml(entry);
 
     row.innerHTML =
       '<div class="term-list-main">' +
@@ -462,7 +448,6 @@
       '</div>' +
       '<p class="term-list-excerpt">' + excerptHtml + '</p>' +
       '<div class="term-list-meta">' +
-      (badgesHtml ? '<div class="term-badges">' + badgesHtml + '</div>' : '') +
       '  <span class="term-list-arrow" aria-hidden="true">→</span>' +
       '</div>';
 
@@ -506,8 +491,7 @@
         var header = document.createElement('div');
         header.className = 'letter-section-header';
         header.innerHTML =
-          '<h2 class="letter-section-heading">' + escapeHtml(group.letter) + '</h2>' +
-          '<span class="letter-section-count">' + group.items.length + ' TERİM</span>';
+          '<h2 class="letter-section-heading">' + escapeHtml(group.letter) + '</h2>';
         section.appendChild(header);
 
         var container = document.createElement('div');
