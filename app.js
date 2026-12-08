@@ -398,14 +398,8 @@
 
   function buildBadgesHtml(entry) {
     var html = '';
-    if (entry.hasImages) {
-      html += '<span class="term-badge">Görsel</span>';
-    }
     if (entry.hasMultipleSenses) {
       html += '<span class="term-badge term-badge-accent">' + entry.senses.length + ' anlam</span>';
-    }
-    if (entry.hasNote) {
-      html += '<span class="term-badge">☞ Not</span>';
     }
     if (entry.hasExamples) {
       html += '<span class="term-badge">Örnek</span>';

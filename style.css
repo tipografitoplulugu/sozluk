@@ -372,25 +372,6 @@ select {
   appearance: none;
 }
 
-.search-shortcut {
-  position: absolute;
-  right: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1;
-  padding: 0.28rem 0.45rem;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--surface-subtle);
-  color: var(--muted);
-  pointer-events: none;
-}
-
-.toolbar-search:focus-within .search-shortcut,
-.toolbar-search.has-query .search-shortcut {
-  display: none;
-}
-
 .toolbar-search-clear {
   position: absolute;
   right: 0.55rem;
@@ -657,8 +638,8 @@ select {
 .term-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.85rem;
-  line-height: 1.12;
+  font-size: 2.15rem;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -676,8 +657,6 @@ select {
 
 .term-card:hover .term-card-link {
   color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .term-card-copy-btn {
@@ -798,8 +777,8 @@ select {
 .term-list-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.65rem;
-  line-height: 1.15;
+  font-size: 1.95rem;
+  line-height: 1.12;
   color: var(--ink);
 }
 
@@ -817,8 +796,6 @@ select {
 
 .term-list-row:hover .term-list-link {
   color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .term-list-english {
@@ -1121,7 +1098,7 @@ mark.search-hit {
 
 .term-article-title {
   margin: 0;
-  font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+  font-size: clamp(2.65rem, 5.2vw, 4.25rem);
   line-height: 1.06;
   letter-spacing: normal;
   color: var(--ink);
