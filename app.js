@@ -23,8 +23,6 @@
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
     heroLead: document.getElementById('hero-lead'),
-    heroAboutToggle: document.getElementById('hero-about-toggle'),
-    heroAboutPanel: document.getElementById('hero-about-panel'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
     toolbarWrapper: document.getElementById('toolbar-wrapper'),
     searchWrap: document.querySelector('.toolbar-search'),
@@ -673,14 +671,6 @@
   function bindEvents() {
     els.themeToggle.addEventListener('click', toggleTheme);
 
-    if (els.heroAboutToggle) {
-      els.heroAboutToggle.addEventListener('click', function () {
-        var expanded = els.heroAboutToggle.getAttribute('aria-expanded') === 'true';
-        els.heroAboutToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        els.heroAboutPanel.hidden = expanded;
-      });
-    }
-
     els.searchInput.addEventListener('input', function () {
       state.query = els.searchInput.value;
       var hasQuery = state.query.length > 0;
@@ -868,11 +858,6 @@
 
         if (state.meta.lead) {
           els.heroLead.textContent = state.meta.lead;
-        }
-        if (state.meta.description) {
-          els.heroAboutPanel.textContent = state.meta.description;
-        } else {
-          els.heroAboutToggle.hidden = true;
         }
         if (state.meta.lastUpdated) {
           els.heroUpdatedAt.textContent = 'Son güncelleme: ' + state.meta.lastUpdated;
