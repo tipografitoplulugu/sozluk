@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+}
+
 :root {
   --paper: #F7F8F5;
   --surface: #FFFFFF;
@@ -272,6 +280,8 @@ select {
   font-size: clamp(2.35rem, 4.4vw, 3.7rem);
   line-height: 1.05;
   letter-spacing: normal;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 1;
   color: var(--ink);
 }
 
