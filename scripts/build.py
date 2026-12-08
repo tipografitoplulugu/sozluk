@@ -704,7 +704,7 @@ def render_term_page_html(
     prev_html = '<div class="term-pagination-spacer" aria-hidden="true"></div>'
     if prev_entry:
         prev_html = (
-            f'        <a class="term-page-nav term-page-prev" href="../{prev_entry["slug"]}/">\n'
+            f'        <a class="term-page-nav term-page-prev" href="../{prev_entry["slug"]}/" aria-keyshortcuts="ArrowLeft">\n'
             f'          <span class="term-page-nav-label">← Önceki terim</span>\n'
             f'          <span class="term-page-nav-title">{html.escape(prev_entry["term"], quote=False)}</span>\n'
             f'        </a>'
@@ -713,7 +713,7 @@ def render_term_page_html(
     next_html = '<div class="term-pagination-spacer" aria-hidden="true"></div>'
     if next_entry:
         next_html = (
-            f'        <a class="term-page-nav term-page-next" href="../{next_entry["slug"]}/">\n'
+            f'        <a class="term-page-nav term-page-next" href="../{next_entry["slug"]}/" aria-keyshortcuts="ArrowRight">\n'
             f'          <span class="term-page-nav-label">Sonraki terim →</span>\n'
             f'          <span class="term-page-nav-title">{html.escape(next_entry["term"], quote=False)}</span>\n'
             f'        </a>'

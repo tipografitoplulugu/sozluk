@@ -280,9 +280,14 @@ select {
   font-size: clamp(2.35rem, 4.4vw, 3.7rem);
   line-height: 1.05;
   letter-spacing: normal;
-  font-variant-ligatures: common-ligatures discretionary-ligatures;
-  font-feature-settings: "liga" 1, "dlig" 1;
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "liga" 1, "dlig" 0;
   color: var(--ink);
+}
+
+.lig-fi {
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "locl" 0, "liga" 1;
 }
 
 .sozluk-hero-bottom {

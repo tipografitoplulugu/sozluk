@@ -10,6 +10,8 @@
   var apaCitationEl = document.getElementById('apa-citation-text');
   var liveAnnouncer = document.getElementById('live-announcer');
   var brandHomeLinks = document.querySelectorAll('.brand-logo-link, .brand-name');
+  var prevLink = document.querySelector('.term-page-prev');
+  var nextLink = document.querySelector('.term-page-next');
 
   function syncThemeUi() {
     if (!themeToggle) return;
@@ -111,5 +113,22 @@
         sessionStorage.removeItem(NAV_STATE_KEY);
       } catch (e) {}
     });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var active = document.activeElement;
+    if (active) {
+      var tag = active.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable) return;
+    }
+
+    if (e.key === 'ArrowLeft' && prevLink && prevLink.href) {
+      e.preventDefault();
+      window.location.href = prevLink.href;
+    } else if (e.key === 'ArrowRight' && nextLink && nextLink.href) {
+      e.preventDefault();
+      window.location.href = nextLink.href;
+    }
   });
 })();
