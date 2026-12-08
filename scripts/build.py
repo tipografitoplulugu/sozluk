@@ -635,7 +635,7 @@ def render_term_page_html(
             fig_parts.append(
                 f'              <img src="{html.escape(img_src, quote=True)}" '
                 f'alt="{html.escape(img["alt"], quote=True)}"{dims_attr} '
-                f'loading="eager" decoding="async">'
+                f'draggable="false" loading="eager" decoding="async">'
             )
             fig_parts.append("            </div>")
             if img.get("captionHtml"):

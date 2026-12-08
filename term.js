@@ -12,6 +12,7 @@
   var brandHomeLinks = document.querySelectorAll('.brand-logo-link, .brand-name');
   var prevLink = document.querySelector('.term-page-prev');
   var nextLink = document.querySelector('.term-page-next');
+  var figureFrames = document.querySelectorAll('.term-figure-frame');
 
   function syncThemeUi() {
     if (!themeToggle) return;
@@ -112,6 +113,14 @@
       try {
         sessionStorage.removeItem(NAV_STATE_KEY);
       } catch (e) {}
+    });
+  });
+
+  figureFrames.forEach(function (frame) {
+    ['contextmenu', 'dragstart', 'selectstart'].forEach(function (evtName) {
+      frame.addEventListener(evtName, function (e) {
+        e.preventDefault();
+      });
     });
   });
 

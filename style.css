@@ -1116,6 +1116,9 @@ mark.search-hit {
   border-radius: 14px;
   padding: 1.15rem;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 :root[data-theme="dark"] .term-figure-frame {
@@ -1127,6 +1130,11 @@ mark.search-hit {
   width: 100%;
   height: auto;
   border-radius: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .term-figcaption {
