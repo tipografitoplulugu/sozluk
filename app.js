@@ -3,6 +3,7 @@
 
   var VIEW_STORAGE_KEY = 'ttt-sozluk-view';
   var THEME_STORAGE_KEY = 'ttt-sozluk-theme';
+  var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
 
   var trCollator = new Intl.Collator('tr-TR', { sensitivity: 'base', numeric: true });
   var enCollator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -16,12 +17,11 @@
     sort: 'az',
     view: 'card',
     filteredTerms: [],
-    activeSlug: null,
-    lastTriggerEl: null,
   };
 
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
+    brandHomeLinks: Array.from(document.querySelectorAll('.brand-logo-link, .brand-name')),
     heroLead: document.getElementById('hero-lead'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
     toolbarWrapper: document.getElementById('toolbar-wrapper'),
@@ -37,16 +37,6 @@
     emptyState: document.getElementById('empty-state'),
     emptyResetBtn: document.getElementById('empty-reset-btn'),
     errorState: document.getElementById('error-state'),
-    dialog: document.getElementById('term-dialog'),
-    dialogEyebrow: document.getElementById('dialog-term-eyebrow'),
-    dialogTitle: document.getElementById('dialog-term-title'),
-    dialogEnglish: document.getElementById('dialog-term-english'),
-    dialogBody: document.getElementById('dialog-term-body'),
-    dialogCloseBtn: document.getElementById('dialog-close-btn'),
-    dialogCopyBtn: document.getElementById('dialog-copy-btn'),
-    dialogCopyLabel: document.getElementById('dialog-copy-label'),
-    dialogPrevBtn: document.getElementById('dialog-prev-btn'),
-    dialogNextBtn: document.getElementById('dialog-next-btn'),
     backToTopBtn: document.getElementById('back-to-top'),
     liveAnnouncer: document.getElementById('live-announcer'),
   };
@@ -106,16 +96,18 @@
     });
   }
 
-  function buildTermShareUrl(slug) {
-    return window.location.origin + window.location.pathname + '#terim=' + encodeURIComponent(slug);
+  function buildTermHref(slug) {
+    return './terim/' + encodeURIComponent(slug) + '/';
   }
 
-  function extractSlugFromLocation() {
+  function buildTermShareUrl(slug) {
+    return new URL(buildTermHref(slug), window.location.href).href;
+  }
+
+  function extractLegacySlug() {
     var searchParams = new URLSearchParams(window.location.search);
     var querySlug = searchParams.get('terim');
     if (querySlug && state.bySlug.has(querySlug)) {
-      var cleanUrl = window.location.pathname + '#terim=' + encodeURIComponent(querySlug);
-      window.history.replaceState(null, '', cleanUrl);
       return querySlug;
     }
 
@@ -129,16 +121,58 @@
     return state.bySlug.has(raw) ? raw : null;
   }
 
-  function setHashForTerm(slug) {
-    var targetHash = '#terim=' + encodeURIComponent(slug);
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
-    }
+  function saveNavState() {
+    try {
+      sessionStorage.setItem(
+        NAV_STATE_KEY,
+        JSON.stringify({
+          query: state.query,
+          letter: state.letter,
+          sort: state.sort,
+          scrollY: window.scrollY || window.pageYOffset || 0,
+        })
+      );
+    } catch (e) {}
   }
 
-  function clearTermHash() {
-    if (window.location.hash && window.location.hash.indexOf('#terim=') === 0) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  function clearNavState() {
+    try {
+      sessionStorage.removeItem(NAV_STATE_KEY);
+    } catch (e) {}
+  }
+
+  function restoreNavState() {
+    var params = new URLSearchParams(window.location.search);
+    var harfParam = params.get('harf');
+    if (harfParam) {
+      var upper = harfParam.trim().toLocaleUpperCase('tr-TR');
+      if (state.meta && Array.isArray(state.meta.alphabet) && state.meta.alphabet.indexOf(upper) !== -1) {
+        state.letter = upper;
+      }
+      clearNavState();
+      return null;
+    }
+
+    try {
+      var raw = sessionStorage.getItem(NAV_STATE_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      if (typeof saved.query === 'string' && saved.query) {
+        state.query = saved.query;
+        els.searchInput.value = saved.query;
+        els.searchClear.hidden = false;
+        els.searchWrap.classList.add('has-query');
+      }
+      if (typeof saved.letter === 'string' && saved.letter) {
+        state.letter = saved.letter;
+      }
+      if (saved.sort === 'az' || saved.sort === 'za' || saved.sort === 'en-az') {
+        state.sort = saved.sort;
+        els.sortSelect.value = saved.sort;
+      }
+      return typeof saved.scrollY === 'number' ? saved.scrollY : null;
+    } catch (e) {
+      return null;
     }
   }
 
@@ -364,6 +398,9 @@
 
   function buildBadgesHtml(entry) {
     var html = '';
+    if (entry.hasImages) {
+      html += '<span class="term-badge">Görsel</span>';
+    }
     if (entry.hasMultipleSenses) {
       html += '<span class="term-badge term-badge-accent">' + entry.senses.length + ' anlam</span>';
     }
@@ -381,6 +418,7 @@
     card.className = 'term-card';
     card.dataset.slug = entry.slug;
 
+    var href = buildTermHref(entry.slug);
     var titleHtml = highlightPlainText(entry.term, query);
     var engHtml = highlightPlainText(entry.englishRaw, query);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
@@ -390,7 +428,7 @@
       '<div class="term-card-top">' +
       '  <div class="term-card-header">' +
       '    <h3 class="term-card-title">' +
-      '      <a class="term-card-link" href="#terim=' + encodeURIComponent(entry.slug) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
+      '      <a class="term-card-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
       '    </h3>' +
       '    <button class="term-card-copy-btn" type="button" data-copy-slug="' + escapeHtml(entry.slug) + '" aria-label="' + escapeHtml(entry.term) + ' bağlantısını kopyala" title="Bağlantıyı kopyala">' +
       '      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -415,6 +453,7 @@
     row.className = 'term-list-row';
     row.dataset.slug = entry.slug;
 
+    var href = buildTermHref(entry.slug);
     var titleHtml = highlightPlainText(entry.term, query);
     var engHtml = highlightPlainText(entry.englishRaw, query);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
@@ -423,7 +462,7 @@
     row.innerHTML =
       '<div class="term-list-main">' +
       '  <h3 class="term-list-title">' +
-      '    <a class="term-list-link" href="#terim=' + encodeURIComponent(entry.slug) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
+      '    <a class="term-list-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
       '  </h3>' +
       '  <p class="term-list-english">İng. ' + engHtml + '</p>' +
       '</div>' +
@@ -509,152 +548,6 @@
     els.dictionaryRoot.appendChild(frag);
   }
 
-  /* Term Detail Dialog */
-  function renderDialogContent(entry) {
-    els.dialogEyebrow.textContent = 'TERİM · ' + entry.letter;
-    els.dialogTitle.textContent = entry.term;
-
-    var hasTopEnglish = entry.englishRaw && !(entry.senses.length > 0 && entry.senses.some(function (s) { return s.englishRaw; }));
-    if (hasTopEnglish) {
-      els.dialogEnglish.innerHTML = '<strong>İng.</strong> <em>' + escapeHtml(entry.englishRaw) + '</em>';
-      els.dialogEnglish.hidden = false;
-    } else {
-      els.dialogEnglish.hidden = true;
-      els.dialogEnglish.textContent = '';
-    }
-
-    var bodyParts = [];
-
-    entry.paragraphs.forEach(function (p) {
-      bodyParts.push('<p>' + p.html + '</p>');
-    });
-
-    if (entry.senses.length > 0) {
-      bodyParts.push('<ol class="term-senses">');
-      entry.senses.forEach(function (sense) {
-        bodyParts.push('<li class="term-sense-item">');
-        bodyParts.push('<div>' + sense.html + '</div>');
-        if (sense.examples.length > 0 || sense.englishRaw) {
-          bodyParts.push('<div class="term-sense-meta">');
-          sense.examples.forEach(function (ex) {
-            bodyParts.push('<p class="term-sense-example"><strong>Örnek:</strong> ' + ex.html + '</p>');
-          });
-          if (sense.englishRaw) {
-            bodyParts.push('<p class="term-sense-english"><strong>İng.</strong> <em>' + escapeHtml(sense.englishRaw) + '</em></p>');
-          }
-          bodyParts.push('</div>');
-        }
-        bodyParts.push('</li>');
-      });
-      bodyParts.push('</ol>');
-    }
-
-    if (entry.examples.length > 0) {
-      bodyParts.push('<div class="term-examples-box">');
-      bodyParts.push('<p class="term-box-label">Örnek</p>');
-      if (entry.examples.length === 1) {
-        bodyParts.push('<p style="margin:0">' + entry.examples[0].html + '</p>');
-      } else {
-        bodyParts.push('<ul class="term-examples-list">');
-        entry.examples.forEach(function (ex) {
-          bodyParts.push('<li>' + ex.html + '</li>');
-        });
-        bodyParts.push('</ul>');
-      }
-      bodyParts.push('</div>');
-    }
-
-    entry.notes.forEach(function (note) {
-      bodyParts.push('<aside class="term-note-box" aria-label="Açıklama notu">');
-      if (note.hasPointer) {
-        bodyParts.push('<span class="term-note-pointer" aria-hidden="true">☞</span>');
-      }
-      bodyParts.push('<div class="term-note-content"><p>' + note.html + '</p></div>');
-      bodyParts.push('</aside>');
-    });
-
-    if (entry.related && entry.related.length > 0) {
-      bodyParts.push('<section class="term-related-section" aria-label="İlgili terimler">');
-      bodyParts.push('<p class="term-box-label">İlgili terimler</p>');
-      bodyParts.push('<div class="term-related-chips">');
-      entry.related.forEach(function (rel) {
-        bodyParts.push(
-          '<a class="term-related-chip" href="#terim=' + encodeURIComponent(rel.slug) + '" data-term-slug="' + escapeHtml(rel.slug) + '">' +
-          escapeHtml(rel.term) +
-          ' <span aria-hidden="true">→</span></a>'
-        );
-      });
-      bodyParts.push('</div>');
-      bodyParts.push('</section>');
-    }
-
-    els.dialogBody.innerHTML = bodyParts.join('');
-    els.dialogBody.scrollTop = 0;
-
-    // Reset copy feedback
-    els.dialogCopyBtn.classList.remove('is-copied');
-    els.dialogCopyLabel.textContent = 'Bağlantıyı kopyala';
-
-    // Update prev / next buttons
-    var navPool = state.filteredTerms.some(function (t) { return t.slug === entry.slug; })
-      ? state.filteredTerms
-      : state.terms;
-    var idx = navPool.findIndex(function (t) { return t.slug === entry.slug; });
-
-    var prevEntry = idx > 0 ? navPool[idx - 1] : null;
-    var nextEntry = idx !== -1 && idx < navPool.length - 1 ? navPool[idx + 1] : null;
-
-    els.dialogPrevBtn.disabled = !prevEntry;
-    els.dialogPrevBtn.dataset.slug = prevEntry ? prevEntry.slug : '';
-    els.dialogPrevBtn.title = prevEntry ? prevEntry.term : '';
-
-    els.dialogNextBtn.disabled = !nextEntry;
-    els.dialogNextBtn.dataset.slug = nextEntry ? nextEntry.slug : '';
-    els.dialogNextBtn.title = nextEntry ? nextEntry.term : '';
-  }
-
-  function openTermBySlug(slug, options) {
-    var entry = state.bySlug.get(slug);
-    if (!entry) return;
-
-    var opts = options || {};
-    if (opts.triggerEl) {
-      state.lastTriggerEl = opts.triggerEl;
-    }
-
-    state.activeSlug = slug;
-    renderDialogContent(entry);
-
-    if (opts.pushHash !== false) {
-      setHashForTerm(slug);
-    }
-
-    if (!els.dialog.open) {
-      if (typeof els.dialog.showModal === 'function') {
-        els.dialog.showModal();
-      } else {
-        els.dialog.setAttribute('open', '');
-      }
-    }
-  }
-
-  function closeDialog(options) {
-    var opts = options || {};
-    state.activeSlug = null;
-    if (els.dialog.open) {
-      els.dialog.close();
-    } else {
-      els.dialog.removeAttribute('open');
-    }
-    if (opts.clearHash !== false) {
-      clearTermHash();
-    }
-    if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === 'function') {
-      state.lastTriggerEl.focus({ preventScroll: true });
-      state.lastTriggerEl = null;
-    }
-  }
-
   /* Filter reset */
   function resetAllControls() {
     state.query = '';
@@ -663,6 +556,7 @@
     els.searchClear.hidden = true;
     els.searchWrap.classList.remove('has-query');
 
+    clearNavState();
     syncAlphabetBarSelection();
     renderTerms();
   }
@@ -670,6 +564,10 @@
   /* Event bindings */
   function bindEvents() {
     els.themeToggle.addEventListener('click', toggleTheme);
+
+    els.brandHomeLinks.forEach(function (link) {
+      link.addEventListener('click', clearNavState);
+    });
 
     els.searchInput.addEventListener('input', function () {
       state.query = els.searchInput.value;
@@ -722,7 +620,7 @@
     els.resetFiltersBtn.addEventListener('click', resetAllControls);
     els.emptyResetBtn.addEventListener('click', resetAllControls);
 
-    // Delegate clicks on cards, list rows, and inline copy buttons
+    // Delegate inline copy button & save navigation state before leaving to term page
     els.dictionaryRoot.addEventListener('click', function (e) {
       var copyBtn = e.target.closest('.term-card-copy-btn');
       if (copyBtn) {
@@ -742,73 +640,13 @@
 
       var link = e.target.closest('[data-term-slug]');
       if (link) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        openTermBySlug(link.dataset.termSlug, { pushHash: true, triggerEl: link });
-      }
-    });
-
-    // Dialog internal links & controls
-    els.dialogBody.addEventListener('click', function (e) {
-      var link = e.target.closest('[data-term-slug]');
-      if (!link) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      openTermBySlug(link.dataset.termSlug, { pushHash: true });
-    });
-
-    els.dialogCloseBtn.addEventListener('click', function () {
-      closeDialog({ clearHash: true });
-    });
-
-    els.dialog.addEventListener('click', function (e) {
-      if (e.target === els.dialog) {
-        closeDialog({ clearHash: true });
-      }
-    });
-
-    els.dialog.addEventListener('cancel', function (e) {
-      e.preventDefault();
-      closeDialog({ clearHash: true });
-    });
-
-    els.dialogCopyBtn.addEventListener('click', function () {
-      if (!state.activeSlug) return;
-      copyText(buildTermShareUrl(state.activeSlug)).then(function () {
-        els.dialogCopyBtn.classList.add('is-copied');
-        els.dialogCopyLabel.textContent = 'Kopyalandı';
-        announce('Terim bağlantısı panoya kopyalandı.');
-        window.setTimeout(function () {
-          els.dialogCopyBtn.classList.remove('is-copied');
-          els.dialogCopyLabel.textContent = 'Bağlantıyı kopyala';
-        }, 2000);
-      });
-    });
-
-    els.dialogPrevBtn.addEventListener('click', function () {
-      var slug = els.dialogPrevBtn.dataset.slug;
-      if (slug) openTermBySlug(slug, { pushHash: true });
-    });
-
-    els.dialogNextBtn.addEventListener('click', function () {
-      var slug = els.dialogNextBtn.dataset.slug;
-      if (slug) openTermBySlug(slug, { pushHash: true });
-    });
-
-    // Hash navigation (Back/Forward browser buttons or pasted deep link)
-    window.addEventListener('hashchange', function () {
-      var slug = extractSlugFromLocation();
-      if (slug) {
-        openTermBySlug(slug, { pushHash: false });
-      } else if (els.dialog.open) {
-        closeDialog({ clearHash: false });
+        saveNavState();
       }
     });
 
     // Global keyboard shortcut '/' to focus search
     document.addEventListener('keydown', function (e) {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (els.dialog.open) return;
       var activeTag = document.activeElement ? document.activeElement.tagName : '';
       if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
       e.preventDefault();
@@ -856,6 +694,12 @@
           state.bySlug.set(entry.slug, entry);
         });
 
+        var legacySlug = extractLegacySlug();
+        if (legacySlug) {
+          window.location.replace(buildTermHref(legacySlug));
+          return;
+        }
+
         if (state.meta.lead) {
           els.heroLead.textContent = state.meta.lead;
         }
@@ -863,12 +707,14 @@
           els.heroUpdatedAt.textContent = 'Son güncelleme: ' + state.meta.lastUpdated;
         }
 
+        var savedScrollY = restoreNavState();
         renderAlphabetBar();
         renderTerms();
 
-        var initialSlug = extractSlugFromLocation();
-        if (initialSlug) {
-          openTermBySlug(initialSlug, { pushHash: false });
+        if (typeof savedScrollY === 'number' && savedScrollY > 0) {
+          window.requestAnimationFrame(function () {
+            window.scrollTo(0, savedScrollY);
+          });
         }
       })
       .catch(function (err) {

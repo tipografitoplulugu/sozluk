@@ -31,7 +31,10 @@ jobs:
         run: |
           python3 scripts/build.py --out dist
           test -f dist/index.html
+          test -f dist/term.js
           test -f dist/data/sozluk.json
+          test -f dist/terim/bag/index.html
+          test -f dist/terim/yazitipi-font/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

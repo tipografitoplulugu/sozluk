@@ -5,6 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 87,
     "lastUpdated": "1 Kasım 2026",
+    "imageCount": 4,
     "noteCount": 33,
     "multiSenseCount": 8,
     "exampleCount": 2,
@@ -77,6 +78,7 @@
       "slug": "aciklik",
       "letter": "A",
       "summaryText": "Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.",
@@ -96,6 +98,7 @@
       "englishList": [
         "aperture"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -106,6 +109,7 @@
       "slug": "ana-hat",
       "letter": "A",
       "summaryText": "Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.",
@@ -127,6 +131,7 @@
         "midline",
         "x-line"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -137,6 +142,7 @@
       "slug": "asma",
       "letter": "A",
       "summaryText": "Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.",
@@ -150,6 +156,7 @@
       "englishList": [
         "overshoot"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -160,6 +167,7 @@
       "slug": "agirlik",
       "letter": "A",
       "summaryText": "Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlığı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlığı.",
@@ -173,6 +181,7 @@
       "englishList": [
         "weight"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -183,6 +192,7 @@
       "slug": "ayak",
       "letter": "A",
       "summaryText": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
@@ -196,6 +206,7 @@
       "englishList": [
         "foot"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -206,6 +217,7 @@
       "slug": "bacak",
       "letter": "B",
       "summaryText": "Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.",
@@ -219,6 +231,7 @@
       "englishList": [
         "leg"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -229,6 +242,16 @@
       "slug": "bag",
       "letter": "B",
       "summaryText": "Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.",
+      "images": [
+        {
+          "src": "assets/gorseller/bag.png",
+          "alt": "Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ örneği",
+          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
+          "captionText": "© “Tipografik Anatomi”",
+          "width": 700,
+          "height": 354
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.",
@@ -246,6 +269,7 @@
       "englishList": [
         "ligature"
       ],
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -256,6 +280,7 @@
       "slug": "bitis",
       "letter": "B",
       "summaryText": "Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.",
@@ -275,6 +300,7 @@
       "englishList": [
         "finial"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -285,6 +311,7 @@
       "slug": "boyun",
       "letter": "B",
       "summaryText": "Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.",
@@ -298,6 +325,7 @@
       "englishList": [
         "link"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -308,6 +336,7 @@
       "slug": "buyuk-harf",
       "letter": "B",
       "summaryText": "Çoklu harf büyüklükleri kullanılan dillerde harfin büyük hâline verilen ad. Majüskül.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Çoklu harf büyüklükleri kullanılan dillerde harfin büyük hâline verilen ad. Majüskül.",
@@ -322,6 +351,7 @@
         "uppercase",
         "capital letter"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -332,6 +362,7 @@
       "slug": "buyuk-harf-yuksekligi",
       "letter": "B",
       "summaryText": "Taban hattından büyük harf hattına kadar olan dikey mesafe.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Taban hattından büyük harf hattına kadar olan dikey mesafe.",
@@ -345,6 +376,7 @@
       "englishList": [
         "cap height"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -355,6 +387,7 @@
       "slug": "calkanti",
       "letter": "Ç",
       "summaryText": "Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.",
@@ -368,6 +401,7 @@
       "englishList": [
         "swash"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -378,6 +412,7 @@
       "slug": "catal",
       "letter": "Ç",
       "summaryText": "A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.",
+      "images": [],
       "paragraphs": [
         {
           "html": "A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.",
@@ -397,6 +432,7 @@
       "englishList": [
         "crotch"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -407,6 +443,7 @@
       "slug": "cati",
       "letter": "Ç",
       "summaryText": "Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarının hizalandığı, taban hattına paralel hayalî hat. Büyük harf hattı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarının hizalandığı, taban hattına paralel hayalî hat. Büyük harf hattı.",
@@ -418,7 +455,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Yuvarlak biçimli büyük harfler (O, C, S gibi) bu hattı hafifçe aşar (bkz. <a class=\"inline-term-link\" href=\"#terim=asma\" data-term-slug=\"asma\">aşma</a>). Bu hat ile taban hattı arasındaki dikey mesafeye <strong>büyük harf yüksekliği</strong> denir (bkz. <a class=\"inline-term-link\" href=\"#terim=buyuk-harf-yuksekligi\" data-term-slug=\"buyuk-harf-yuksekligi\">büyük harf yüksekliği</a>). Çıkışlar (b, d, h gibi), tasarıma göre bu hattın altında, hizasında ya da üstünde kalabilir.",
+          "html": "Yuvarlak biçimli büyük harfler (O, C, S gibi) bu hattı hafifçe aşar (bkz. <a class=\"inline-term-link\" href=\"../asma/\" data-term-slug=\"asma\">aşma</a>). Bu hat ile taban hattı arasındaki dikey mesafeye <strong>büyük harf yüksekliği</strong> denir (bkz. <a class=\"inline-term-link\" href=\"../buyuk-harf-yuksekligi/\" data-term-slug=\"buyuk-harf-yuksekligi\">büyük harf yüksekliği</a>). Çıkışlar (b, d, h gibi), tasarıma göre bu hattın altında, hizasında ya da üstünde kalabilir.",
           "text": "Yuvarlak biçimli büyük harfler (O, C, S gibi) bu hattı hafifçe aşar (bkz. aşma). Bu hat ile taban hattı arasındaki dikey mesafeye büyük harf yüksekliği denir (bkz. büyük harf yüksekliği). Çıkışlar (b, d, h gibi), tasarıma göre bu hattın altında, hizasında ya da üstünde kalabilir."
         }
       ],
@@ -426,6 +463,7 @@
       "englishList": [
         "capline"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -445,6 +483,7 @@
       "slug": "cikis",
       "letter": "Ç",
       "summaryText": "Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.",
@@ -458,6 +497,7 @@
       "englishList": [
         "ascender"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -468,6 +508,7 @@
       "slug": "cikis-hatti",
       "letter": "Ç",
       "summaryText": "Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.",
@@ -487,6 +528,7 @@
       "englishList": [
         "ascender line"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -497,6 +539,16 @@
       "slug": "cift-katli-yapi",
       "letter": "Ç",
       "summaryText": "Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.",
+      "images": [
+        {
+          "src": "assets/gorseller/cift-katli-yapi.png",
+          "alt": "Tek katlı ve çift katlı a ile g harfleri karşılaştırması",
+          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
+          "captionText": "© “Tipografik Anatomi”",
+          "width": 1200,
+          "height": 600
+        }
+      ],
       "paragraphs": [
         {
           "html": "Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.",
@@ -510,6 +562,7 @@
       "englishList": [
         "double storey"
       ],
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -520,6 +573,7 @@
       "slug": "cizgi",
       "letter": "Ç",
       "summaryText": "Bir karakterin biçimini oluşturan çizgisel öğelerden her biri.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir karakterin biçimini oluşturan çizgisel öğelerden her biri.",
@@ -533,6 +587,7 @@
       "englishList": [
         "stroke"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -543,6 +598,7 @@
       "slug": "damla-terminal",
       "letter": "D",
       "summaryText": "Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.",
@@ -556,6 +612,7 @@
       "englishList": [
         "teardrop terminal"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -566,6 +623,7 @@
       "slug": "degisken-yazitipi",
       "letter": "D",
       "summaryText": "Tek bir dosya üzerinden ağırlık, genişlik, eğim ve optik boyut gibi eksenlerin dinamik olarak değiştirilebildiği yazıtipi biçimi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Tek bir dosya üzerinden ağırlık, genişlik, eğim ve optik boyut gibi eksenlerin dinamik olarak değiştirilebildiği yazıtipi biçimi.",
@@ -580,6 +638,7 @@
         "variable font",
         "OpenType font variations"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -590,6 +649,7 @@
       "slug": "diken",
       "letter": "D",
       "summaryText": "Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.",
@@ -603,6 +663,7 @@
       "englishList": [
         "spur"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -613,6 +674,7 @@
       "slug": "dip",
       "letter": "D",
       "summaryText": "Karakterin alt kısmında iki çizginin birleştiği nokta.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin alt kısmında iki çizginin birleştiği nokta.",
@@ -624,7 +686,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "V ve v harflerinde çizgiler alt kısımda tek bir noktada, W ve w harflerinde ise iki ayrı noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Üst kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. <a class=\"inline-term-link\" href=\"#terim=tepe\" data-term-slug=\"tepe\"><strong>tepe</strong></a> (apex).",
+          "html": "V ve v harflerinde çizgiler alt kısımda tek bir noktada, W ve w harflerinde ise iki ayrı noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Üst kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. <a class=\"inline-term-link\" href=\"../tepe/\" data-term-slug=\"tepe\"><strong>tepe</strong></a> (apex).",
           "text": "V ve v harflerinde çizgiler alt kısımda tek bir noktada, W ve w harflerinde ise iki ayrı noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Üst kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. tepe (apex)."
         }
       ],
@@ -632,6 +694,7 @@
       "englishList": [
         "vertex"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -647,6 +710,7 @@
       "slug": "dirsek",
       "letter": "D",
       "summaryText": "Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.",
@@ -666,6 +730,7 @@
       "englishList": [
         "bracket"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -676,6 +741,7 @@
       "slug": "diyakritik",
       "letter": "D",
       "summaryText": "Telaffuz, ton ve diğer ayırıcı unsurları belirtmek amacıyla bir glife eklenen başka bir glif. Aksan işareti, ayırıcı im.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Telaffuz, ton ve diğer ayırıcı unsurları belirtmek amacıyla bir glife eklenen başka bir glif. Aksan işareti, ayırıcı im.",
@@ -690,6 +756,7 @@
         "diacritic",
         "diacritical mark"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -700,6 +767,7 @@
       "slug": "dizgi",
       "letter": "D",
       "summaryText": "Harf, kelime ve satırların okunabilir metin blokları ve sayfa düzenleri oluşturacak biçimde düzenlenmesi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Harf, kelime ve satırların okunabilir metin blokları ve sayfa düzenleri oluşturacak biçimde düzenlenmesi.",
@@ -713,6 +781,7 @@
       "englishList": [
         "typesetting"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -723,6 +792,7 @@
       "slug": "doseme",
       "letter": "D",
       "summaryText": "Harfler, sözcükler ve satırlar arasındaki boşluğun ayarlanması.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Harfler, sözcükler ve satırlar arasındaki boşluğun ayarlanması.",
@@ -734,7 +804,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından <strong>harf döşemesi</strong> (tracking, letter spacing), <strong>sözcük döşemesi</strong> (word spacing) veya <strong>satır döşemesi</strong> (line spacing, bkz. <a class=\"inline-term-link\" href=\"#terim=satirlama\" data-term-slug=\"satirlama\">satırlama</a>) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"#terim=uyumlama\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
+          "html": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından <strong>harf döşemesi</strong> (tracking, letter spacing), <strong>sözcük döşemesi</strong> (word spacing) veya <strong>satır döşemesi</strong> (line spacing, bkz. <a class=\"inline-term-link\" href=\"../satirlama/\" data-term-slug=\"satirlama\">satırlama</a>) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"../uyumlama/\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
           "text": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından harf döşemesi (tracking, letter spacing), sözcük döşemesi (word spacing) veya satır döşemesi (line spacing, bkz. satırlama) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır."
         }
       ],
@@ -742,6 +812,7 @@
       "englishList": [
         "spacing"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -761,6 +832,7 @@
       "slug": "egik",
       "letter": "E",
       "summaryText": "Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı stili.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı stili.",
@@ -774,6 +846,7 @@
       "englishList": [
         "italic"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -784,6 +857,7 @@
       "slug": "eklem",
       "letter": "E",
       "summaryText": "Çizginin gövdeye bağlandığı yer.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Çizginin gövdeye bağlandığı yer.",
@@ -797,6 +871,7 @@
       "englishList": [
         "joint"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -807,11 +882,12 @@
       "slug": "eksen",
       "letter": "E",
       "summaryText": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya stres açısı denir. (bkz. stres)",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
           "number": 1,
-          "html": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya <strong>stres açısı</strong> denir. (bkz. <a class=\"inline-term-link\" href=\"#terim=stres\" data-term-slug=\"stres\">stres</a>)",
+          "html": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya <strong>stres açısı</strong> denir. (bkz. <a class=\"inline-term-link\" href=\"../stres/\" data-term-slug=\"stres\">stres</a>)",
           "text": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya stres açısı denir. (bkz. stres)",
           "examples": [],
           "english": [],
@@ -832,6 +908,7 @@
       "englishList": [
         "axis"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -847,6 +924,7 @@
       "slug": "eski-bicem-rakamlar",
       "letter": "E",
       "summaryText": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.",
@@ -867,6 +945,7 @@
         "oldstyle figures",
         "oldstyle numerals"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -877,6 +956,7 @@
       "slug": "gaga",
       "letter": "G",
       "summaryText": "Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.",
@@ -890,6 +970,7 @@
       "englishList": [
         "beak"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -900,6 +981,7 @@
       "slug": "genisleme",
       "letter": "G",
       "summaryText": "Bir çizginin sonuna doğru giderek genişlediği kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir çizginin sonuna doğru giderek genişlediği kısım.",
@@ -911,7 +993,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Tersi için bkz. <a class=\"inline-term-link\" href=\"#terim=incelme\" data-term-slug=\"incelme\"><strong>incelme</strong></a> (taper).",
+          "html": "Tersi için bkz. <a class=\"inline-term-link\" href=\"../incelme/\" data-term-slug=\"incelme\"><strong>incelme</strong></a> (taper).",
           "text": "Tersi için bkz. incelme (taper)."
         }
       ],
@@ -919,6 +1001,7 @@
       "englishList": [
         "flare"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -934,6 +1017,7 @@
       "slug": "genislik",
       "letter": "G",
       "summaryText": "Bir karakterin kapladığı toplam yatay alan, karakterin kendisi ile sol ve sağ yan boşluklarının toplamı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir karakterin kapladığı toplam yatay alan, karakterin kendisi ile sol ve sağ yan boşluklarının toplamı.",
@@ -953,6 +1037,7 @@
       "englishList": [
         "width"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -963,6 +1048,7 @@
       "slug": "glif",
       "letter": "G",
       "summaryText": "Bir karakteri veya karakter grubunu temsil eden görsel öğe.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir karakteri veya karakter grubunu temsil eden görsel öğe.",
@@ -982,6 +1068,7 @@
       "englishList": [
         "glyph"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -992,6 +1079,7 @@
       "slug": "govde",
       "letter": "G",
       "summaryText": "Bir karakterin yapısını taşıyan dikey çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir karakterin yapısını taşıyan dikey çizgi.",
@@ -1011,6 +1099,7 @@
       "englishList": [
         "stem"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1021,6 +1110,7 @@
       "slug": "goz",
       "letter": "G",
       "summaryText": "Küçük e harfinin içinde bulunan kapalı oda.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Küçük e harfinin içinde bulunan kapalı oda.",
@@ -1034,6 +1124,7 @@
       "englishList": [
         "eye"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1044,6 +1135,7 @@
       "slug": "harf-dosemesi",
       "letter": "H",
       "summaryText": "Karakterler arasında bulunan boşluğun, fiziksel ya da dijital olarak eşit miktarda artırılması veya azaltılması.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterler arasında bulunan boşluğun, fiziksel ya da dijital olarak eşit miktarda artırılması veya azaltılması.",
@@ -1055,7 +1147,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından <strong>harf döşemesi</strong> (tracking, letter spacing), <strong>sözcük döşemesi</strong> (word spacing) veya <strong>satır döşemesi</strong> (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"#terim=uyumlama\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
+          "html": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından <strong>harf döşemesi</strong> (tracking, letter spacing), <strong>sözcük döşemesi</strong> (word spacing) veya <strong>satır döşemesi</strong> (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"../uyumlama/\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
           "text": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından harf döşemesi (tracking, letter spacing), sözcük döşemesi (word spacing) veya satır döşemesi (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır."
         }
       ],
@@ -1064,6 +1156,7 @@
         "tracking",
         "letter spacing"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1079,6 +1172,7 @@
       "slug": "harfleme",
       "letter": "H",
       "summaryText": "Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş harfler.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş harfler.",
@@ -1092,6 +1186,7 @@
       "englishList": [
         "lettering"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1102,6 +1197,7 @@
       "slug": "incelme",
       "letter": "İ",
       "summaryText": "Bir çizginin sonuna doğru giderek inceldiği kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir çizginin sonuna doğru giderek inceldiği kısım.",
@@ -1115,6 +1211,7 @@
       "englishList": [
         "taper"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1125,6 +1222,7 @@
       "slug": "ilmik",
       "letter": "İ",
       "summaryText": "Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -1151,6 +1249,7 @@
         "loop",
         "lobe"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1161,6 +1260,7 @@
       "slug": "inis",
       "letter": "İ",
       "summaryText": "Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.",
@@ -1174,6 +1274,7 @@
       "englishList": [
         "descender"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1184,6 +1285,7 @@
       "slug": "inis-hatti",
       "letter": "İ",
       "summaryText": "Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.",
@@ -1203,6 +1305,7 @@
       "englishList": [
         "descender line"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1213,6 +1316,7 @@
       "slug": "kanca",
       "letter": "K",
       "summaryText": "Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.",
@@ -1226,6 +1330,7 @@
       "englishList": [
         "hook"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1236,6 +1341,7 @@
       "slug": "karaharf",
       "letter": "K",
       "summaryText": "Ağırlıklı olarak Avrupa’nın kuzeyinde görülen; Bastarda, Fraktur, Quadrata, Rotunda ve Textura gibi çeşitleri olan yazı üslubunun genel adı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Ağırlıklı olarak Avrupa’nın kuzeyinde görülen; Bastarda, Fraktur, Quadrata, Rotunda ve Textura gibi çeşitleri olan yazı üslubunun genel adı.",
@@ -1249,6 +1355,7 @@
       "englishList": [
         "blackletter"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1259,6 +1366,7 @@
       "slug": "karakter",
       "letter": "K",
       "summaryText": "Tekil olarak bir anlam ifade eden, yazıtipinde yer alan harf, rakam, sembol, diyakritik veya noktalama işareti gibi her bir öğe.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Tekil olarak bir anlam ifade eden, yazıtipinde yer alan harf, rakam, sembol, diyakritik veya noktalama işareti gibi her bir öğe.",
@@ -1272,6 +1380,7 @@
       "englishList": [
         "character"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1282,6 +1391,7 @@
       "slug": "karakter-seti",
       "letter": "K",
       "summaryText": "Bir yazıtipinin içerdiği veya desteklediği harf, rakam, noktalama işareti ve diğer sembollerden oluşan karakterler bütünü.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir yazıtipinin içerdiği veya desteklediği harf, rakam, noktalama işareti ve diğer sembollerden oluşan karakterler bütünü.",
@@ -1301,6 +1411,7 @@
       "englishList": [
         "character set"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1311,6 +1422,7 @@
       "slug": "kase",
       "letter": "K",
       "summaryText": "d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.",
@@ -1324,6 +1436,7 @@
       "englishList": [
         "bowl"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1334,6 +1447,7 @@
       "slug": "kemer",
       "letter": "K",
       "summaryText": "İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.",
+      "images": [],
       "paragraphs": [
         {
           "html": "İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.",
@@ -1347,6 +1461,7 @@
       "englishList": [
         "arc"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1357,6 +1472,7 @@
       "slug": "kirpma",
       "letter": "K",
       "summaryText": "Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.",
@@ -1376,6 +1492,7 @@
       "englishList": [
         "ink trap"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1386,6 +1503,7 @@
       "slug": "kisa-buyuk-harfler",
       "letter": "K",
       "summaryText": "Kısaltılmış büyük harfler.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Kısaltılmış büyük harfler.",
@@ -1405,6 +1523,7 @@
       "englishList": [
         "small caps"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1415,6 +1534,7 @@
       "slug": "kol",
       "letter": "K",
       "summaryText": "Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.",
@@ -1434,6 +1554,7 @@
       "englishList": [
         "arm"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1444,6 +1565,7 @@
       "slug": "koyuluk",
       "letter": "K",
       "summaryText": "Harf genişliğini değiştirmeden çizgi kalınlığını artırıp azaltan, böylece metnin tonunu dizgiyi bozmadan ayarlayan değişken yazıtipi ekseni.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Harf genişliğini değiştirmeden çizgi kalınlığını artırıp azaltan, böylece metnin tonunu dizgiyi bozmadan ayarlayan değişken yazıtipi ekseni.",
@@ -1467,6 +1589,7 @@
       "englishList": [
         "grade"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1477,6 +1600,7 @@
       "slug": "kopru",
       "letter": "K",
       "summaryText": "A, H, R, e ve f karakterlerinde bulunan yatay veya eğimli çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "A, H, R, e ve f karakterlerinde bulunan yatay veya eğimli çizgi.",
@@ -1497,6 +1621,7 @@
         "bar",
         "crossbar"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1507,6 +1632,7 @@
       "slug": "kulak",
       "letter": "K",
       "summaryText": "Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.",
@@ -1520,6 +1646,7 @@
       "englishList": [
         "ear"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1530,6 +1657,7 @@
       "slug": "kuyruk",
       "letter": "K",
       "summaryText": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
@@ -1549,6 +1677,7 @@
       "englishList": [
         "tail"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1559,6 +1688,7 @@
       "slug": "kucuk-harf",
       "letter": "K",
       "summaryText": "Çoklu harf büyüklükleri kullanılan dillerde, harfin küçük hâline verilen ad. Minüskül.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Çoklu harf büyüklükleri kullanılan dillerde, harfin küçük hâline verilen ad. Minüskül.",
@@ -1572,6 +1702,7 @@
       "englishList": [
         "lowercase"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1582,6 +1713,7 @@
       "slug": "levha-serif",
       "letter": "L",
       "summaryText": "Serifleri kalın, dikdörtgen ya da kare biçimli olan yazı stili.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Serifleri kalın, dikdörtgen ya da kare biçimli olan yazı stili.",
@@ -1595,6 +1727,7 @@
       "englishList": [
         "slab serif"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1605,6 +1738,7 @@
       "slug": "nokta",
       "letter": "N",
       "summaryText": "Küçük i, j ve büyük İ harfinin üstünde yer alan öge.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Küçük i, j ve büyük İ harfinin üstünde yer alan öge.",
@@ -1619,6 +1753,7 @@
         "tittle",
         "dot"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1629,6 +1764,7 @@
       "slug": "oda",
       "letter": "O",
       "summaryText": "Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).",
+      "images": [],
       "paragraphs": [
         {
           "html": "Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).",
@@ -1642,6 +1778,7 @@
       "englishList": [
         "counter — open & closed"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1652,6 +1789,7 @@
       "slug": "omurga",
       "letter": "O",
       "summaryText": "S harfinde bulunan ana kavisli çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "S harfinde bulunan ana kavisli çizgi.",
@@ -1665,6 +1803,7 @@
       "englishList": [
         "spine"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1675,6 +1814,7 @@
       "slug": "optik-boyut",
       "letter": "O",
       "summaryText": "Bir yazıyüzünün çizim ayrıntılarının ve oranlarının, kullanılacağı punto boyutuna göre uyarlanması. Bu uyarlama sonucunda tasarlanan sürüm.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -1707,6 +1847,7 @@
         "optical size",
         "optical sizing"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1717,6 +1858,7 @@
       "slug": "orta-tire",
       "letter": "O",
       "summaryText": "İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
@@ -1730,6 +1872,7 @@
       "englishList": [
         "en dash"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1740,6 +1883,7 @@
       "slug": "punto",
       "letter": "P",
       "summaryText": "Yazı boyutunu, satırlamayı ve küçük tipografik mesafeleri ölçmek için kullanılan temel tipografik ölçü birimi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Yazı boyutunu, satırlamayı ve küçük tipografik mesafeleri ölçmek için kullanılan temel tipografik ölçü birimi.",
@@ -1753,6 +1897,7 @@
       "englishList": [
         "point"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1763,6 +1908,7 @@
       "slug": "roman",
       "letter": "R",
       "summaryText": "Bir yazıyüzünde karakterlerin dik durduğu temel stil.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -1788,6 +1934,7 @@
       "englishList": [
         "roman"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1798,6 +1945,7 @@
       "slug": "sahte-egik",
       "letter": "S",
       "summaryText": "Dik (roman) biçimlerin eğik konuma getirilip optik olarak düzeltilmesiyle oluşturulan yazı stili.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Dik (roman) biçimlerin eğik konuma getirilip optik olarak düzeltilmesiyle oluşturulan yazı stili.",
@@ -1818,6 +1966,7 @@
         "oblique",
         "slanted"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1828,6 +1977,7 @@
       "slug": "sans-serif",
       "letter": "S",
       "summaryText": "Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.",
@@ -1841,6 +1991,7 @@
       "englishList": [
         "sans serif"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1851,6 +2002,7 @@
       "slug": "satirlama",
       "letter": "S",
       "summaryText": "Bir satırın taban hattı ile altındaki satırın taban hattı arasındaki mesafenin fiziksel ya da dijital olarak ayarlanması. Satır döşemesi.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -1877,6 +2029,7 @@
         "leading",
         "line spacing"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1887,6 +2040,7 @@
       "slug": "serif",
       "letter": "S",
       "summaryText": "Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.",
@@ -1900,6 +2054,7 @@
       "englishList": [
         "serif"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1910,6 +2065,7 @@
       "slug": "sozcuk-dosemesi",
       "letter": "S",
       "summaryText": "Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da dijital olarak artırılması veya azaltılması.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da dijital olarak artırılması veya azaltılması.",
@@ -1929,6 +2085,7 @@
       "englishList": [
         "word spacing"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1939,9 +2096,10 @@
       "slug": "stres",
       "letter": "S",
       "summaryText": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. eksen)",
+      "images": [],
       "paragraphs": [
         {
-          "html": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. <a class=\"inline-term-link\" href=\"#terim=eksen\" data-term-slug=\"eksen\">eksen</a>)",
+          "html": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. <a class=\"inline-term-link\" href=\"../eksen/\" data-term-slug=\"eksen\">eksen</a>)",
           "text": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. eksen)"
         }
       ],
@@ -1958,6 +2116,7 @@
       "englishList": [
         "stress"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1973,6 +2132,7 @@
       "slug": "tasinabilir-yazi",
       "letter": "T",
       "summaryText": "Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğine sahip bağımsız bir parça (kil, ahşap veya metal vb.) üzerine ters (ayna görüntüsü) ve kabartma olarak işlendiği; bu parçaların yan yana dizilerek baskı formunu oluşturduğu ve baskı sonrasında sökülerek yeniden kullanılabildiği basım sistemi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğine sahip bağımsız bir parça (kil, ahşap veya metal vb.) üzerine ters (ayna görüntüsü) ve kabartma olarak işlendiği; bu parçaların yan yana dizilerek baskı formunu oluşturduğu ve baskı sonrasında sökülerek yeniden kullanılabildiği basım sistemi.",
@@ -1986,6 +2146,7 @@
       "englishList": [
         "movable type"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1996,6 +2157,7 @@
       "slug": "tek-katli-yapi",
       "letter": "T",
       "summaryText": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
@@ -2009,6 +2171,7 @@
       "englishList": [
         "single storey"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2019,6 +2182,7 @@
       "slug": "tepe",
       "letter": "T",
       "summaryText": "Karakterin üst kısmında iki çizginin birleştiği nokta.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterin üst kısmında iki çizginin birleştiği nokta.",
@@ -2030,7 +2194,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "A harfinde çizgiler üst kısımda tek bir noktada buluşur. W ve w harflerinde ise ortadaki iki çizgi üstte tek bir noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Alt kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. <a class=\"inline-term-link\" href=\"#terim=dip\" data-term-slug=\"dip\"><strong>dip</strong></a> (vertex).",
+          "html": "A harfinde çizgiler üst kısımda tek bir noktada buluşur. W ve w harflerinde ise ortadaki iki çizgi üstte tek bir noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Alt kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. <a class=\"inline-term-link\" href=\"../dip/\" data-term-slug=\"dip\"><strong>dip</strong></a> (vertex).",
           "text": "A harfinde çizgiler üst kısımda tek bir noktada buluşur. W ve w harflerinde ise ortadaki iki çizgi üstte tek bir noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Alt kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. dip (vertex)."
         }
       ],
@@ -2038,6 +2202,7 @@
       "englishList": [
         "apex"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2053,6 +2218,7 @@
       "slug": "terminal",
       "letter": "T",
       "summaryText": "Serif ile sonlanmayan bir çizginin ucu.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Serif ile sonlanmayan bir çizginin ucu.",
@@ -2066,6 +2232,7 @@
       "englishList": [
         "terminal"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2076,6 +2243,7 @@
       "slug": "ters-egik",
       "letter": "T",
       "summaryText": "Karakterleri sola eğimli olan yazı stili.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Karakterleri sola eğimli olan yazı stili.",
@@ -2090,6 +2258,7 @@
         "backslant",
         "reverse italic"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2100,6 +2269,7 @@
       "slug": "tire",
       "letter": "T",
       "summaryText": "Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.",
@@ -2119,6 +2289,7 @@
       "englishList": [
         "hyphen"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2129,6 +2300,7 @@
       "slug": "top-terminal",
       "letter": "T",
       "summaryText": "Dairesel biçimde sonlanan terminal.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Dairesel biçimde sonlanan terminal.",
@@ -2142,6 +2314,7 @@
       "englishList": [
         "ball terminal"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2152,6 +2325,16 @@
       "slug": "uyumlama",
       "letter": "U",
       "summaryText": "Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.",
+      "images": [
+        {
+          "src": "assets/gorseller/uyumlama.png",
+          "alt": "Uyumlama (kerning) diyagramı: T ve ı karakterleri arası mesafe ayarı",
+          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
+          "captionText": "© “Tipografik Anatomi”",
+          "width": 700,
+          "height": 354
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.",
@@ -2172,6 +2355,7 @@
         "kerning",
         "to kern"
       ],
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2182,6 +2366,7 @@
       "slug": "uzun-tire",
       "letter": "U",
       "summaryText": "Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasını veya bir cümleyi/düşünceyi ayırmak, cümle parçaları arasında bir mola vermek için kullanılan, iki orta tire genişliğindeki yatay çizgi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasını veya bir cümleyi/düşünceyi ayırmak, cümle parçaları arasında bir mola vermek için kullanılan, iki orta tire genişliğindeki yatay çizgi.",
@@ -2195,6 +2380,7 @@
       "englishList": [
         "em dash"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2205,6 +2391,7 @@
       "slug": "x-yuksekligi",
       "letter": "X",
       "summaryText": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
@@ -2218,6 +2405,7 @@
       "englishList": [
         "x-height"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2228,6 +2416,7 @@
       "slug": "yazi",
       "letter": "Y",
       "summaryText": "Taşınabilir yazıyla yapılan basımda harf, rakam ve işaretlerin ters kabartma olarak işlendiği, aynı yüksekliğe sahip her bir parça (kil, ahşap veya metal vb.) ya da bu parçaların topluca adı.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -2251,7 +2440,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Terim, harf formunu taşıyan fiziksel parçayı ve bu formun sayfada ya da ekranda görünen halini birlikte karşılar. Parçaların dizilerek baskıyı oluşturduğu yöntem için bkz. <a class=\"inline-term-link\" href=\"#terim=tasinabilir-yazi\" data-term-slug=\"tasinabilir-yazi\"><strong>Taşınabilir yazı</strong></a>.",
+          "html": "Terim, harf formunu taşıyan fiziksel parçayı ve bu formun sayfada ya da ekranda görünen halini birlikte karşılar. Parçaların dizilerek baskıyı oluşturduğu yöntem için bkz. <a class=\"inline-term-link\" href=\"../tasinabilir-yazi/\" data-term-slug=\"tasinabilir-yazi\"><strong>Taşınabilir yazı</strong></a>.",
           "text": "Terim, harf formunu taşıyan fiziksel parçayı ve bu formun sayfada ya da ekranda görünen halini birlikte karşılar. Parçaların dizilerek baskıyı oluşturduğu yöntem için bkz. Taşınabilir yazı."
         }
       ],
@@ -2259,6 +2448,7 @@
       "englishList": [
         "type"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -2274,6 +2464,7 @@
       "slug": "yazievi",
       "letter": "Y",
       "summaryText": "Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.",
@@ -2293,6 +2484,7 @@
       "englishList": [
         "type foundry"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2303,6 +2495,7 @@
       "slug": "yazi-numunesi",
       "letter": "Y",
       "summaryText": "Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yazıtiplerinin, tek tek karakterlerin sergilenmesi veya sunulması amacıyla hazırlanan basılı veya dijital yayın.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yazıtiplerinin, tek tek karakterlerin sergilenmesi veya sunulması amacıyla hazırlanan basılı veya dijital yayın.",
@@ -2316,6 +2509,7 @@
       "englishList": [
         "type specimen"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2326,6 +2520,16 @@
       "slug": "yazitipi-font",
       "letter": "Y",
       "summaryText": "Taşınabilir Yazıtipi: Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.",
+      "images": [
+        {
+          "src": "assets/gorseller/yazitipi-font.png",
+          "alt": "Yazıyüzü, ağırlık ve yazıtipi ilişkisi diyagramı (Open Sans)",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 700,
+          "height": 361
+        }
+      ],
       "paragraphs": [],
       "senses": [
         {
@@ -2368,6 +2572,7 @@
         "font",
         "computer font"
       ],
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": true,
@@ -2378,6 +2583,7 @@
       "slug": "yaziyuzu",
       "letter": "Y",
       "summaryText": "Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya gelmesiyle oluşan yazıtipi takımı. Yazı ailesi.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya gelmesiyle oluşan yazıtipi takımı. Yazı ailesi.",
@@ -2397,6 +2603,7 @@
         "typeface",
         "type family"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": true,
@@ -2407,6 +2614,7 @@
       "slug": "yuz",
       "letter": "Y",
       "summaryText": "Taşınabilir yazıda mürekkebi taşıyan, kâğıda temas eden ve baskı için yükseltilmiş en üst yüzey.",
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -2438,6 +2646,7 @@
       "englishList": [
         "face"
       ],
+      "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -2448,6 +2657,7 @@
       "slug": "zemin-taban-hatti",
       "letter": "Z",
       "summaryText": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.",
+      "images": [],
       "paragraphs": [
         {
           "html": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.",
@@ -2461,6 +2671,7 @@
       "englishList": [
         "baseline"
       ],
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

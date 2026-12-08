@@ -43,6 +43,9 @@ Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak
 **İng.** *leg*
 
 ### Bağ
+![Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ örneği](assets/gorseller/bag.png)
+*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+
 Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.
 
 Bağlar, **standart** ve **seçmeli** *(discretionary ligatures)* olmak üzere ikiye ayrılır. **Standart bağlar** ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturan karakterlerin (fl, fi, ff, ffl, ffi, ft ve bazen tasarımın yapısına göre Th, TT, fb, fh, fk gibi) oluşturdukları bağlardır. **Seçmeli bağlar** ise st, ct, sp, fs gibi ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturmasalar da yazı tasarımcısının isteğine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır.
@@ -103,6 +106,9 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 **İng.** *ascender line*
 
 ### Çift Katlı Yapı
+![Tek katlı ve çift katlı a ile g harfleri karşılaştırması](assets/gorseller/cift-katli-yapi.png)
+*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+
 Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
 
 **İng.** *double storey*
@@ -461,6 +467,9 @@ Dairesel biçimde sonlanan terminal.
 **İng.** *ball terminal*
 
 ### Uyumlama
+![Uyumlama (kerning) diyagramı: T ve ı karakterleri arası mesafe ayarı](assets/gorseller/uyumlama.png)
+*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+
 Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.
 
 > ☞ Uyumlama ile harf döşemesi birbirine karıştırılmamalıdır. Uyumlama, sadece belirli glif kombinasyonları arasındaki boşluk uyumunun, karakter yapılarına göre fiziksel veya dijital olarak ayarlanması işlemi iken harf döşemesi, her bir glif arasındaki boşluğun, fiziksel ya da dijital olarak ayarlanması işlemidir.
@@ -498,6 +507,8 @@ Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yaz
 **İng.** *type specimen*
 
 ### Yazıtipi (Font)
+![Yazıyüzü, ağırlık ve yazıtipi ilişkisi diyagramı (Open Sans)](assets/gorseller/yazitipi-font.png)
+
 1. **Taşınabilir Yazıtipi:** Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.
    * **Örnek:** Bembo Std, Book, Italic, 14pt. “Dizgi ustası, Baskerville yazıyüzünün bulunduğu yere giderek Baskerville-Kalın-Eğik-12 punto çekmecesini dikkatlice dışarı çıkarttı.”
    * **İng.** *movable type, font*

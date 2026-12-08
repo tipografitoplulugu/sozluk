@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse sozluk.md into data/sozluk.json and optionally bundle static assets to dist/."""
+"""Parse sozluk.md into data/sozluk.json, generate static term pages, and optionally bundle to dist/."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import html
 import json
 import re
 import shutil
+import struct
 import sys
 from pathlib import Path
 from typing import Any
@@ -15,12 +16,18 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SOURCE_MD = ROOT_DIR / "sozluk.md"
 DATA_JSON = ROOT_DIR / "data" / "sozluk.json"
+TERIM_DIR = ROOT_DIR / "terim"
+DIAGRAMS_DIR = ROOT_DIR / "assets" / "gorseller"
+CANONICAL_BASE = "https://tipografitoplulugu.github.io/sozluk"
 
 TURKISH_ALPHABET_BASE = [
     "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ",
     "J", "K", "L", "M", "N", "O", "Ö", "P", "R", "S", "Ş",
     "T", "U", "Ü", "V", "Y", "Z",
 ]
+
+TR_COLLATE_ORDER = " abcçdefgğhıijklmnoöpqrsştuüvwxyz"
+TR_COLLATE_RANK = {ch: idx + 1 for idx, ch in enumerate(TR_COLLATE_ORDER)}
 
 TR_LOWER_MAP = str.maketrans({"İ": "i", "I": "ı"})
 TR_UPPER_MAP = str.maketrans({"i": "İ", "ı": "I", "ç": "Ç", "ğ": "Ğ", "ö": "Ö", "ş": "Ş", "ü": "Ü"})
@@ -35,6 +42,7 @@ TR_SLUG_MAP = str.maketrans({
     "î": "i",
     "û": "u",
 })
+TR_FOLD_ACCENTS = str.maketrans({"â": "a", "î": "i", "û": "u"})
 
 
 def tr_lower(text: str) -> str:
@@ -45,6 +53,20 @@ def tr_lower(text: str) -> str:
 def tr_upper_initial(char: str) -> str:
     """Uppercase a single initial letter according to Turkish locale rules."""
     return char.translate(TR_UPPER_MAP).upper()
+
+
+def tr_sort_key(text: str) -> tuple[list[int], str]:
+    """Generate a Turkish collation sort key matching Intl.Collator('tr-TR', { sensitivity: 'base' })."""
+    folded = tr_lower(text).translate(TR_FOLD_ACCENTS)
+    ranks: list[int] = []
+    for ch in folded:
+        if ch in TR_COLLATE_RANK:
+            ranks.append(TR_COLLATE_RANK[ch])
+        elif ch.isdigit():
+            ranks.append(100 + int(ch))
+        elif ch in ("-", "–", "—"):
+            ranks.append(TR_COLLATE_RANK[" "])
+    return (ranks, folded)
 
 
 def slugify_tr(text: str) -> str:
@@ -106,6 +128,43 @@ def split_english_equivalents(raw: str) -> list[str]:
     return [item.strip() for item in raw.split(",") if item.strip()]
 
 
+def read_png_dimensions(path: Path) -> tuple[int | None, int | None]:
+    """Read width and height from a PNG IHDR chunk without external dependencies."""
+    try:
+        header = path.read_bytes()[:24]
+        if len(header) >= 24 and header[:8] == b"\x89PNG\r\n\x1a\n":
+            width, height = struct.unpack(">II", header[16:24])
+            return int(width), int(height)
+    except OSError:
+        pass
+    return None, None
+
+
+def enrich_image_entry(src: str, alt: str, caption_md: str = "") -> dict[str, Any]:
+    """Build normalized image metadata and validate local files."""
+    is_remote = src.startswith("http://") or src.startswith("https://")
+    width: int | None = None
+    height: int | None = None
+
+    if not is_remote:
+        rel_path = src.lstrip("./")
+        local_path = ROOT_DIR / rel_path
+        if not local_path.exists():
+            raise FileNotFoundError(f"Referenced local image does not exist: {local_path}")
+        if local_path.suffix.lower() == ".png":
+            width, height = read_png_dimensions(local_path)
+        src = rel_path
+
+    return {
+        "src": src,
+        "alt": alt,
+        "captionHtml": inline_md_to_html(caption_md) if caption_md else "",
+        "captionText": strip_markdown_inline(caption_md) if caption_md else "",
+        "width": width,
+        "height": height,
+    }
+
+
 def parse_header_section(header_text: str) -> dict[str, Any]:
     """Parse title, lead, description, and declared term count from the header."""
     lines = [line.strip() for line in header_text.splitlines() if line.strip()]
@@ -142,7 +201,7 @@ def parse_footer_section(footer_text: str) -> str:
 
 
 def parse_term_block(block: str) -> dict[str, Any]:
-    """Parse a single ### term block into structured verbatim fields."""
+    """Parse a single ### term block into structured verbatim fields and images."""
     lines = block.splitlines()
     if not lines or not lines[0].startswith("### "):
         raise ValueError(f"Invalid term block header: {block[:60]!r}")
@@ -151,6 +210,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
     slug = slugify_tr(term)
     letter = tr_upper_initial(term[0])
 
+    images: list[dict[str, Any]] = []
     paragraphs: list[dict[str, str]] = []
     senses: list[dict[str, Any]] = []
     examples: list[dict[str, str]] = []
@@ -168,6 +228,29 @@ def parse_term_block(block: str) -> dict[str, Any]:
 
         if not stripped:
             idx += 1
+            continue
+
+        # Markdown image (![alt](src)) optionally followed by italic caption (*...*)
+        img_match = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", stripped)
+        if img_match:
+            alt = img_match.group(1).strip()
+            src = img_match.group(2).strip()
+            caption_md = ""
+            lookahead = idx + 1
+            while lookahead < len(body_lines) and not body_lines[lookahead].strip():
+                lookahead += 1
+            if lookahead < len(body_lines):
+                next_line = body_lines[lookahead].strip()
+                cap_match = re.match(r"^\*(?!\*)(.+)\*\s*$", next_line)
+                if cap_match and not next_line.startswith("**"):
+                    caption_md = cap_match.group(1).strip()
+                    idx = lookahead + 1
+                else:
+                    idx += 1
+            else:
+                idx += 1
+            images.append(enrich_image_entry(src, alt, caption_md))
+            current_sense = None
             continue
 
         # Blockquote note (> ☞ ...)
@@ -257,6 +340,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
                 not nxt_stripped
                 or nxt_stripped.startswith(">")
                 or nxt_stripped.startswith("**İng.**")
+                or re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", nxt_stripped)
                 or re.match(r"^\d+\.\s+", nxt_stripped)
                 or re.match(r"^\*\s+", nxt_stripped)
             ):
@@ -269,6 +353,19 @@ def parse_term_block(block: str) -> dict[str, Any]:
             "text": strip_markdown_inline(para_md),
         })
         current_sense = None
+
+    # Auto-discover local diagram by slug if not explicitly referenced in markdown
+    if not images and DIAGRAMS_DIR.exists():
+        for ext in ("png", "jpg", "jpeg", "webp", "svg"):
+            candidate = DIAGRAMS_DIR / f"{slug}.{ext}"
+            if candidate.exists():
+                images.append(
+                    enrich_image_entry(
+                        f"assets/gorseller/{slug}.{ext}",
+                        f"{term} diyagramı",
+                    )
+                )
+                break
 
     # Aggregate sense-level English equivalents if top-level is absent
     if not english_list and senses:
@@ -294,12 +391,14 @@ def parse_term_block(block: str) -> dict[str, Any]:
         "slug": slug,
         "letter": letter,
         "summaryText": summary_text,
+        "images": images,
         "paragraphs": paragraphs,
         "senses": senses,
         "examples": examples,
         "notes": notes,
         "englishRaw": english_raw,
         "englishList": english_list,
+        "hasImages": len(images) > 0,
         "hasNote": len(notes) > 0,
         "hasMultipleSenses": len(senses) > 1,
         "hasExamples": has_examples,
@@ -308,7 +407,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
 
 
 def link_cross_references(terms: list[dict[str, Any]]) -> int:
-    """Link explicit 'bkz.' references to target term slugs without altering prose."""
+    """Link explicit 'bkz.' references to sibling term pages without altering prose."""
     lookup: dict[str, dict[str, str]] = {}
     for entry in terms:
         info = {"slug": entry["slug"], "term": entry["term"]}
@@ -317,7 +416,6 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         if base_name:
             lookup.setdefault(tr_lower(base_name), info)
 
-    # Sort keys longest-first so multi-word terms like 'büyük harf yüksekliği' match before shorter ones
     sorted_keys = sorted(lookup.keys(), key=len, reverse=True)
     total_links = 0
 
@@ -344,7 +442,7 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
                 if not any(item["slug"] == target["slug"] for item in found):
                     found.append(target)
                 return (
-                    f'{prefix}<a class="inline-term-link" href="#terim={target["slug"]}" '
+                    f'{prefix}<a class="inline-term-link" href="../{target["slug"]}/" '
                     f'data-term-slug="{target["slug"]}"><strong>{strong_inner}</strong></a>'
                 )
 
@@ -373,7 +471,7 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
                 found.append(target)
 
             return (
-                f'{prefix}{leading_ws}<a class="inline-term-link" href="#terim={target["slug"]}" '
+                f'{prefix}{leading_ws}<a class="inline-term-link" href="../{target["slug"]}/" '
                 f'data-term-slug="{target["slug"]}">{matched_text}</a>{trailing}'
             )
 
@@ -393,7 +491,6 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             n["html"] = _link_html_fragment(n["html"], entry["slug"], related)
         entry["related"] = related
 
-        # Verify every bkz. occurrence in this entry resolved at least one link
         raw_blob = " ".join(
             [p["text"] for p in entry["paragraphs"]]
             + [s["text"] for s in entry["senses"]]
@@ -423,7 +520,7 @@ def build_alphabet(terms: list[dict[str, Any]]) -> tuple[list[str], dict[str, in
 
 
 def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
-    """Parse sozluk.md and validate all terms and cross-references."""
+    """Parse sozluk.md and validate all terms, images, and cross-references."""
     raw = md_path.read_text(encoding="utf-8")
     sections = re.split(r"^---\s*$", raw, flags=re.M)
     if len(sections) < 2:
@@ -466,6 +563,7 @@ def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
             "description": header_meta["description"],
             "termCount": len(terms),
             "lastUpdated": footer_updated,
+            "imageCount": sum(1 for t in terms if t["hasImages"]),
             "noteCount": sum(1 for t in terms if t["hasNote"]),
             "multiSenseCount": sum(1 for t in terms if t["hasMultipleSenses"]),
             "exampleCount": sum(1 for t in terms if t["hasExamples"]),
@@ -476,6 +574,7 @@ def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
     }
     stats = {
         "terms": len(terms),
+        "images": payload["meta"]["imageCount"],
         "notes": payload["meta"]["noteCount"],
         "multiSense": payload["meta"]["multiSenseCount"],
         "examples": payload["meta"]["exampleCount"],
@@ -484,13 +583,316 @@ def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
     return payload, stats
 
 
-def write_dist_bundle(dist_dir: Path, data_json_path: Path) -> None:
+def render_term_page_html(
+    entry: dict[str, Any],
+    prev_entry: dict[str, Any] | None,
+    next_entry: dict[str, Any] | None,
+) -> str:
+    """Render a standalone static HTML page for a single dictionary term."""
+    term_escaped = html.escape(entry["term"], quote=False)
+    term_attr = html.escape(entry["term"], quote=True)
+    desc_attr = html.escape(entry["summaryText"], quote=True)
+    letter_escaped = html.escape(entry["letter"], quote=False)
+    letter_url = html.escape(entry["letter"], quote=True)
+    canonical_url = f"{CANONICAL_BASE}/terim/{entry['slug']}/"
+
+    og_image_tag = ""
+    if entry["images"]:
+        first_src = entry["images"][0]["src"]
+        og_src = first_src if first_src.startswith("http") else f"{CANONICAL_BASE}/{first_src}"
+        og_image_tag = f'\n  <meta property="og:image" content="{html.escape(og_src, quote=True)}">'
+
+    has_top_english = bool(entry["englishRaw"]) and not (
+        entry["senses"] and any(s["englishRaw"] for s in entry["senses"])
+    )
+    english_block = ""
+    if has_top_english:
+        english_block = (
+            f'\n          <p class="term-article-english"><strong>İng.</strong> '
+            f'<em>{html.escape(entry["englishRaw"], quote=False)}</em></p>'
+        )
+
+    figures_html = ""
+    if entry["images"]:
+        fig_parts = ['        <div class="term-figures">']
+        for img in entry["images"]:
+            img_src = img["src"] if img["src"].startswith("http") else f"../../{img['src']}"
+            dims_attr = ""
+            if img.get("width") and img.get("height"):
+                dims_attr = f' width="{img["width"]}" height="{img["height"]}"'
+            fig_parts.append('          <figure class="term-figure">')
+            fig_parts.append('            <div class="term-figure-frame">')
+            fig_parts.append(
+                f'              <img src="{html.escape(img_src, quote=True)}" '
+                f'alt="{html.escape(img["alt"], quote=True)}"{dims_attr} '
+                f'loading="eager" decoding="async">'
+            )
+            fig_parts.append("            </div>")
+            if img.get("captionHtml"):
+                fig_parts.append(
+                    f'            <figcaption class="term-figcaption">{img["captionHtml"]}</figcaption>'
+                )
+            fig_parts.append("          </figure>")
+        fig_parts.append("        </div>")
+        figures_html = "\n" + "\n".join(fig_parts)
+
+    body_parts: list[str] = []
+    for p in entry["paragraphs"]:
+        body_parts.append(f'          <p>{p["html"]}</p>')
+
+    if entry["senses"]:
+        body_parts.append('          <ol class="term-senses">')
+        for sense in entry["senses"]:
+            body_parts.append('            <li class="term-sense-item">')
+            body_parts.append(f'              <div>{sense["html"]}</div>')
+            if sense["examples"] or sense["englishRaw"]:
+                body_parts.append('              <div class="term-sense-meta">')
+                for ex in sense["examples"]:
+                    body_parts.append(
+                        f'                <p class="term-sense-example"><strong>Örnek:</strong> {ex["html"]}</p>'
+                    )
+                if sense["englishRaw"]:
+                    body_parts.append(
+                        f'                <p class="term-sense-english"><strong>İng.</strong> '
+                        f'<em>{html.escape(sense["englishRaw"], quote=False)}</em></p>'
+                    )
+                body_parts.append("              </div>")
+            body_parts.append("            </li>")
+        body_parts.append("          </ol>")
+
+    if entry["examples"]:
+        body_parts.append('          <div class="term-examples-box">')
+        body_parts.append('            <p class="term-box-label">Örnek</p>')
+        if len(entry["examples"]) == 1:
+            body_parts.append(f'            <p class="term-example-single">{entry["examples"][0]["html"]}</p>')
+        else:
+            body_parts.append('            <ul class="term-examples-list">')
+            for ex in entry["examples"]:
+                body_parts.append(f'              <li>{ex["html"]}</li>')
+            body_parts.append("            </ul>")
+        body_parts.append("          </div>")
+
+    for note in entry["notes"]:
+        body_parts.append('          <aside class="term-note-box" aria-label="Açıklama notu">')
+        if note["hasPointer"]:
+            body_parts.append('            <span class="term-note-pointer" aria-hidden="true">☞</span>')
+        body_parts.append(f'            <div class="term-note-content"><p>{note["html"]}</p></div>')
+        body_parts.append("          </aside>")
+
+    if entry["related"]:
+        body_parts.append('          <section class="term-related-section" aria-label="İlgili terimler">')
+        body_parts.append('            <p class="term-box-label">İlgili terimler</p>')
+        body_parts.append('            <div class="term-related-chips">')
+        for rel in entry["related"]:
+            body_parts.append(
+                f'              <a class="term-related-chip" href="../{rel["slug"]}/">'
+                f'{html.escape(rel["term"], quote=False)} <span aria-hidden="true">→</span></a>'
+            )
+        body_parts.append("            </div>")
+        body_parts.append("          </section>")
+
+    prev_html = '<div class="term-pagination-spacer" aria-hidden="true"></div>'
+    if prev_entry:
+        prev_html = (
+            f'        <a class="term-page-nav term-page-prev" href="../{prev_entry["slug"]}/">\n'
+            f'          <span class="term-page-nav-label">← Önceki terim</span>\n'
+            f'          <span class="term-page-nav-title">{html.escape(prev_entry["term"], quote=False)}</span>\n'
+            f'        </a>'
+        )
+
+    next_html = '<div class="term-pagination-spacer" aria-hidden="true"></div>'
+    if next_entry:
+        next_html = (
+            f'        <a class="term-page-nav term-page-next" href="../{next_entry["slug"]}/">\n'
+            f'          <span class="term-page-nav-label">Sonraki terim →</span>\n'
+            f'          <span class="term-page-nav-title">{html.escape(next_entry["term"], quote=False)}</span>\n'
+            f'        </a>'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{term_escaped} — Tipografi Sözlüğü | Türkçe Tipografi Topluluğu</title>
+  <meta name="description" content="{desc_attr}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{term_attr} — Tipografi Sözlüğü">
+  <meta property="og:description" content="{desc_attr}">
+  <meta property="og:url" content="{canonical_url}">{og_image_tag}
+  <link rel="canonical" href="{canonical_url}">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+  <script>
+    (function () {{
+      try {{
+        var saved = localStorage.getItem('ttt-sozluk-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
+          document.documentElement.dataset.theme = 'dark';
+        }}
+      }} catch (e) {{}}
+    }})();
+  </script>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="page-term">
+  <div class="skip-links">
+    <a class="skip-link" href="#terim-icerik">İçeriğe atla</a>
+  </div>
+
+  <div class="archive-container">
+    <header class="archive-brand-header">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <a href="../../" class="brand-logo-link" aria-label="Ana sayfa">
+            <img class="brand-logo" src="../../assets/logo.png" width="48" height="48" alt="Türkçe Tipografi Topluluğu logosu">
+          </a>
+          <a href="../../" class="brand-name">Türkçe Tipografi Topluluğu</a>
+        </div>
+
+        <nav class="brand-links" aria-label="Topluluk bağlantıları">
+          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Koyu temaya geç"
+            aria-pressed="false"
+            title="Tema değiştir"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <hr class="hero-rule">
+
+    <main id="terim-icerik" tabindex="-1">
+      <div class="term-page-topbar">
+        <nav class="term-breadcrumb" aria-label="Konum">
+          <a class="term-back-link" href="../../">← Tipografi Sözlüğü</a>
+          <span class="nav-sep" aria-hidden="true">/</span>
+          <a class="term-letter-link" href="../../?harf={letter_url}">{letter_escaped}</a>
+        </nav>
+        <button id="term-copy-btn" class="term-action-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span id="term-copy-label">Bağlantıyı kopyala</span>
+        </button>
+      </div>
+
+      <article class="term-article">
+        <header class="term-article-header">
+          <p class="hero-eyebrow">TERİM · {letter_escaped}</p>
+          <h1 class="term-article-title">{term_escaped}</h1>{english_block}
+        </header>
+{figures_html}
+        <div class="term-article-body">
+{chr(10).join(body_parts)}
+        </div>
+      </article>
+
+      <nav class="term-pagination" aria-label="Diğer terimler">
+{prev_html}
+{next_html}
+      </nav>
+    </main>
+
+    <footer class="archive-footer">
+      <div class="footer-top-row">
+        <div class="footer-credit">
+          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Tipografi Bülteni Arşivi</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Yazı Tasarımcıları Dizini</a>
+        </div>
+        <div class="footer-actions">
+          <a href="mailto:tipografitoplulugu@gmail.com">Görüş, öneri ve düzeltme talepleri için bize ulaşın.</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://github.com/tipografitoplulugu/sozluk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Bültene Abone Ol</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="footer-social" aria-label="Sosyal medya bağlantıları">
+          <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"></path></svg>
+          </a>
+          <a href="https://x.com/tipografi" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.1l7.3-8.4L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 17.8h1.7L8.4 4.1H6.6z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/tipografitoplulugu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-stroke" x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1"></rect><circle class="icon-stroke" cx="12" cy="12" r="4.1"></circle><circle class="icon-fill" cx="17.7" cy="6.6" r="1.1"></circle></svg>
+          </a>
+          <a href="https://www.youtube.com/@tipografi" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"></path><path d="m9.6 15.8 6.2-3.8-6.2-3.8z" fill="var(--paper)"></path></svg>
+          </a>
+          <a href="https://open.spotify.com/show/1Ij0BoHaoobj5Mez7mAS22" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 0 0 12 1.8z"></path><path d="M6.2 9.1c3.8-1.1 8.6-.7 11.7 1.2M7 12.1c3.2-.9 7.3-.5 9.9 1.1M7.8 15c2.6-.7 5.8-.4 7.9.9" fill="none" stroke="var(--paper)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          </a>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v5l-9-3.5L3 21z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <script src="../../term.js" defer></script>
+</body>
+</html>
+"""
+
+
+def write_term_pages(target_dir: Path, terms: list[dict[str, Any]]) -> None:
+    """Generate all static per-term HTML pages under target_dir/<slug>/index.html."""
+    if target_dir.exists():
+        shutil.rmtree(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    sorted_terms = sorted(terms, key=lambda t: tr_sort_key(t["term"]))
+    for idx, entry in enumerate(sorted_terms):
+        prev_entry = sorted_terms[idx - 1] if idx > 0 else None
+        next_entry = sorted_terms[idx + 1] if idx < len(sorted_terms) - 1 else None
+        page_dir = target_dir / entry["slug"]
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(
+            render_term_page_html(entry, prev_entry, next_entry),
+            encoding="utf-8",
+        )
+
+
+def write_dist_bundle(dist_dir: Path, data_json_path: Path, terms: list[dict[str, Any]]) -> None:
     """Create a self-contained static bundle in dist/ for GitHub Pages."""
     if dist_dir.exists():
         shutil.rmtree(dist_dir)
     dist_dir.mkdir(parents=True, exist_ok=True)
 
-    for filename in ("index.html", "style.css", "app.js", ".nojekyll"):
+    for filename in ("index.html", "style.css", "app.js", "term.js", ".nojekyll"):
         src = ROOT_DIR / filename
         if not src.exists():
             raise FileNotFoundError(f"Required static asset missing: {src}")
@@ -504,9 +906,11 @@ def write_dist_bundle(dist_dir: Path, data_json_path: Path) -> None:
     dist_data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
+    write_term_pages(dist_dir / "terim", terms)
+
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Türkçe Tipografi Sözlüğü data and static site.")
+    parser = argparse.ArgumentParser(description="Build Türkçe Tipografi Sözlüğü data and static pages.")
     parser.add_argument("--out", type=Path, help="Optional output directory for static bundle (e.g. dist)")
     parser.add_argument("--check", action="store_true", help="Validate sozluk.md and verify data/sozluk.json is up to date")
     args = parser.parse_args()
@@ -523,23 +927,23 @@ def main() -> int:
             print("ERROR: data/sozluk.json is out of date with sozluk.md. Run python3 scripts/build.py", file=sys.stderr)
             return 1
         print(
-            f"CHECK OK: {stats['terms']} terms, {stats['notes']} notes, "
-            f"{stats['multiSense']} multi-sense, {stats['examples']} examples, "
-            f"{stats['bkzLinks']} bkz. links."
+            f"CHECK OK: {stats['terms']} terms, {stats['images']} illustrated, {stats['notes']} notes, "
+            f"{stats['multiSense']} multi-sense, {stats['examples']} examples, {stats['bkzLinks']} bkz. links."
         )
         return 0
 
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
     DATA_JSON.write_text(rendered_json, encoding="utf-8")
+    write_term_pages(TERIM_DIR, payload["terms"])
     print(
-        f"BUILT data/sozluk.json: {stats['terms']} terms, {stats['notes']} notes, "
-        f"{stats['multiSense']} multi-sense, {stats['examples']} examples, "
+        f"BUILT data/sozluk.json + {stats['terms']} term pages: {stats['images']} illustrated, "
+        f"{stats['notes']} notes, {stats['multiSense']} multi-sense, {stats['examples']} examples, "
         f"{stats['bkzLinks']} bkz. links."
     )
 
     if args.out:
         out_dir = args.out if args.out.is_absolute() else (ROOT_DIR / args.out)
-        write_dist_bundle(out_dir, DATA_JSON)
+        write_dist_bundle(out_dir, DATA_JSON, payload["terms"])
         print(f"BUNDLED static site to {out_dir}")
 
     return 0
