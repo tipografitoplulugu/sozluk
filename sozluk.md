@@ -1,0 +1,530 @@
+# Tipografi Sözlüğü: Temel Terimler
+
+*Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.*
+
+Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
+
+**Sözlükte yer alan terim sayısı:** 87
+
+---
+
+### Açıklık
+Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.
+
+> ☞ Oda (counter) tamamen veya kısmen çevrelenmiş negatif alan (boşluk) iken, açıklık (aperture) bu kısmi alanın genişliğini veya açıklık derecesini ifade eder.
+
+**İng.** *aperture*
+
+### Ana Hat
+Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.
+
+> ☞ Taban hattı (baseline) ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır.
+
+**İng.** *mean line, midline, x-line*
+
+### Aşma
+Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.
+
+**İng.** *overshoot*
+
+### Ağırlık
+Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlığı.
+
+**İng.** *weight*
+
+### Ayak
+Karakterin gövdesinin taban çizgisine oturan alt kısmı.
+
+**İng.** *foot*
+
+### Bacak
+Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.
+
+**İng.** *leg*
+
+### Bağ
+Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.
+
+Bağlar, **standart** ve **seçmeli** *(discretionary ligatures)* olmak üzere ikiye ayrılır. **Standart bağlar** ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturan karakterlerin (fl, fi, ff, ffl, ffi, ft ve bazen tasarımın yapısına göre Th, TT, fb, fh, fk gibi) oluşturdukları bağlardır. **Seçmeli bağlar** ise st, ct, sp, fs gibi ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturmasalar da yazı tasarımcısının isteğine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır.
+
+**İng.** *ligature*
+
+### Bitiş
+Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
+
+> ☞ Bitiş, terminalin bir alt türüdür. Her bitiş bir terminaldir ancak düz kesilmiş uçlar gibi ne kavisli ne de incelerek sonlanan terminaller bitiş sayılmazlar.
+
+**İng.** *finial*
+
+### Boyun
+Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.
+
+**İng.** *link*
+
+### Büyük Harf
+Çoklu harf büyüklükleri kullanılan dillerde harfin büyük hâline verilen ad. Majüskül.
+
+**İng.** *uppercase, capital letter*
+
+### Büyük Harf Yüksekliği
+Taban hattından büyük harf hattına kadar olan dikey mesafe.
+
+**İng.** *cap height*
+
+### Çalkantı
+Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.
+
+**İng.** *swash*
+
+### Çatal
+A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.
+
+> ☞ Kaynaklarda çatal, hem açı hem de kesişim alanı olmak üzere iki farklı şekilde açıklanmaktadır. Çatalın üstte sonlanan kısmı **tepe** (apex) ve altta sonlanan kısmı **dip** (vertex) olarak adlandırılır.
+
+**İng.** *crotch*
+
+### Çatı
+Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarının hizalandığı, taban hattına paralel hayalî hat. Büyük harf hattı.
+
+> ☞ Yuvarlak biçimli büyük harfler (O, C, S gibi) bu hattı hafifçe aşar (bkz. aşma). Bu hat ile taban hattı arasındaki dikey mesafeye **büyük harf yüksekliği** denir (bkz. büyük harf yüksekliği). Çıkışlar (b, d, h gibi), tasarıma göre bu hattın altında, hizasında ya da üstünde kalabilir.
+
+**İng.** *capline*
+
+### Çıkış
+Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
+
+**İng.** *ascender*
+
+### Çıkış Hattı
+Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.
+
+> ☞ Çıkış hattını, yazıtipindeki en yüksek noktaya ulaşan karakterin çıkışı belirler ve büyük harf yüksekliğini belirleyen çatının (büyük harf hattı) üzerinde yer alabilir.
+
+**İng.** *ascender line*
+
+### Çift Katlı Yapı
+Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
+
+**İng.** *double storey*
+
+### Çizgi
+Bir karakterin biçimini oluşturan çizgisel öğelerden her biri.
+
+**İng.** *stroke*
+
+### Damla Terminal
+Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.
+
+**İng.** *teardrop terminal*
+
+### Değişken Yazıtipi
+Tek bir dosya üzerinden ağırlık, genişlik, eğim ve optik boyut gibi eksenlerin dinamik olarak değiştirilebildiği yazıtipi biçimi.
+
+**İng.** *variable font, OpenType font variations*
+
+### Diken
+Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.
+
+**İng.** *spur*
+
+### Dip
+Karakterin alt kısmında iki çizginin birleştiği nokta.
+
+> ☞ V ve v harflerinde çizgiler alt kısımda tek bir noktada, W ve w harflerinde ise iki ayrı noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Üst kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. **tepe** (apex).
+
+**İng.** *vertex*
+
+### Dirsek
+Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.
+
+> ☞ Serif ile gövdenin bir dirsek aracılığıyla yumuşak ve üçgen/kama biçiminde birleşmesi **dirsekli** (bracketed); serif ile karakter gövdesinin bir dirsek aracılığı olmaksızın doğrudan ve keskin bir geçişle birleşmesi **dirseksiz** (unbracketed) olarak adlandırılır.
+
+**İng.** *bracket*
+
+### Diyakritik
+Telaffuz, ton ve diğer ayırıcı unsurları belirtmek amacıyla bir glife eklenen başka bir glif. Aksan işareti, ayırıcı im.
+
+**İng.** *diacritic, diacritical mark*
+
+### Dizgi
+Harf, kelime ve satırların okunabilir metin blokları ve sayfa düzenleri oluşturacak biçimde düzenlenmesi.
+
+**İng.** *typesetting*
+
+### Döşeme
+Harfler, sözcükler ve satırlar arasındaki boşluğun ayarlanması.
+
+> ☞ Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından **harf döşemesi** (tracking, letter spacing), **sözcük döşemesi** (word spacing) veya **satır döşemesi** (line spacing, bkz. satırlama) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır.
+
+**İng.** *spacing*
+
+### Eğik
+Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı stili.
+
+**İng.** *italic*
+
+### Eklem
+Çizginin gövdeye bağlandığı yer.
+
+**İng.** *joint*
+
+### Eksen
+1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya **stres açısı** denir. (bkz. stres)
+2. Değişken yazıtipinde ağırlık, genişlik, eğim veya optik boyut gibi bir tasarım özelliğinin belirli bir alt ve üst değer arasında değiştirilebildiği parametre.
+
+**İng.** *axis*
+
+### Eski Biçem Rakamlar
+Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.
+
+> ☞ Büyük harf yüksekliğinde olup taban çizgisinde biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban çizgisinin altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından **sabit** (tabular) ya da **orantılı** (proportional) olabilir.
+
+**İng.** *oldstyle figures, oldstyle numerals*
+
+### Gaga
+Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.
+
+**İng.** *beak*
+
+### Genişleme
+Bir çizginin sonuna doğru giderek genişlediği kısım.
+
+> ☞ Tersi için bkz. **incelme** (taper).
+
+**İng.** *flare*
+
+### Genişlik
+Bir karakterin kapladığı toplam yatay alan, karakterin kendisi ile sol ve sağ yan boşluklarının toplamı.
+
+> ☞ Bir yazı ailesinde genişlik, karakter biçimlerinin yatay ölçüsünü belirtir. Değişken yazıtiplerinde ise genişlik ekseni varsa bu ölçü, **daraltılmış** (condensed) ile **genişletilmiş** (expanded) arasında değiştirilebilir.
+
+**İng.** *width*
+
+### Glif
+Bir karakteri veya karakter grubunu temsil eden görsel öğe.
+
+> ☞ Latin kökenli dillerin birçoğunda, i harfi üzerindeki nokta bir glif olarak kabul edilmese de Türkçe gibi, noktalı ve noktasız kullanımın (i, ı) olduğu dillerde, nokta bir anlam ifade ettiğinden, bir glif olarak kabul edilmektedir. Öte yandan, iki karakterin bir araya gelerek oluşturduğu bağlardan (ß ve & gibi zamanla sembolleşmiş bağlar da dahil) her biri birer gliftir.
+
+**İng.** *glyph*
+
+### Gövde
+Bir karakterin yapısını taşıyan dikey çizgi.
+
+> ☞ Tanımların çoğu çizgiyi dikey olarak esas alsa da bazı kaynaklar gövde kavramını eğimli çizgileri de kapsayacak şekilde genişletmekte ve A harfindeki eğimli çizgiyi de gövde olarak kabul etmektedir.
+
+**İng.** *stem*
+
+### Göz
+Küçük e harfinin içinde bulunan kapalı oda.
+
+**İng.** *eye*
+
+### Harf Döşemesi
+Karakterler arasında bulunan boşluğun, fiziksel ya da dijital olarak eşit miktarda artırılması veya azaltılması.
+
+> ☞ Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından **harf döşemesi** (tracking, letter spacing), **sözcük döşemesi** (word spacing) veya **satır döşemesi** (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır.
+
+**İng.** *tracking, letter spacing*
+
+### Harfleme
+Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş harfler.
+
+**İng.** *lettering*
+
+### İncelme
+Bir çizginin sonuna doğru giderek inceldiği kısım.
+
+**İng.** *taper*
+
+### İlmik
+1. Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.
+2. El yazısı formundaki p, b, l ve benzeri harflerin iniş veya çıkışlarında bulunan, kapalı ya da açık odalı kısım.
+
+**İng.** *loop, lobe*
+
+### İniş
+Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.
+
+**İng.** *descender*
+
+### İniş Hattı
+Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.
+
+> ☞ İniş hattını, yazıtipindeki en alt noktaya ulaşan karakterin inişi belirler. Bazı kaynaklarda *beard line* (sakal çizgisi) olarak da anılır.
+
+**İng.** *descender line*
+
+### Kanca
+Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.
+
+**İng.** *hook*
+
+### Karaharf
+Ağırlıklı olarak Avrupa’nın kuzeyinde görülen; Bastarda, Fraktur, Quadrata, Rotunda ve Textura gibi çeşitleri olan yazı üslubunun genel adı.
+
+**İng.** *blackletter*
+
+### Karakter
+Tekil olarak bir anlam ifade eden, yazıtipinde yer alan harf, rakam, sembol, diyakritik veya noktalama işareti gibi her bir öğe.
+
+**İng.** *character*
+
+### Karakter Seti
+Bir yazıtipinin içerdiği veya desteklediği harf, rakam, noktalama işareti ve diğer sembollerden oluşan karakterler bütünü.
+
+> ☞ Bu sözlükte karakter seti, bir yazıtipinin içerdiği karakterlerin bütününü ifade eder. Bilişimde ise aynı terim **karakter kodlaması** (character encoding) anlamında da kullanılabildiğinden iki kavram karıştırılmamalıdır.
+
+**İng.** *character set*
+
+### Kâse
+d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.
+
+**İng.** *bowl*
+
+### Kemer
+İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.
+
+**İng.** *arc*
+
+### Kırpma
+Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.
+
+> ☞ Baskı teknolojisinin evrimi ve ekrana yönelik yazıların kullanılmasıyla modern yazıyüzlerinde kırpmalar genellikle geleneksel niyetlerinden ziyade estetik ve biçimsel amaçlara hizmet eder. Eğer karakterin formuna pozitif alan eklenirse **Ters Kırpma** (Light Trap) olarak isimlendirilir.
+
+**İng.** *ink trap*
+
+### Kısa-büyük Harfler
+Kısaltılmış büyük harfler.
+
+> ☞ Kısa-büyük harfler, okurun dikkatini metnin belirli bir bölümüne çekmek, metne dekoratif ve estetik bir görünüm kazandırmak amacıyla kullanılan, büyük harften daha kısa, genellikle küçük harften biraz daha uzun tasarlanmış büyük harflerdir. Türkçe-İngilizce sözlüklerde *small caps* terimi için genellikle “küçük-büyük harfler” ifadesi kullanılsa da *small* sözcüğünün doğrudan küçük anlamına gelmemesi ve pratikte yapılan işlemin gliflerin küçük harf boyuna çekilmesi, yani kısaltılması olması nedeniyle **kısa-büyük harfler** ifadesi tercih edilmiştir.
+
+**İng.** *small caps*
+
+### Kol
+Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
+
+> ☞ T, E ve F harflerinin kolları dışında K (ve k) harfindeki üst çapraz çizgi de kol olarak adlandırılır. Kol terimi tasarımın yapısına göre değişik karakter bölgelerinde de kendilerine yer buldukları gibi, köprü (A, H, t, f ve benzeri harflerdeki) terimiyle de sıklıkla karıştırılırlar.
+
+**İng.** *arm*
+
+### Koyuluk
+Harf genişliğini değiştirmeden çizgi kalınlığını artırıp azaltan, böylece metnin tonunu dizgiyi bozmadan ayarlayan değişken yazıtipi ekseni.
+
+Baskıda mürekkep, kâğıt ya da makine yüzünden ağırlık kazanan veya kaybeden bir yüzü, dizgiyi bozmadan telafi etmek için kesilen biraz daha ağır ya da hafif sürüm. Terimin adı bu kullanımdan gelmektedir.
+
+> ☞ Koyuluk, ağırlık (weight) ile karıştırılmamalıdır. Ağırlık karakterin gövde kalınlığını değiştirir, koyuluk ise optik olarak yapılan telafidir. Araçlarda ve CSS’te eksen etiketi büyük harflerle `GRAD` biçiminde yazılır.
+
+**İng.** *grade*
+
+### Köprü
+A, H, R, e ve f karakterlerinde bulunan yatay veya eğimli çizgi.
+
+> ☞ Birçok kaynakta *bar* ile *crossbar* eş anlamlı kullanılır. Bazı kaynaklarda, A ve H karakterlerindeki gibi iki çizgiyi bağladığı durumlarda *crossbar* terimi; f ve t karakterlerindeki gibi gövdeyi kesen durumlarda *cross stroke* terimi kullanılır.
+
+**İng.** *bar, crossbar*
+
+### Kulak
+Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.
+
+**İng.** *ear*
+
+### Kuyruk
+Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.
+
+> ☞ Bazı kaynaklarda R karakterinin gövdesine bağlanan eğimli çizgi kuyruk, bazılarında bacak (leg) olarak geçmektedir. Bazı kaynaklarda ise karakterlere eklenen dekoratif çizgilerin de (swash) kuyruk olarak adlandırıldığı belirtilmektedir.
+
+**İng.** *tail*
+
+### Küçük Harf
+Çoklu harf büyüklükleri kullanılan dillerde, harfin küçük hâline verilen ad. Minüskül.
+
+**İng.** *lowercase*
+
+### Levha Serif
+Serifleri kalın, dikdörtgen ya da kare biçimli olan yazı stili.
+
+**İng.** *slab serif*
+
+### Nokta
+Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
+
+**İng.** *tittle, dot*
+
+### Oda
+Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).
+
+**İng.** *counter — open & closed*
+
+### Omurga
+S harfinde bulunan ana kavisli çizgi.
+
+**İng.** *spine*
+
+### Optik Boyut
+1. Bir yazıyüzünün çizim ayrıntılarının ve oranlarının, kullanılacağı punto boyutuna göre uyarlanması. Bu uyarlama sonucunda tasarlanan sürüm.
+2. Değişken yazıtipinde, çizim ayrıntılarının ve oranlarının kullanım boyutuna göre sürekli olarak uyarlanmasını sağlayan eksen.
+
+> ☞ Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük, yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama kendiliğinden vardı. Bu uyarlama, fotodizgide ve ilk dijital yazıtiplerinde tek bir çizim ölçeklendiği için büyük ölçüde terk edildi. Bu uyarlamayla üretilen sürümler genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.
+
+**İng.** *optical size, optical sizing*
+
+### Orta Tire
+İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.
+
+**İng.** *en dash*
+
+### Punto
+Yazı boyutunu, satırlamayı ve küçük tipografik mesafeleri ölçmek için kullanılan temel tipografik ölçü birimi.
+
+**İng.** *point*
+
+### Roman
+1. Bir yazıyüzünde karakterlerin dik durduğu temel stil.
+2. Bazı yazıyüzlerinde düz (regular) ağırlıktaki dik stilin adı.
+
+**İng.** *roman*
+
+### Sahte Eğik
+Dik (roman) biçimlerin eğik konuma getirilip optik olarak düzeltilmesiyle oluşturulan yazı stili.
+
+> ☞ Eğik (italic) ve sahte eğik (oblique, slanted) görsel olarak benzer olsa da sahte eğik, dik biçime eğim verilerek oluşturulur; eğik ise dik biçimden ayrı tasarlanır ve karakter biçimleri değişebilir.
+
+**İng.** *oblique, slanted*
+
+### Sans Serif
+Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.
+
+**İng.** *sans serif*
+
+### Satırlama
+1. Bir satırın taban hattı ile altındaki satırın taban hattı arasındaki mesafenin fiziksel ya da dijital olarak ayarlanması. Satır döşemesi.
+2. Bir satırın taban hattı ile altındaki satırın taban hattı arasındaki mesafenin değeri.
+
+**İng.** *leading, line spacing*
+
+### Serif
+Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.
+
+**İng.** *serif*
+
+### Sözcük Döşemesi
+Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da dijital olarak artırılması veya azaltılması.
+
+> ☞ Harf döşemesinden farklı olarak yalnızca sözcükleri ayıran boşluğun genişliğini değiştirir, sözcüklerin içindeki karakterlerin aralığına ise dokunmaz.
+
+**İng.** *word spacing*
+
+### Stres
+Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. eksen)
+
+> ☞ Stres, kalınlığın kavisli çizgilerde nasıl dağıldığını ve hangi yönde değiştiğini anlatan görsel özelliktir. Eksen, bu yönü okunabilir kılan hayalî doğrudur. Çizgilerin en ince noktalarından geçer ve dikeyle yaptığı açıya **stres açısı** denir. Kalın ve ince bölgeler arasındaki farkın derecesi **kontrast** olarak adlandırılır ve stresten ayrı bir kavramdır.
+
+**İng.** *stress*
+
+### Taşınabilir Yazı
+Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğine sahip bağımsız bir parça (kil, ahşap veya metal vb.) üzerine ters (ayna görüntüsü) ve kabartma olarak işlendiği; bu parçaların yan yana dizilerek baskı formunu oluşturduğu ve baskı sonrasında sökülerek yeniden kullanılabildiği basım sistemi.
+
+**İng.** *movable type*
+
+### Tek Katlı Yapı
+Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
+
+**İng.** *single storey*
+
+### Tepe
+Karakterin üst kısmında iki çizginin birleştiği nokta.
+
+> ☞ A harfinde çizgiler üst kısımda tek bir noktada buluşur. W ve w harflerinde ise ortadaki iki çizgi üstte tek bir noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Alt kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. **dip** (vertex).
+
+**İng.** *apex*
+
+### Terminal
+Serif ile sonlanmayan bir çizginin ucu.
+
+**İng.** *terminal*
+
+### Ters Eğik
+Karakterleri sola eğimli olan yazı stili.
+
+**İng.** *backslant, reverse italic*
+
+### Tire
+Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.
+
+> ☞ Tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca *sosyo-ekonomik*, *siyah-beyaz* gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Heceleme tiresi olarak ya da bağlantılı sözcüklerin kullanımının öncesinde ve sonrasında boşluk bırakılmaz.
+
+**İng.** *hyphen*
+
+### Top Terminal
+Dairesel biçimde sonlanan terminal.
+
+**İng.** *ball terminal*
+
+### Uyumlama
+Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.
+
+> ☞ Uyumlama ile harf döşemesi birbirine karıştırılmamalıdır. Uyumlama, sadece belirli glif kombinasyonları arasındaki boşluk uyumunun, karakter yapılarına göre fiziksel veya dijital olarak ayarlanması işlemi iken harf döşemesi, her bir glif arasındaki boşluğun, fiziksel ya da dijital olarak ayarlanması işlemidir.
+
+**İng.** *kerning, to kern*
+
+### Uzun Tire
+Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasını veya bir cümleyi/düşünceyi ayırmak, cümle parçaları arasında bir mola vermek için kullanılan, iki orta tire genişliğindeki yatay çizgi.
+
+**İng.** *em dash*
+
+### x-yüksekliği
+Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.
+
+**İng.** *x-height*
+
+### Yazı
+1. Taşınabilir yazıyla yapılan basımda harf, rakam ve işaretlerin ters kabartma olarak işlendiği, aynı yüksekliğe sahip her bir parça (kil, ahşap veya metal vb.) ya da bu parçaların topluca adı.
+2. Basılı sayfada veya ekranda görünen harf, rakam ve işaret formlarının tümü; metin dizilimini ve tipografik kurguyu oluşturan temel yapı taşı.
+
+> ☞ Terim, harf formunu taşıyan fiziksel parçayı ve bu formun sayfada ya da ekranda görünen halini birlikte karşılar. Parçaların dizilerek baskıyı oluşturduğu yöntem için bkz. **Taşınabilir yazı**.
+
+**İng.** *type*
+
+### Yazıevi
+Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.
+
+> ☞ Türkçe-İngilizce sözcüklerde *type foundry* teriminin karşılığı olarak *hurufat dökümhanesi* veya *harf dökümhanesi* dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle **yazıevi** terimi tercih edilmiştir.
+
+**İng.** *type foundry*
+
+### Yazı Numunesi
+Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yazıtiplerinin, tek tek karakterlerin sergilenmesi veya sunulması amacıyla hazırlanan basılı veya dijital yayın.
+
+**İng.** *type specimen*
+
+### Yazıtipi (Font)
+1. **Taşınabilir Yazıtipi:** Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.
+   * **Örnek:** Bembo Std, Book, Italic, 14pt. “Dizgi ustası, Baskerville yazıyüzünün bulunduğu yere giderek Baskerville-Kalın-Eğik-12 punto çekmecesini dikkatlice dışarı çıkarttı.”
+   * **İng.** *movable type, font*
+2. **Bilgisayar Yazıtipi:** Dijital tipografide belirli bir yazıyüzünün ölçü, ağırlık ve biçem açısından belirli özelliklere sahip karakter grubundan oluşan bilgisayar yazılımı.
+   * **Örnek:** Open Sans, beş ağırlığa sahip bir yazıyüzüdür.
+   * **İng.** *computer font*
+
+### Yazıyüzü
+Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya gelmesiyle oluşan yazıtipi takımı. Yazı ailesi.
+
+* **Örnek:** “Thesis yazıyüzü, şimdiye kadar tasarlanmış en geniş yazı ailelerinden biridir.” “Open Sans, eğiklerle birlikte on yazıtipine sahip bir yazıyüzüdür.”
+
+**İng.** *typeface, type family*
+
+### Yüz
+1. Taşınabilir yazıda mürekkebi taşıyan, kâğıda temas eden ve baskı için yükseltilmiş en üst yüzey.
+2. Yazıyüzü.
+
+> ☞ Yazıyüzü (typeface) yerine de kullanılır. Yazıyüzlerini kullanım amaçlarına göre ayıran metin yüzü (text face) ve sergi yüzü (display face) gibi terimlerde bu anlamda geçer.
+
+**İng.** *face*
+
+### Zemin (Taban Hattı)
+Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.
+
+**İng.** *baseline*
+
+---
+
+*Son Güncelleme: 1 Kasım 2026*
