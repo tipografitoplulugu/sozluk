@@ -94,6 +94,8 @@ Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarını
 **İng.** *capline*
 
 ### Çıkış
+![Çıkış (ascender) tipografi diyagramı](assets/gorseller/ttt-sozluk-cikis.png)
+
 Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 
 **İng.** *ascender*

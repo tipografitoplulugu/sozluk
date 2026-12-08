@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 87,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 4,
+    "imageCount": 5,
     "noteCount": 33,
     "multiSenseCount": 8,
     "exampleCount": 2,
@@ -483,7 +483,16 @@
       "slug": "cikis",
       "letter": "Ç",
       "summaryText": "Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-cikis.png",
+          "alt": "Çıkış (ascender) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.",
@@ -497,7 +506,7 @@
       "englishList": [
         "ascender"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
