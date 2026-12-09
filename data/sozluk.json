@@ -466,8 +466,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kaynaklarda <strong>çatal</strong> (<em>crotch</em>), iki vuruşun (örneğin <em>V</em> harfinde) birleştiği dar açı olarak tanımlanmaktadır<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Buna karşılık iki vuruşun üstte birleşerek oluşturduğu sivri uç veya tepe noktası <strong>tepe</strong> (<em>apex</em>)<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup><sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>, altta birleşerek oluşturduğu sivri uç ise <strong>dip</strong> (<em>vertex</em>) olarak adlandırılır<sup class=\"fn-ref\" id=\"fnref-5\"><a href=\"#fn-5\" aria-label=\"Dipnot 5\">5</a></sup>.",
-          "text": "Kaynaklarda çatal (crotch), iki vuruşun (örneğin V harfinde) birleştiği dar açı olarak tanımlanmaktadır. Buna karşılık iki vuruşun üstte birleşerek oluşturduğu sivri uç veya tepe noktası tepe (apex), altta birleşerek oluşturduğu sivri uç ise dip (vertex) olarak adlandırılır."
+          "html": "Bazı kaynaklarda <strong>çatal</strong> (<em>crotch</em>), iki çizginin (örneğin <em>V</em> harfinde) birleştiği dar açı olarak da tanımlanmaktadır<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. İki çizginin üstte birleşerek oluşturduğu sivri uç veya tepe noktası <a class=\"inline-term-link\" href=\"../tepe/\"><strong>tepe</strong></a> (<em>apex</em>), altta birleşerek oluşturduğu sivri uç ise <a class=\"inline-term-link\" href=\"../dip/\"><strong>dip</strong></a> (<em>vertex</em>) olarak adlandırılır.",
+          "text": "Bazı kaynaklarda çatal (crotch), iki çizginin (örneğin V harfinde) birleştiği dar açı olarak da tanımlanmaktadır. İki çizginin üstte birleşerek oluşturduğu sivri uç veya tepe noktası tepe (apex), altta birleşerek oluşturduğu sivri uç ise dip (vertex) olarak adlandırılır."
         }
       ],
       "footnotes": [
@@ -477,34 +477,6 @@
           "text": "Felici, J. (2012). The complete manual of typography: A guide to setting perfect type (2nd ed.). Adobe Press.",
           "safeId": "1",
           "number": 1
-        },
-        {
-          "id": "2",
-          "html": "Carter, R., Meggs, P. B., Day, B., Maxa, S., &amp; Sanders, M. (2015). <em>Typographic design: Form and communication</em> (6th ed.). John Wiley &amp; Sons.",
-          "text": "Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). Typographic design: Form and communication (6th ed.). John Wiley & Sons.",
-          "safeId": "2",
-          "number": 2
-        },
-        {
-          "id": "3",
-          "html": "Harris, D. (1995). <em>The art of calligraphy</em>. Dorling Kindersley.",
-          "text": "Harris, D. (1995). The art of calligraphy. Dorling Kindersley.",
-          "safeId": "3",
-          "number": 3
-        },
-        {
-          "id": "4",
-          "html": "Baines, P., &amp; Haslam, A. (2002). <em>Type &amp; typography</em>. Laurence King Publishing.",
-          "text": "Baines, P., & Haslam, A. (2002). Type & typography. Laurence King Publishing.",
-          "safeId": "4",
-          "number": 4
-        },
-        {
-          "id": "5",
-          "html": "Stocks, E. J. (2024). <em>Universal principles of typography: 100 key concepts for choosing and using type</em>. Rockport Publishers.",
-          "text": "Stocks, E. J. (2024). Universal principles of typography: 100 key concepts for choosing and using type. Rockport Publishers.",
-          "safeId": "5",
-          "number": 5
         }
       ],
       "englishRaw": "crotch",

@@ -103,11 +103,17 @@ def inline_md_to_html(text: str) -> str:
 
     def _hold_link(match: re.Match[str]) -> str:
         idx = len(link_tokens)
-        label = html.escape(match.group(1), quote=False)
-        href = html.escape(match.group(2).strip(), quote=True)
-        link_tokens.append(
-            f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'
-        )
+        raw_label = html.escape(match.group(1), quote=False)
+        label_html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", raw_label)
+        label_html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", label_html)
+        raw_href = match.group(2).strip()
+        href = html.escape(raw_href, quote=True)
+        if raw_href.startswith(("http://", "https://", "mailto:")):
+            link_tokens.append(
+                f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label_html}</a>'
+            )
+        else:
+            link_tokens.append(f'<a class="inline-term-link" href="{href}">{label_html}</a>')
         return f"\x00LINK{idx}\x00"
 
     protected = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _hold_link, protected)
