@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 87,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 8,
+    "imageCount": 15,
     "noteCount": 33,
     "multiSenseCount": 8,
     "exampleCount": 2,
@@ -78,7 +78,16 @@
       "slug": "aciklik",
       "letter": "A",
       "summaryText": "Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-aciklik.png",
+          "alt": "Açıklık (aperture) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.",
@@ -99,7 +108,7 @@
       "englishList": [
         "aperture"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -146,7 +155,16 @@
       "slug": "asma",
       "letter": "A",
       "summaryText": "Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-asma.png",
+          "alt": "Aşma (overshoot) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.",
@@ -161,7 +179,7 @@
       "englishList": [
         "overshoot"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -256,12 +274,12 @@
       "summaryText": "Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.",
       "images": [
         {
-          "src": "assets/gorseller/bag.png",
-          "alt": "Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ örneği",
-          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
-          "captionText": "© “Tipografik Anatomi”",
-          "width": 700,
-          "height": 354
+          "src": "assets/gorseller/ttt-sozluk-bag.png",
+          "alt": "Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
         }
       ],
       "paragraphs": [
@@ -1034,7 +1052,16 @@
       "slug": "gaga",
       "letter": "G",
       "summaryText": "Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-gaga.png",
+          "alt": "Gaga (beak) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.",
@@ -1049,7 +1076,7 @@
       "englishList": [
         "beak"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1595,7 +1622,16 @@
       "slug": "kirpma",
       "letter": "K",
       "summaryText": "Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kirpma.png",
+          "alt": "Kırpma (ink trap) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.",
@@ -1616,7 +1652,7 @@
       "englishList": [
         "ink trap"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1945,7 +1981,16 @@
       "slug": "oda",
       "letter": "O",
       "summaryText": "Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-oda.png",
+          "alt": "Oda (counter) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).",
@@ -1960,7 +2005,7 @@
       "englishList": [
         "counter — open & closed"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2172,7 +2217,16 @@
       "slug": "sans-serif",
       "letter": "S",
       "summaryText": "Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-sans.png",
+          "alt": "Sans Serif (serifsiz) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.",
@@ -2187,7 +2241,7 @@
       "englishList": [
         "sans serif"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2239,7 +2293,16 @@
       "slug": "serif",
       "letter": "S",
       "summaryText": "Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-serif.png",
+          "alt": "Serif tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.",
@@ -2254,7 +2317,7 @@
       "englishList": [
         "serif"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2546,12 +2609,12 @@
       "summaryText": "Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.",
       "images": [
         {
-          "src": "assets/gorseller/uyumlama.png",
-          "alt": "Uyumlama (kerning) diyagramı: T ve ı karakterleri arası mesafe ayarı",
-          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
-          "captionText": "© “Tipografik Anatomi”",
-          "width": 700,
-          "height": 354
+          "src": "assets/gorseller/ttt-sozluk-uyumlama.png",
+          "alt": "Uyumlama (kerning) tipografi diyagramı: v ve a karakterleri arası mesafe ayarı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
         }
       ],
       "paragraphs": [

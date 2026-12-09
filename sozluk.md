@@ -9,6 +9,8 @@ Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları o
 ---
 
 ### Açıklık
+![Açıklık (aperture) tipografi diyagramı](assets/gorseller/ttt-sozluk-aciklik.png)
+
 Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.
 
 > ☞ Oda (counter) tamamen veya kısmen çevrelenmiş negatif alan (boşluk) iken, açıklık (aperture) bu kısmi alanın genişliğini veya açıklık derecesini ifade eder.
@@ -23,6 +25,8 @@ Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin u
 **İng.** *mean line, midline, x-line*
 
 ### Aşma
+![Aşma (overshoot) tipografi diyagramı](assets/gorseller/ttt-sozluk-asma.png)
+
 Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.
 
 **İng.** *overshoot*
@@ -43,8 +47,7 @@ Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak
 **İng.** *leg*
 
 ### Bağ
-![Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ örneği](assets/gorseller/bag.png)
-*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+![Bağ (ligature) tipografi diyagramı: standart bağ ve seçmeli bağ](assets/gorseller/ttt-sozluk-bag.png)
 
 Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür.
 
@@ -192,6 +195,8 @@ Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; ba
 **İng.** *oldstyle figures, oldstyle numerals*
 
 ### Gaga
+![Gaga (beak) tipografi diyagramı](assets/gorseller/ttt-sozluk-gaga.png)
+
 Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.
 
 **İng.** *beak*
@@ -299,6 +304,8 @@ d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.
 **İng.** *arc*
 
 ### Kırpma
+![Kırpma (ink trap) tipografi diyagramı](assets/gorseller/ttt-sozluk-kirpma.png)
+
 Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.
 
 > ☞ Baskı teknolojisinin evrimi ve ekrana yönelik yazıların kullanılmasıyla modern yazıyüzlerinde kırpmalar genellikle geleneksel niyetlerinden ziyade estetik ve biçimsel amaçlara hizmet eder. Eğer karakterin formuna pozitif alan eklenirse **Ters Kırpma** (Light Trap) olarak isimlendirilir.
@@ -370,6 +377,8 @@ Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
 **İng.** *tittle, dot*
 
 ### Oda
+![Oda (counter) tipografi diyagramı](assets/gorseller/ttt-sozluk-oda.png)
+
 Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).
 
 **İng.** *counter — open & closed*
@@ -411,6 +420,8 @@ Dik (roman) biçimlerin eğik konuma getirilip optik olarak düzeltilmesiyle olu
 **İng.** *oblique, slanted*
 
 ### Sans Serif
+![Sans Serif (serifsiz) tipografi diyagramı](assets/gorseller/ttt-sozluk-sans.png)
+
 Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.
 
 **İng.** *sans serif*
@@ -422,6 +433,8 @@ Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. 
 **İng.** *leading, line spacing*
 
 ### Serif
+![Serif tipografi diyagramı](assets/gorseller/ttt-sozluk-serif.png)
+
 Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.
 
 **İng.** *serif*
@@ -480,8 +493,7 @@ Dairesel biçimde sonlanan terminal.
 **İng.** *ball terminal*
 
 ### Uyumlama
-![Uyumlama (kerning) diyagramı: T ve ı karakterleri arası mesafe ayarı](assets/gorseller/uyumlama.png)
-*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+![Uyumlama (kerning) tipografi diyagramı: v ve a karakterleri arası mesafe ayarı](assets/gorseller/ttt-sozluk-uyumlama.png)
 
 Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.
 
