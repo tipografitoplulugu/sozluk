@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 87,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 15,
+    "imageCount": 26,
     "noteCount": 33,
     "multiSenseCount": 8,
     "exampleCount": 2,
@@ -218,7 +218,16 @@
       "slug": "ayak",
       "letter": "A",
       "summaryText": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-ayak.png",
+          "alt": "Ayak (foot) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
@@ -233,7 +242,7 @@
       "englishList": [
         "foot"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -245,7 +254,16 @@
       "slug": "bacak",
       "letter": "B",
       "summaryText": "Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-bacak.png",
+          "alt": "Bacak (leg) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.",
@@ -260,7 +278,7 @@
       "englishList": [
         "leg"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -427,7 +445,16 @@
       "slug": "calkanti",
       "letter": "Ç",
       "summaryText": "Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-calkanti.png",
+          "alt": "Çalkantı (swash) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.",
@@ -442,7 +469,7 @@
       "englishList": [
         "swash"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -454,7 +481,16 @@
       "slug": "catal",
       "letter": "Ç",
       "summaryText": "A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-catal.png",
+          "alt": "Çatal (crotch) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.",
@@ -483,7 +519,7 @@
       "englishList": [
         "crotch"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -608,12 +644,12 @@
       "summaryText": "Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.",
       "images": [
         {
-          "src": "assets/gorseller/cift-katli-yapi.png",
-          "alt": "Tek katlı ve çift katlı a ile g harfleri karşılaştırması",
-          "captionHtml": "© <a href=\"https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0\" target=\"_blank\" rel=\"noopener noreferrer\">“Tipografik Anatomi”</a>",
-          "captionText": "© “Tipografik Anatomi”",
-          "width": 1200,
-          "height": 600
+          "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
+          "alt": "Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
         }
       ],
       "paragraphs": [
@@ -724,7 +760,16 @@
       "slug": "diken",
       "letter": "D",
       "summaryText": "Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-diken.png",
+          "alt": "Diken (spur) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.",
@@ -739,7 +784,7 @@
       "englishList": [
         "spur"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -955,7 +1000,16 @@
       "slug": "eklem",
       "letter": "E",
       "summaryText": "Çizginin gövdeye bağlandığı yer.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-eklem.png",
+          "alt": "Eklem (joint) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Çizginin gövdeye bağlandığı yer.",
@@ -970,7 +1024,7 @@
       "englishList": [
         "joint"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -982,7 +1036,16 @@
       "slug": "eksen",
       "letter": "E",
       "summaryText": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya stres açısı denir. (bkz. stres)",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-eksen.png",
+          "alt": "Eksen (axis) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [],
       "senses": [
         {
@@ -1009,7 +1072,7 @@
       "englishList": [
         "axis"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1353,7 +1416,16 @@
       "slug": "ilmik",
       "letter": "İ",
       "summaryText": "Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-ilmik.png",
+          "alt": "İlmik (loop) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [],
       "senses": [
         {
@@ -1381,7 +1453,7 @@
         "loop",
         "lobe"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": false,
@@ -1462,7 +1534,16 @@
       "slug": "kanca",
       "letter": "K",
       "summaryText": "Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kanca.png",
+          "alt": "Kanca (hook) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.",
@@ -1477,7 +1558,7 @@
       "englishList": [
         "hook"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1576,7 +1657,16 @@
       "slug": "kase",
       "letter": "K",
       "summaryText": "d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kase.png",
+          "alt": "Kâse (bowl) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.",
@@ -1591,7 +1681,7 @@
       "englishList": [
         "bowl"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1603,7 +1693,16 @@
       "slug": "kemer",
       "letter": "K",
       "summaryText": "İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kemer.png",
+          "alt": "Kemer (arc) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.",
@@ -1618,7 +1717,7 @@
       "englishList": [
         "arc"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

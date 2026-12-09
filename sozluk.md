@@ -37,11 +37,15 @@ Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlı
 **İng.** *weight*
 
 ### Ayak
+![Ayak (foot) tipografi diyagramı](assets/gorseller/ttt-sozluk-ayak.png)
+
 Karakterin gövdesinin taban çizgisine oturan alt kısmı.
 
 **İng.** *foot*
 
 ### Bacak
+![Bacak (leg) tipografi diyagramı](assets/gorseller/ttt-sozluk-bacak.png)
+
 Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.
 
 **İng.** *leg*
@@ -78,11 +82,15 @@ Taban hattından büyük harf hattına kadar olan dikey mesafe.
 **İng.** *cap height*
 
 ### Çalkantı
+![Çalkantı (swash) tipografi diyagramı](assets/gorseller/ttt-sozluk-calkanti.png)
+
 Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.
 
 **İng.** *swash*
 
 ### Çatal
+![Çatal (crotch) tipografi diyagramı](assets/gorseller/ttt-sozluk-catal.png)
+
 A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.
 
 > ☞ Bazı kaynaklarda **çatal** (*crotch*), iki çizginin (örneğin *V* harfinde) birleştiği dar açı olarak da tanımlanmaktadır[^1]. İki çizginin üstte birleşerek oluşturduğu sivri uç veya tepe noktası [**tepe**](../tepe/) (*apex*), altta birleşerek oluşturduğu sivri uç ise [**dip**](../dip/) (*vertex*) olarak adlandırılır.
@@ -113,8 +121,7 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 **İng.** *ascender line*
 
 ### Çift Katlı Yapı
-![Tek katlı ve çift katlı a ile g harfleri karşılaştırması](assets/gorseller/cift-katli-yapi.png)
-*© [“Tipografik Anatomi”](https://www.dropbox.com/s/64q4rs22yp2xvh4/ttttipografikanatomii70x50.pdf?dl=0)*
+![Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
 
 Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
 
@@ -136,6 +143,8 @@ Tek bir dosya üzerinden ağırlık, genişlik, eğim ve optik boyut gibi eksenl
 **İng.** *variable font, OpenType font variations*
 
 ### Diken
+![Diken (spur) tipografi diyagramı](assets/gorseller/ttt-sozluk-diken.png)
+
 Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.
 
 **İng.** *spur*
@@ -179,11 +188,15 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 **İng.** *italic*
 
 ### Eklem
+![Eklem (joint) tipografi diyagramı](assets/gorseller/ttt-sozluk-eklem.png)
+
 Çizginin gövdeye bağlandığı yer.
 
 **İng.** *joint*
 
 ### Eksen
+![Eksen (axis) tipografi diyagramı](assets/gorseller/ttt-sozluk-eksen.png)
+
 1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya **stres açısı** denir. (bkz. stres)
 2. Değişken yazıtipinde ağırlık, genişlik, eğim veya optik boyut gibi bir tasarım özelliğinin belirli bir alt ve üst değer arasında değiştirilebildiği parametre.
 
@@ -254,6 +267,8 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 **İng.** *taper*
 
 ### İlmik
+![İlmik (loop) tipografi diyagramı](assets/gorseller/ttt-sozluk-ilmik.png)
+
 1. Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.
 2. El yazısı formundaki p, b, l ve benzeri harflerin iniş veya çıkışlarında bulunan, kapalı ya da açık odalı kısım.
 
@@ -274,6 +289,8 @@ Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hatt
 **İng.** *descender line*
 
 ### Kanca
+![Kanca (hook) tipografi diyagramı](assets/gorseller/ttt-sozluk-kanca.png)
+
 Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.
 
 **İng.** *hook*
@@ -296,11 +313,15 @@ Bir yazıtipinin içerdiği veya desteklediği harf, rakam, noktalama işareti v
 **İng.** *character set*
 
 ### Kâse
+![Kâse (bowl) tipografi diyagramı](assets/gorseller/ttt-sozluk-kase.png)
+
 d, b, o, g, D ve B gibi karakterlerde bulunan, odayı çevreleyen kısım.
 
 **İng.** *bowl*
 
 ### Kemer
+![Kemer (arc) tipografi diyagramı](assets/gorseller/ttt-sozluk-kemer.png)
+
 İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.
 
 **İng.** *arc*
