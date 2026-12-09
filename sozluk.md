@@ -143,6 +143,8 @@ Karakterin alt kısmında iki çizginin birleştiği nokta.
 **İng.** *vertex*
 
 ### Dirsek
+![Dirsek (bracket) tipografi diyagramı](assets/gorseller/ttt-sozluk-dirsek.png)
+
 Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.
 
 > ☞ Serif ile gövdenin bir dirsek aracılığıyla yumuşak ve üçgen/kama biçiminde birleşmesi **dirsekli** (bracketed); serif ile karakter gövdesinin bir dirsek aracılığı olmaksızın doğrudan ve keskin bir geçişle birleşmesi **dirseksiz** (unbracketed) olarak adlandırılır.
@@ -251,6 +253,8 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 **İng.** *loop, lobe*
 
 ### İniş
+![İniş (descender) tipografi diyagramı](assets/gorseller/ttt-sozluk-inis.png)
+
 Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.
 
 **İng.** *descender*
@@ -309,6 +313,8 @@ Kısaltılmış büyük harfler.
 **İng.** *small caps*
 
 ### Kol
+![Kol (arm) tipografi diyagramı](assets/gorseller/ttt-sozluk-kol.png)
+
 Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
 
 > ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^2]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^3]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].

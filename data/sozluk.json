@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 87,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 5,
+    "imageCount": 8,
     "noteCount": 33,
     "multiSenseCount": 8,
     "exampleCount": 2,
@@ -763,7 +763,16 @@
       "slug": "dirsek",
       "letter": "D",
       "summaryText": "Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-dirsek.png",
+          "alt": "Dirsek (bracket) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.",
@@ -784,7 +793,7 @@
       "englishList": [
         "bracket"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1349,7 +1358,16 @@
       "slug": "inis",
       "letter": "İ",
       "summaryText": "Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-inis.png",
+          "alt": "İniş (descender) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.",
@@ -1364,7 +1382,7 @@
       "englishList": [
         "descender"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1643,7 +1661,16 @@
       "slug": "kol",
       "letter": "K",
       "summaryText": "Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kol.png",
+          "alt": "Kol (arm) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.",
@@ -1693,7 +1720,7 @@
       "englishList": [
         "arm"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
