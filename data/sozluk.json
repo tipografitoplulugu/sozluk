@@ -3,11 +3,11 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 87,
+    "termCount": 88,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 26,
+    "imageCount": 30,
     "noteCount": 33,
-    "multiSenseCount": 8,
+    "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
       "A",
@@ -57,7 +57,7 @@
       "L": 1,
       "M": 0,
       "N": 1,
-      "O": 4,
+      "O": 5,
       "Ö": 0,
       "P": 1,
       "R": 1,
@@ -705,7 +705,16 @@
       "slug": "damla-terminal",
       "letter": "D",
       "summaryText": "Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-damla-terminal.png",
+          "alt": "Damla Terminal (teardrop terminal) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.",
@@ -720,7 +729,7 @@
       "englishList": [
         "teardrop terminal"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2120,6 +2129,54 @@
       "related": []
     },
     {
+      "term": "Omuz",
+      "slug": "omuz",
+      "letter": "O",
+      "summaryText": "Küçük h, m ve n gibi harflerde gövdeden dışa doğru uzanan, dışbükey kavisli çizgi.",
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-omuz.png",
+          "alt": "Omuz (shoulder) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
+      "paragraphs": [],
+      "senses": [
+        {
+          "number": 1,
+          "html": "Küçük h, m ve n gibi harflerde gövdeden dışa doğru uzanan, dışbükey kavisli çizgi.",
+          "text": "Küçük h, m ve n gibi harflerde gövdeden dışa doğru uzanan, dışbükey kavisli çizgi.",
+          "examples": [],
+          "english": [],
+          "englishRaw": ""
+        },
+        {
+          "number": 2,
+          "html": "Taşınabilir yazıda hurufatın kabartmalı baskı yüzünü çevreleyen, gövdenin düz üst yüzeyi.",
+          "text": "Taşınabilir yazıda hurufatın kabartmalı baskı yüzünü çevreleyen, gövdenin düz üst yüzeyi.",
+          "examples": [],
+          "english": [],
+          "englishRaw": ""
+        }
+      ],
+      "examples": [],
+      "notes": [],
+      "footnotes": [],
+      "englishRaw": "shoulder",
+      "englishList": [
+        "shoulder"
+      ],
+      "hasImages": true,
+      "hasNote": false,
+      "hasMultipleSenses": true,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": []
+    },
+    {
       "term": "Omurga",
       "slug": "omurga",
       "letter": "O",
@@ -2534,7 +2591,16 @@
       "slug": "tek-katli-yapi",
       "letter": "T",
       "summaryText": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
+          "alt": "Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
@@ -2549,7 +2615,7 @@
       "englishList": [
         "single storey"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2687,7 +2753,16 @@
       "slug": "top-terminal",
       "letter": "T",
       "summaryText": "Dairesel biçimde sonlanan terminal.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-top-terminal.png",
+          "alt": "Top Terminal (ball terminal) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Dairesel biçimde sonlanan terminal.",
@@ -2702,7 +2777,7 @@
       "englishList": [
         "ball terminal"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

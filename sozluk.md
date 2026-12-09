@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 87
+**Sözlükte yer alan terim sayısı:** 88
 
 ---
 
@@ -133,6 +133,8 @@ Bir karakterin biçimini oluşturan çizgisel öğelerden her biri.
 **İng.** *stroke*
 
 ### Damla Terminal
+![Damla Terminal (teardrop terminal) tipografi diyagramı](assets/gorseller/ttt-sozluk-damla-terminal.png)
+
 Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.
 
 **İng.** *teardrop terminal*
@@ -406,6 +408,14 @@ Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif 
 
 **İng.** *counter — open & closed*
 
+### Omuz
+![Omuz (shoulder) tipografi diyagramı](assets/gorseller/ttt-sozluk-omuz.png)
+
+1. Küçük h, m ve n gibi harflerde gövdeden dışa doğru uzanan, dışbükey kavisli çizgi.
+2. Taşınabilir yazıda hurufatın kabartmalı baskı yüzünü çevreleyen, gövdenin düz üst yüzeyi.
+
+**İng.** *shoulder*
+
 ### Omurga
 S harfinde bulunan ana kavisli çizgi.
 
@@ -482,6 +492,8 @@ Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğin
 **İng.** *movable type*
 
 ### Tek Katlı Yapı
+![Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
+
 Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
 
 **İng.** *single storey*
@@ -511,6 +523,8 @@ Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en
 **İng.** *hyphen*
 
 ### Top Terminal
+![Top Terminal (ball terminal) tipografi diyagramı](assets/gorseller/ttt-sozluk-top-terminal.png)
+
 Dairesel biçimde sonlanan terminal.
 
 **İng.** *ball terminal*
