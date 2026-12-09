@@ -311,13 +311,13 @@ Kısaltılmış büyük harfler.
 ### Kol
 Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
 
-> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^2]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) vuruşları kol kapsamında değerlendirir ve alt (yatay veya diyagonal) vuruşları bacak (*leg*) olarak ayırır[^3]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya gözyaşı terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
+> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^2]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^3]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
 
 **İng.** *arm*
 
 [^1]: Harris, D. (1995). *The art of calligraphy*. Dorling Kindersley. Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
 [^2]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
-[^3]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons. Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
+[^3]: Carter vd. (2015); Strizver, 2006.
 [^4]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### Koyuluk
