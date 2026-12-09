@@ -80,7 +80,8 @@ def slugify_tr(text: str) -> str:
 
 def strip_markdown_inline(text: str) -> str:
     """Convert inline markdown to clean plain text while preserving exact wording."""
-    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", text)
+    out = re.sub(r"\[\^([^\]]+)\]", "", text)
+    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", out)
     out = re.sub(r"`([^`]+)`", r"\1", out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"\1", out)
     out = re.sub(r"\*([^*]+)\*", r"\1", out)
@@ -224,6 +225,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
     senses: list[dict[str, Any]] = []
     examples: list[dict[str, str]] = []
     notes: list[dict[str, Any]] = []
+    footnotes: list[dict[str, str]] = []
     english_raw_parts: list[str] = []
     english_list: list[str] = []
 
@@ -339,6 +341,20 @@ def parse_term_block(block: str) -> dict[str, Any]:
             current_sense = None
             continue
 
+        # Footnote definition ([^1]: ...)
+        fn_match = re.match(r"^\[\^([^\]]+)\]:\s*(.+)$", stripped)
+        if fn_match and not raw_line.startswith(" "):
+            fn_id = fn_match.group(1).strip()
+            fn_md = fn_match.group(2).strip()
+            footnotes.append({
+                "id": fn_id,
+                "html": inline_md_to_html(fn_md),
+                "text": strip_markdown_inline(fn_md),
+            })
+            idx += 1
+            current_sense = None
+            continue
+
         # Plain definition paragraph
         para_lines = [stripped]
         idx += 1
@@ -350,6 +366,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
                 or nxt_stripped.startswith(">")
                 or nxt_stripped.startswith("**İng.**")
                 or re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", nxt_stripped)
+                or re.match(r"^\[\^[^\]]+\]:\s*", nxt_stripped)
                 or re.match(r"^\d+\.\s+", nxt_stripped)
                 or re.match(r"^\*\s+", nxt_stripped)
             ):
@@ -395,7 +412,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
 
     has_examples = bool(examples) or any(bool(s["examples"]) for s in senses)
 
-    return {
+    entry = {
         "term": term,
         "slug": slug,
         "letter": letter,
@@ -405,14 +422,58 @@ def parse_term_block(block: str) -> dict[str, Any]:
         "senses": senses,
         "examples": examples,
         "notes": notes,
+        "footnotes": footnotes,
         "englishRaw": english_raw,
         "englishList": english_list,
         "hasImages": len(images) > 0,
         "hasNote": len(notes) > 0,
         "hasMultipleSenses": len(senses) > 1,
         "hasExamples": has_examples,
+        "hasFootnotes": len(footnotes) > 0,
         "related": [],
     }
+    link_footnotes_in_entry(entry)
+    return entry
+
+
+def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
+    """Replace inline [^id] markers with accessible superscript links and validate definitions."""
+    fn_map: dict[str, tuple[int, str]] = {}
+    for idx, fn in enumerate(entry["footnotes"], 1):
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "-", fn["id"]).strip("-") or str(idx)
+        fn["safeId"] = safe_id
+        fn["number"] = idx
+        fn_map[fn["id"]] = (idx, safe_id)
+
+    ref_counts: dict[str, int] = {}
+    fn_ref_pattern = re.compile(r"\[\^([^\]]+)\]")
+
+    def _replace_refs(fragment: str) -> str:
+        def _repl(match: re.Match[str]) -> str:
+            fn_id = match.group(1).strip()
+            if fn_id not in fn_map:
+                raise ValueError(f"Undefined footnote [^{fn_id}] in term: {entry['term']}")
+            num, safe_id = fn_map[fn_id]
+            count = ref_counts.get(fn_id, 0) + 1
+            ref_counts[fn_id] = count
+            ref_dom_id = f"fnref-{safe_id}" if count == 1 else f"fnref-{safe_id}-{count}"
+            return (
+                f'<sup class="fn-ref" id="{ref_dom_id}">'
+                f'<a href="#fn-{safe_id}" aria-label="Dipnot {num}">{num}</a></sup>'
+            )
+
+        return fn_ref_pattern.sub(_repl, fragment)
+
+    for p in entry["paragraphs"]:
+        p["html"] = _replace_refs(p["html"])
+    for s in entry["senses"]:
+        s["html"] = _replace_refs(s["html"])
+        for ex in s["examples"]:
+            ex["html"] = _replace_refs(ex["html"])
+    for ex in entry["examples"]:
+        ex["html"] = _replace_refs(ex["html"])
+    for n in entry["notes"]:
+        n["html"] = _replace_refs(n["html"])
 
 
 def link_cross_references(terms: list[dict[str, Any]]) -> int:
@@ -688,6 +749,22 @@ def render_term_page_html(
             body_parts.append('            <span class="term-note-pointer" aria-hidden="true">☞</span>')
         body_parts.append(f'            <div class="term-note-content"><p>{note["html"]}</p></div>')
         body_parts.append("          </aside>")
+
+    if entry.get("footnotes"):
+        body_parts.append('          <section class="term-footnotes" aria-labelledby="term-footnotes-heading">')
+        body_parts.append('            <p id="term-footnotes-heading" class="term-box-label">Dipnotlar</p>')
+        body_parts.append('            <ol class="term-footnotes-list">')
+        for fn in entry["footnotes"]:
+            safe_id = fn["safeId"]
+            body_parts.append(f'              <li id="fn-{safe_id}" class="term-footnote-item">')
+            body_parts.append(f'                <span class="term-footnote-text">{fn["html"]}</span>')
+            body_parts.append(
+                f'                <a class="fn-backref" href="#fnref-{safe_id}" '
+                f'aria-label="Metne dön" title="Metne dön">↩</a>'
+            )
+            body_parts.append("              </li>")
+        body_parts.append("            </ol>")
+        body_parts.append("          </section>")
 
     if entry["related"]:
         body_parts.append('          <section class="term-related-section" aria-label="İlgili terimler">')

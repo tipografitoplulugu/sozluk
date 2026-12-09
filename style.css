@@ -976,6 +976,81 @@ mark.search-hit {
   margin: 0;
 }
 
+/* Footnotes */
+.fn-ref {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 0.08em;
+  scroll-margin-top: 2.5rem;
+}
+
+.fn-ref a {
+  color: var(--link);
+  text-decoration: none;
+  padding: 0.05em 0.22em;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.fn-ref a:hover,
+.fn-ref:target a {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+
+.term-footnotes {
+  margin-top: 1.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.term-footnotes-list {
+  margin: 0.55rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.term-footnotes-list li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.term-footnote-item {
+  margin-bottom: 0.55rem;
+  scroll-margin-top: 2rem;
+}
+
+.term-footnote-item:last-child {
+  margin-bottom: 0;
+}
+
+.term-footnote-item:target {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.2rem 0.45rem;
+  margin-left: -0.45rem;
+}
+
+.fn-backref {
+  margin-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.fn-backref:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .term-related-section {
   margin-top: 1.65rem;
   padding-top: 1.2rem;

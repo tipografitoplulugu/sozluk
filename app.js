@@ -246,6 +246,9 @@
       entry.notes.forEach(function (n) {
         parts.push(n.text);
       });
+      (entry.footnotes || []).forEach(function (fn) {
+        parts.push(fn.text);
+      });
 
       return Object.assign({}, entry, {
         _termTr: normalizeTr(entry.term),
