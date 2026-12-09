@@ -1001,6 +1001,16 @@ mark.search-hit {
   color: var(--accent-soft-ink);
 }
 
+.fn-ref + .fn-ref {
+  margin-left: 0;
+}
+
+.fn-ref + .fn-ref::before {
+  content: ",";
+  margin-right: 0.14em;
+  color: var(--muted);
+}
+
 .term-footnotes {
   margin-top: 1.85rem;
   padding-top: 1.25rem;

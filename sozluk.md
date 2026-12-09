@@ -85,9 +85,15 @@ Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakt
 ### Çatal
 A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.
 
-> ☞ Kaynaklarda çatal, hem açı hem de kesişim alanı olmak üzere iki farklı şekilde açıklanmaktadır. Çatalın üstte sonlanan kısmı **tepe** (apex) ve altta sonlanan kısmı **dip** (vertex) olarak adlandırılır.
+> ☞ Kaynaklarda **çatal** (*crotch*), iki vuruşun (örneğin *V* harfinde) birleştiği dar açı olarak tanımlanmaktadır[^1]. Buna karşılık iki vuruşun üstte birleşerek oluşturduğu sivri uç veya tepe noktası **tepe** (*apex*)[^1][^2][^3][^4], altta birleşerek oluşturduğu sivri uç ise **dip** (*vertex*) olarak adlandırılır[^5].
 
 **İng.** *crotch*
+
+[^1]: Felici, J. (2012). *The complete manual of typography: A guide to setting perfect type* (2nd ed.). Adobe Press.
+[^2]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
+[^3]: Harris, D. (1995). *The art of calligraphy*. Dorling Kindersley.
+[^4]: Baines, P., & Haslam, A. (2002). *Type & typography*. Laurence King Publishing.
+[^5]: Stocks, E. J. (2024). *Universal principles of typography: 100 key concepts for choosing and using type*. Rockport Publishers.
 
 ### Çatı
 Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarının hizalandığı, taban hattına paralel hayalî hat. Büyük harf hattı.
