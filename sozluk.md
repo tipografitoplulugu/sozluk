@@ -620,8 +620,6 @@ Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yaz
 **İng.** *type specimen*
 
 ### Yazıtipi (Font)
-![Yazıyüzü, ağırlık ve yazıtipi ilişkisi diyagramı (Open Sans)](assets/gorseller/yazitipi-font.png)
-
 1. **Taşınabilir Yazıtipi:** Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.
    * **Örnek:** Bembo Std, Book, Italic, 14pt. “Dizgi ustası, Baskerville yazıyüzünün bulunduğu yere giderek Baskerville-Kalın-Eğik-12 punto çekmecesini dikkatlice dışarı çıkarttı.”
    * **İng.** *movable type, font*

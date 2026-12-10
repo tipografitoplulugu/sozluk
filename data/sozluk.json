@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 89,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 43,
+    "imageCount": 42,
     "noteCount": 36,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -3238,16 +3238,7 @@
       "slug": "yazitipi-font",
       "letter": "Y",
       "summaryText": "Taşınabilir Yazıtipi: Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.",
-      "images": [
-        {
-          "src": "assets/gorseller/yazitipi-font.png",
-          "alt": "Yazıyüzü, ağırlık ve yazıtipi ilişkisi diyagramı (Open Sans)",
-          "captionHtml": "",
-          "captionText": "",
-          "width": 700,
-          "height": 361
-        }
-      ],
+      "images": [],
       "paragraphs": [],
       "senses": [
         {
@@ -3291,7 +3282,7 @@
         "font",
         "computer font"
       ],
-      "hasImages": true,
+      "hasImages": false,
       "hasNote": false,
       "hasMultipleSenses": true,
       "hasExamples": true,
