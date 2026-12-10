@@ -157,7 +157,24 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "zemin-taban-hatti",
+          "term": "Zemin (Taban Hattı)"
+        },
+        {
+          "slug": "yazitipi-font",
+          "term": "Yazıtipi (Font)"
+        },
+        {
+          "slug": "x-yuksekligi",
+          "term": "x-yüksekliği"
+        },
+        {
+          "slug": "asma",
+          "term": "Aşma"
+        }
+      ]
     },
     {
       "term": "Aşma",
@@ -533,7 +550,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "tepe",
+          "term": "Tepe"
+        },
+        {
+          "slug": "dip",
+          "term": "Dip"
+        }
+      ]
     },
     {
       "term": "Çatı",
@@ -1113,12 +1139,7 @@
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [
-        {
-          "slug": "stres",
-          "term": "Stres"
-        }
-      ]
+      "related": []
     },
     {
       "term": "Eski Biçem Rakamlar",
@@ -1398,7 +1419,24 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "oda",
+          "term": "Oda"
+        },
+        {
+          "slug": "kase",
+          "term": "Kâse"
+        },
+        {
+          "slug": "x-yuksekligi",
+          "term": "x-yüksekliği"
+        },
+        {
+          "slug": "aciklik",
+          "term": "Açıklık"
+        }
+      ]
     },
     {
       "term": "Harf Döşemesi",
@@ -1521,7 +1559,20 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "serif",
+          "term": "Serif"
+        },
+        {
+          "slug": "terminal",
+          "term": "Terminal"
+        },
+        {
+          "slug": "cizgi",
+          "term": "Çizgi"
+        }
+      ]
     },
     {
       "term": "İlmik",
@@ -2691,12 +2742,7 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [
-        {
-          "slug": "eksen",
-          "term": "Eksen"
-        }
-      ]
+      "related": []
     },
     {
       "term": "Taşınabilir Yazı",
@@ -3121,7 +3167,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "omuz",
+          "term": "Omuz"
+        },
+        {
+          "slug": "kemer",
+          "term": "Kemer"
+        }
+      ]
     },
     {
       "term": "Yazı",

@@ -483,10 +483,12 @@ def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
 
 
 def link_cross_references(terms: list[dict[str, Any]]) -> int:
-    """Link explicit 'bkz.' references to sibling term pages without altering prose."""
+    """Link explicit 'bkz.' references to sibling term pages and derive related terms from notes."""
     lookup: dict[str, dict[str, str]] = {}
+    slug_lookup: dict[str, dict[str, str]] = {}
     for entry in terms:
         info = {"slug": entry["slug"], "term": entry["term"]}
+        slug_lookup[entry["slug"]] = info
         lookup[tr_lower(entry["term"])] = info
         base_name = re.sub(r"\s*\([^)]*\)$", "", entry["term"]).strip()
         if base_name:
@@ -497,6 +499,10 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
 
     bkz_pattern = re.compile(
         r"(bkz\.\s*)(<strong>([^<]+)</strong>|([A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû\- ]+?))(?=[).,;:]|\s*\(|$)",
+        re.IGNORECASE,
+    )
+    inline_term_href_pattern = re.compile(
+        r'<a\b[^>]*\bclass="inline-term-link"[^>]*\bhref="\.\./([a-z0-9-]+)/?"',
         re.IGNORECASE,
     )
 
@@ -554,17 +560,31 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         return bkz_pattern.sub(_repl, fragment)
 
     for entry in terms:
-        related: list[dict[str, str]] = []
+        resolved_bkz: list[dict[str, str]] = []
         for p in entry["paragraphs"]:
-            p["html"] = _link_html_fragment(p["html"], entry["slug"], related)
+            p["html"] = _link_html_fragment(p["html"], entry["slug"], resolved_bkz)
         for s in entry["senses"]:
-            s["html"] = _link_html_fragment(s["html"], entry["slug"], related)
+            s["html"] = _link_html_fragment(s["html"], entry["slug"], resolved_bkz)
             for ex in s["examples"]:
-                ex["html"] = _link_html_fragment(ex["html"], entry["slug"], related)
+                ex["html"] = _link_html_fragment(ex["html"], entry["slug"], resolved_bkz)
         for ex in entry["examples"]:
-            ex["html"] = _link_html_fragment(ex["html"], entry["slug"], related)
+            ex["html"] = _link_html_fragment(ex["html"], entry["slug"], resolved_bkz)
         for n in entry["notes"]:
-            n["html"] = _link_html_fragment(n["html"], entry["slug"], related)
+            n["html"] = _link_html_fragment(n["html"], entry["slug"], resolved_bkz)
+
+        related: list[dict[str, str]] = []
+        for n in entry["notes"]:
+            for match in inline_term_href_pattern.finditer(n["html"]):
+                target_slug = match.group(1)
+                target = slug_lookup.get(target_slug)
+                if not target:
+                    raise ValueError(
+                        f"Invalid inline term link '../{target_slug}/' in note of term: {entry['term']}"
+                    )
+                if target["slug"] == entry["slug"]:
+                    continue
+                if not any(item["slug"] == target["slug"] for item in related):
+                    related.append(target)
         entry["related"] = related
 
         raw_blob = " ".join(
@@ -573,7 +593,7 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             + [n["text"] for n in entry["notes"]]
         )
         bkz_count_in_entry = len(re.findall(r"\bbkz\.", raw_blob, re.IGNORECASE))
-        if bkz_count_in_entry > 0 and not related:
+        if bkz_count_in_entry > 0 and not resolved_bkz:
             raise ValueError(f"Unresolved bkz. reference in term: {entry['term']}")
 
     return total_links
