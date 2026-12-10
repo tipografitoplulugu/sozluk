@@ -10,6 +10,7 @@ import re
 import shutil
 import struct
 import sys
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -690,7 +691,7 @@ def render_term_page_html(
     term_attr = html.escape(entry["term"], quote=True)
     desc_attr = html.escape(entry["summaryText"], quote=True)
     letter_escaped = html.escape(entry["letter"], quote=False)
-    letter_url = html.escape(entry["letter"], quote=True)
+    letter_url = urllib.parse.quote(entry["letter"], safe="")
     canonical_url = f"{CANONICAL_BASE}/terim/{entry['slug']}/"
 
     og_image_tag = ""
@@ -1031,7 +1032,7 @@ def write_dist_bundle(
 
     assets_src = ROOT_DIR / "assets"
     if assets_src.exists():
-        shutil.copytree(assets_src, dist_dir / "assets")
+        shutil.copytree(assets_src, dist_dir / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
 
     dist_data_dir = dist_dir / "data"
     dist_data_dir.mkdir(parents=True, exist_ok=True)

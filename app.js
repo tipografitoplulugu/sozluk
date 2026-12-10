@@ -141,6 +141,12 @@
     } catch (e) {}
   }
 
+  function clearUrlQueryParams() {
+    if (window.location.search && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    }
+  }
+
   function restoreNavState() {
     var params = new URLSearchParams(window.location.search);
     var harfParam = params.get('harf');
@@ -367,22 +373,59 @@
       els.resultsStatus.innerHTML = 'TOPLAM <strong>' + count + '</strong> TERİM LİSTELENİYOR';
     } else {
       els.resultsStatus.innerHTML =
-        parts.join(' · ').toUpperCase() + ' İÇİN <strong>' + count + '</strong> TERİM LİSTELENİYOR';
+        parts.join(' · ').toLocaleUpperCase('tr-TR') + ' İÇİN <strong>' + count + '</strong> TERİM LİSTELENİYOR';
     }
   }
 
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function tokenToTrRegexPattern(token) {
+    var normalized = normalizeTr(token);
+    var pattern = '';
+    for (var i = 0; i < normalized.length; i += 1) {
+      var ch = normalized.charAt(i);
+      if (ch === 'a') {
+        pattern += '[aAâÂ]';
+      } else if (ch === 'i') {
+        pattern += '[iİîÎ]';
+      } else if (ch === 'ı') {
+        pattern += '[ıI]';
+      } else if (ch === 'u') {
+        pattern += '[uUûÛ]';
+      } else {
+        var upper = ch.toLocaleUpperCase('tr-TR');
+        if (upper !== ch) {
+          pattern += '[' + escapeRegExp(ch) + escapeRegExp(upper) + ']';
+        } else {
+          pattern += escapeRegExp(ch);
+        }
+      }
+    }
+    return pattern;
+  }
+
   /* Highlight matched tokens safely on plain text */
-  function highlightPlainText(text, query) {
+  function highlightPlainText(text, query, isEnglish) {
     var clean = query.trim();
     if (!clean) return escapeHtml(text);
 
     var tokens = clean.split(/\s+/).filter(Boolean);
     if (tokens.length === 0) return escapeHtml(text);
 
-    var escapedTokens = tokens.map(function (t) {
-      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    tokens.sort(function (a, b) {
+      return b.length - a.length;
     });
-    var regex = new RegExp('(' + escapedTokens.join('|') + ')', 'gi');
+
+    var patterns = tokens
+      .map(function (t) {
+        return isEnglish ? escapeRegExp(t) : tokenToTrRegexPattern(t);
+      })
+      .filter(Boolean);
+    if (patterns.length === 0) return escapeHtml(text);
+
+    var regex = new RegExp('(' + patterns.join('|') + ')', isEnglish ? 'gi' : 'g');
     var result = '';
     var lastIndex = 0;
     var match;
@@ -406,7 +449,7 @@
 
     var href = buildTermHref(entry.slug);
     var titleHtml = highlightPlainText(entry.term, query);
-    var engHtml = highlightPlainText(entry.englishRaw, query);
+    var engHtml = highlightPlainText(entry.englishRaw, query, true);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
 
     card.innerHTML =
@@ -439,7 +482,7 @@
 
     var href = buildTermHref(entry.slug);
     var titleHtml = highlightPlainText(entry.term, query);
-    var engHtml = highlightPlainText(entry.englishRaw, query);
+    var engHtml = highlightPlainText(entry.englishRaw, query, true);
     var excerptHtml = highlightPlainText(entry.summaryText, query);
 
     row.innerHTML =
@@ -538,6 +581,7 @@
     els.searchWrap.classList.remove('has-query');
 
     clearNavState();
+    clearUrlQueryParams();
     syncAlphabetBarSelection();
     renderTerms();
   }
@@ -594,6 +638,7 @@
       if (!btn || btn.disabled) return;
       var chosen = btn.dataset.letter || null;
       state.letter = state.letter === chosen ? null : chosen;
+      clearUrlQueryParams();
       syncAlphabetBarSelection();
       renderTerms();
     });
