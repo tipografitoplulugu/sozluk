@@ -253,7 +253,7 @@ Bir karakterin yapısını taşıyan dikey çizgi.
 
 Küçük e harfinin içinde bulunan kapalı oda.
 
-> ☞ Kaynakların bir bölümü **göz** (*eye*) terimini küçük *e* harfinin üstte kalan kapalı bölümü (kapalı iç boşluğu) olarak tanımlar ve anatomi şemalarında bu biçimde gösterir[^1][^2]. Buna karşılık Bringhurst, terimi [**kâse**](../kase/) (*bowl*) ile eş anlamlı kabul ederek büyük *C, G, O* ile küçük *b, c, e, o, p* gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder[^3]. Aynı kaynakta *large eye* (büyük göz) ifadesinin geniş bir [**x-yüksekliği**](../x-yuksekligi/), *open eye* (açık göz) ifadesinin ise geniş bir [**açıklık**](../aciklik/) anlamına geldiği belirtilir[^3].
+> ☞ Kaynakların bir bölümü **göz** (*eye*) terimini küçük *e* harfinin üstte kalan kapalı [**oda**](../oda/) bölümü olarak tanımlar ve anatomi şemalarında bu biçimde gösterir[^1][^2]. Buna karşılık Bringhurst, terimi [**kâse**](../kase/) (*bowl*) ile eş anlamlı kabul ederek büyük *C, G, O* ile küçük *b, c, e, o, p* gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder[^3]. Aynı kaynakta *large eye* (büyük göz) ifadesinin geniş bir [**x-yüksekliği**](../x-yuksekligi/), *open eye* (açık göz) ifadesinin ise geniş bir [**açıklık**](../aciklik/) anlamına geldiği belirtilir[^3].
 
 **İng.** *eye*
 
