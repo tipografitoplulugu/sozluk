@@ -66,7 +66,7 @@ Bağlar, **standart** ve **seçmeli** *(discretionary ligatures)* olmak üzere i
 
 Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 
-> ☞ Felici, *finial* terimini bir sözcüğün, cümlenin veya satırın sonunda kullanılmak üzere tasarlanan [çalkantılı](../calkanti/) (*swash*) [küçük harf](../kucuk-harf/) varyasyonu (*terminal character*) olarak tanımlar ve bunu çizgi ucu anlamındaki [**terminal**](../terminal/) teriminden ayırır[^1]. Bu biçimlerin kaligrafik bir geleneğe dayandığını, çok az [yazıtipinin](../yazitipi-font/) bunları alternatif karakter (*alternate sorts*) olarak sunduğunu ve gündelik metin [dizgisi](../dizgi/) için uygun olmadığını belirtir[^1]. Lupton ise harf anatomisi şemasında *finial* ve *terminal* terimlerine iki ayrı anatomik etiket olarak yer verir, ancak *finial* için metinsel bir tanım sunmaz[^2].
+> ☞ Felici, *finial* terimini bir sözcüğün, cümlenin veya satırın sonunda kullanılmak üzere tasarlanan [çalkantılı](../calkanti/) (*swash*) [küçük harf](../kucuk-harf/) varyasyonu (*terminal character*) olarak tanımlar ve bunu [**terminal**](../terminal/) teriminden ayırır[^1]. Bu biçimlerin kaligrafik bir geleneğe dayandığını, çok az [yazıtipinin](../yazitipi-font/) bunları alternatif karakter (*alternate sorts*) olarak sunduğunu ve gündelik metin [dizgisi](../dizgi/) için uygun olmadığını belirtir[^1]. Lupton ise harf anatomisi şemasında *finial* ve *terminal* terimlerine iki ayrı anatomik etiket olarak yer verir ancak *finial* için bir tanım sunmaz[^2].
 
 **İng.** *finial*
 
