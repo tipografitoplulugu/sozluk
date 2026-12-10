@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 89,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 37,
+    "imageCount": 41,
     "noteCount": 36,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -120,7 +120,16 @@
       "slug": "ana-hat",
       "letter": "A",
       "summaryText": "Bir yazıtipinde, taban hattına (baseline) paralel uzanan ve hem çıkışı olmayan küçük harflerin (a, c, e, m, x vb.) hem de iniş ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-ana-hat.png",
+          "alt": "Ana hat (mean line) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a>, <a class=\"inline-term-link\" href=\"../zemin-taban-hatti/\">taban hattına</a> (baseline) paralel uzanan ve hem <a class=\"inline-term-link\" href=\"../cikis/\">çıkışı</a> olmayan <a class=\"inline-term-link\" href=\"../kucuk-harf/\">küçük harflerin</a> (a, c, e, m, x vb.) hem de <a class=\"inline-term-link\" href=\"../inis/\">iniş</a> ve <a class=\"inline-term-link\" href=\"../cikis/\">çıkışa</a> sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
@@ -143,7 +152,7 @@
         "midline",
         "x-line"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -609,7 +618,16 @@
       "slug": "cikis-hatti",
       "letter": "Ç",
       "summaryText": "Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-cikis-hatti.png",
+          "alt": "Çıkış hattı (ascender line) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.",
@@ -630,7 +648,7 @@
       "englishList": [
         "ascender line"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1586,7 +1604,16 @@
       "slug": "inis-hatti",
       "letter": "İ",
       "summaryText": "Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-inis-hatti.png",
+          "alt": "İniş hattı (descender line) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.",
@@ -1607,7 +1634,7 @@
       "englishList": [
         "descender line"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2962,7 +2989,16 @@
       "slug": "x-yuksekligi",
       "letter": "X",
       "summaryText": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-x-yuksekligi.png",
+          "alt": "x-yüksekliği (x-height) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
@@ -2977,7 +3013,7 @@
       "englishList": [
         "x-height"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

@@ -18,6 +18,8 @@ Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi a�
 **İng.** *aperture*
 
 ### Ana Hat
+![Ana hat (mean line) tipografi diyagramı](assets/gorseller/ttt-sozluk-ana-hat.png)
+
 Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../zemin-taban-hatti/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve [çıkışa](../cikis/) sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
 
 > ☞ [Taban hattı](../zemin-taban-hatti/) ile ana hat arasındaki dikey mesafe, [yazıtipinin](../yazitipi-font/) [x-yüksekliğini](../x-yuksekligi/) (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe [aşabilir](../asma/) (overshoot).
@@ -114,6 +116,8 @@ Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 **İng.** *ascender*
 
 ### Çıkış Hattı
+![Çıkış hattı (ascender line) tipografi diyagramı](assets/gorseller/ttt-sozluk-cikis-hatti.png)
+
 Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.
 
 > ☞ Çıkış hattını, yazıtipindeki en yüksek noktaya ulaşan karakterin çıkışı belirler ve büyük harf yüksekliğini belirleyen çatının (büyük harf hattı) üzerinde yer alabilir.
@@ -301,6 +305,8 @@ Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen 
 **İng.** *descender*
 
 ### İniş Hattı
+![İniş hattı (descender line) tipografi diyagramı](assets/gorseller/ttt-sozluk-inis-hatti.png)
+
 Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin taban hattının altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.
 
 > ☞ İniş hattını, yazıtipindeki en alt noktaya ulaşan karakterin inişi belirler. Bazı kaynaklarda *beard line* (sakal çizgisi) olarak da anılır.
@@ -567,6 +573,8 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 **İng.** *em dash*
 
 ### x-yüksekliği
+![x-yüksekliği (x-height) tipografi diyagramı](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
+
 Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.
 
 **İng.** *x-height*
