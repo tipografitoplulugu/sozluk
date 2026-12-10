@@ -28,13 +28,17 @@
     heroStatTerms: document.getElementById('hero-stat-terms'),
     heroStatDiagrams: document.getElementById('hero-stat-diagrams'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
-    heroSpotlight: document.getElementById('hero-spotlight'),
-    spotlightShuffle: document.getElementById('spotlight-shuffle'),
-    spotlightLink: document.getElementById('spotlight-link'),
-    spotlightFrame: document.getElementById('spotlight-frame'),
-    spotlightImg: document.getElementById('spotlight-img'),
-    spotlightTerm: document.getElementById('spotlight-term'),
-    spotlightEnglish: document.getElementById('spotlight-english'),
+    discoverBtn: document.getElementById('discover-term-btn'),
+    discoverPanel: document.getElementById('discover-panel'),
+    discoverShuffle: document.getElementById('discover-shuffle'),
+    discoverClose: document.getElementById('discover-close'),
+    discoverMediaLink: document.getElementById('discover-media-link'),
+    discoverFrame: document.getElementById('discover-frame'),
+    discoverImg: document.getElementById('discover-img'),
+    discoverTitleLink: document.getElementById('discover-title-link'),
+    discoverEnglish: document.getElementById('discover-english'),
+    discoverExcerpt: document.getElementById('discover-excerpt'),
+    discoverCta: document.getElementById('discover-cta'),
     toolbarWrapper: document.getElementById('toolbar-wrapper'),
     searchWrap: document.querySelector('.toolbar-search'),
     searchInput: document.getElementById('search-input'),
@@ -583,9 +587,9 @@
     els.dictionaryRoot.appendChild(frag);
   }
 
-  /* Hero Diagram Spotlight */
-  function renderSpotlight(avoidSlug) {
-    if (!els.heroSpotlight || !state.illustratedTerms.length) return;
+  /* Discover Term Panel */
+  function openDiscoverPanel(avoidSlug) {
+    if (!els.discoverPanel || !state.illustratedTerms.length) return;
     var pool = state.illustratedTerms;
     if (avoidSlug && pool.length > 1) {
       pool = pool.filter(function (item) {
@@ -595,15 +599,35 @@
     var chosen = pool[Math.floor(Math.random() * pool.length)];
     if (!chosen || !chosen.images || !chosen.images.length) return;
     var img = chosen.images[0];
+    var href = buildTermHref(chosen.slug);
 
     state.spotlightSlug = chosen.slug;
-    els.spotlightLink.href = buildTermHref(chosen.slug);
-    els.spotlightLink.dataset.termSlug = chosen.slug;
-    els.spotlightImg.src = './' + img.src;
-    els.spotlightImg.alt = img.alt || chosen.term;
-    els.spotlightTerm.textContent = chosen.term;
-    els.spotlightEnglish.textContent = chosen.englishRaw || '';
-    els.heroSpotlight.hidden = false;
+    els.discoverMediaLink.href = href;
+    els.discoverMediaLink.dataset.termSlug = chosen.slug;
+    els.discoverTitleLink.href = href;
+    els.discoverTitleLink.dataset.termSlug = chosen.slug;
+    els.discoverCta.href = href;
+    els.discoverCta.dataset.termSlug = chosen.slug;
+
+    els.discoverImg.src = './' + img.src;
+    els.discoverImg.alt = img.alt || chosen.term;
+    els.discoverTitleLink.textContent = chosen.term;
+    els.discoverEnglish.textContent = chosen.englishRaw || '';
+    els.discoverExcerpt.textContent = chosen.summaryText || '';
+
+    els.discoverPanel.hidden = false;
+    if (els.discoverBtn) {
+      els.discoverBtn.setAttribute('aria-expanded', 'true');
+    }
+    announce(chosen.term + ' terimi keşif alanında gösteriliyor.');
+  }
+
+  function closeDiscoverPanel() {
+    if (!els.discoverPanel || els.discoverPanel.hidden) return;
+    els.discoverPanel.hidden = true;
+    if (els.discoverBtn) {
+      els.discoverBtn.setAttribute('aria-expanded', 'false');
+    }
   }
 
   /* Filter reset */
@@ -616,6 +640,7 @@
 
     clearNavState();
     clearUrlQueryParams();
+    closeDiscoverPanel();
     syncAlphabetBarSelection();
     renderTerms();
   }
@@ -633,6 +658,9 @@
       var hasQuery = state.query.length > 0;
       els.searchClear.hidden = !hasQuery;
       els.searchWrap.classList.toggle('has-query', hasQuery);
+      if (hasQuery) {
+        closeDiscoverPanel();
+      }
       renderTerms();
     });
 
@@ -734,19 +762,32 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    if (els.spotlightShuffle) {
-      els.spotlightShuffle.addEventListener('click', function () {
-        renderSpotlight(state.spotlightSlug);
+    if (els.discoverBtn) {
+      els.discoverBtn.addEventListener('click', function () {
+        openDiscoverPanel(state.spotlightSlug);
       });
     }
 
-    if (els.spotlightLink) {
-      els.spotlightLink.addEventListener('click', saveNavState);
+    if (els.discoverShuffle) {
+      els.discoverShuffle.addEventListener('click', function () {
+        openDiscoverPanel(state.spotlightSlug);
+      });
     }
 
-    if (els.spotlightFrame) {
+    if (els.discoverClose) {
+      els.discoverClose.addEventListener('click', function () {
+        closeDiscoverPanel();
+        if (els.discoverBtn) els.discoverBtn.focus();
+      });
+    }
+
+    [els.discoverMediaLink, els.discoverTitleLink, els.discoverCta].forEach(function (link) {
+      if (link) link.addEventListener('click', saveNavState);
+    });
+
+    if (els.discoverFrame) {
       ['contextmenu', 'dragstart', 'selectstart'].forEach(function (evtName) {
-        els.spotlightFrame.addEventListener(evtName, function (e) {
+        els.discoverFrame.addEventListener(evtName, function (e) {
           e.preventDefault();
         });
       });
@@ -794,7 +835,6 @@
         state.illustratedTerms = state.terms.filter(function (t) {
           return Array.isArray(t.images) && t.images.length > 0;
         });
-        renderSpotlight(null);
 
         var savedScrollY = restoreNavState();
         renderAlphabetBar();

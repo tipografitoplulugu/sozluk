@@ -79,45 +79,19 @@
     <hr class="hero-rule">
 
     <section class="sozluk-hero" aria-labelledby="hero-title">
-      <div class="sozluk-hero-grid">
-        <div class="sozluk-hero-main">
-          <p class="hero-eyebrow">SÖZLÜK</p>
-          <h1 id="hero-title" class="sozluk-h1" aria-label="Tipografi Sözlüğü">Tipogra<span class="lig-fi" lang="en">fi</span> Sözlüğü</h1>
-          <p id="hero-lead" class="sozluk-hero-copy">
-            Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.
-          </p>
-          <div class="hero-stats-strip" aria-label="Sözlük özeti">
-            <span id="hero-stat-terms"><strong>90</strong> TERİM</span>
-            <span class="nav-sep" aria-hidden="true">·</span>
-            <span id="hero-stat-diagrams"><strong>45</strong> DİYAGRAM</span>
-            <span class="nav-sep" aria-hidden="true">·</span>
-            <span id="hero-updated-at" class="hero-updated-at">SON GÜNCELLEME: 1 KASIM 2026</span>
-          </div>
+      <div class="sozluk-hero-main">
+        <p class="hero-eyebrow">SÖZLÜK</p>
+        <h1 id="hero-title" class="sozluk-h1" aria-label="Tipografi Sözlüğü">Tipogra<span class="lig-fi" lang="en">fi</span> Sözlüğü</h1>
+        <p id="hero-lead" class="sozluk-hero-copy">
+          Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.
+        </p>
+        <div class="hero-stats-strip" aria-label="Sözlük özeti">
+          <span id="hero-stat-terms"><strong>90</strong> TERİM</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <span id="hero-stat-diagrams"><strong>45</strong> DİYAGRAM</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <span id="hero-updated-at" class="hero-updated-at">SON GÜNCELLEME: 10 ARALIK 2026</span>
         </div>
-
-        <aside id="hero-spotlight" class="hero-spotlight" aria-label="Öne çıkan terim diyagramı" hidden>
-          <div class="hero-spotlight-head">
-            <span class="hero-spotlight-label">
-              <span class="hero-spotlight-dot" aria-hidden="true"></span>
-              TERİM KEŞFET
-            </span>
-            <button id="spotlight-shuffle" class="hero-spotlight-shuffle" type="button" aria-label="Başka bir terim göster">
-              Başka terim ↻
-            </button>
-          </div>
-          <a id="spotlight-link" class="hero-spotlight-link" href="./terim/tac/">
-            <div id="spotlight-frame" class="hero-spotlight-frame">
-              <img id="spotlight-img" src="" alt="" width="1500" height="750" draggable="false" loading="eager" decoding="async">
-            </div>
-            <div class="hero-spotlight-foot">
-              <div class="hero-spotlight-names">
-                <strong id="spotlight-term" class="hero-spotlight-term"></strong>
-                <span id="spotlight-english" class="hero-spotlight-english"></span>
-              </div>
-              <span class="hero-spotlight-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
-        </aside>
       </div>
     </section>
 
@@ -149,6 +123,20 @@
             </svg>
           </button>
         </div>
+
+        <button
+          id="discover-term-btn"
+          class="toolbar-discover-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="discover-panel"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <path d="M21 3v6h-6"></path>
+          </svg>
+          <span>Terim keşfet</span>
+        </button>
 
         <div class="toolbar-sort">
           <select id="sort-select" class="toolbar-sort-select" aria-label="Sıralama">
@@ -189,6 +177,38 @@
     </section>
 
     <main id="sozluk-icerik" tabindex="-1">
+      <aside id="discover-panel" class="discover-panel" aria-label="Keşfedilen terim" hidden>
+        <div class="discover-panel-head">
+          <span class="discover-panel-label">
+            <span class="discover-panel-dot" aria-hidden="true"></span>
+            TERİM KEŞFET
+          </span>
+          <div class="discover-panel-actions">
+            <button id="discover-shuffle" class="discover-shuffle-btn" type="button">Başka terim ↻</button>
+            <button id="discover-close" class="discover-close-btn" type="button" aria-label="Önizlemeyi kapat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="discover-panel-body">
+          <a id="discover-media-link" class="discover-media-link" href="./terim/tac/">
+            <div id="discover-frame" class="discover-frame">
+              <img id="discover-img" src="" alt="" width="1500" height="750" draggable="false" loading="eager" decoding="async">
+            </div>
+          </a>
+          <div class="discover-info">
+            <h2 class="discover-title">
+              <a id="discover-title-link" class="discover-title-link" href="./terim/tac/"></a>
+            </h2>
+            <p id="discover-english" class="discover-english"></p>
+            <p id="discover-excerpt" class="discover-excerpt"></p>
+            <a id="discover-cta" class="discover-cta" href="./terim/tac/">Terim sayfasına git →</a>
+          </div>
+        </div>
+      </aside>
+
       <div id="dictionary-root" class="dictionary-root"></div>
 
       <section id="empty-state" class="empty-state" hidden aria-live="polite">

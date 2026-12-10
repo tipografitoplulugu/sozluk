@@ -666,4 +666,4 @@ Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizad
 
 ---
 
-*Son Güncelleme: 1 Kasım 2026*
+*Son Güncelleme: 10 Aralık 2026*
