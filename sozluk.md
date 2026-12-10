@@ -156,6 +156,8 @@ Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çiz
 **İng.** *spur*
 
 ### Dip
+![Dip (vertex) tipografi diyagramı](assets/gorseller/ttt-sozluk-dip.png)
+
 Karakterin alt kısmında iki çizginin birleştiği nokta.
 
 > ☞ V ve v harflerinde çizgiler alt kısımda tek bir noktada, W ve w harflerinde ise iki ayrı noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Üst kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. **tepe** (apex).
@@ -528,6 +530,8 @@ Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
 **İng.** *single storey*
 
 ### Tepe
+![Tepe (apex) tipografi diyagramı](assets/gorseller/ttt-sozluk-tepe.png)
+
 Karakterin üst kısmında iki çizginin birleştiği nokta.
 
 > ☞ A harfinde çizgiler üst kısımda tek bir noktada buluşur. W ve w harflerinde ise ortadaki iki çizgi üstte tek bir noktada birleşir. Bu noktalar sivri, yatay kesilmiş veya yuvarlatılmış olabilir. Alt kısımda çizgilerin birleşmesiyle oluşan nokta için bkz. **dip** (vertex).

@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 89,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 41,
+    "imageCount": 43,
     "noteCount": 36,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -823,7 +823,16 @@
       "slug": "dip",
       "letter": "D",
       "summaryText": "Karakterin alt kısmında iki çizginin birleştiği nokta.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-dip.png",
+          "alt": "Dip (vertex) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin alt kısmında iki çizginin birleştiği nokta.",
@@ -844,7 +853,7 @@
       "englishList": [
         "vertex"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2757,7 +2766,16 @@
       "slug": "tepe",
       "letter": "T",
       "summaryText": "Karakterin üst kısmında iki çizginin birleştiği nokta.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-tepe.png",
+          "alt": "Tepe (apex) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Karakterin üst kısmında iki çizginin birleştiği nokta.",
@@ -2778,7 +2796,7 @@
       "englishList": [
         "apex"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
