@@ -119,12 +119,12 @@
       "term": "Ana Hat",
       "slug": "ana-hat",
       "letter": "A",
-      "summaryText": "Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.",
+      "summaryText": "Bir yazıtipinde, taban hattına (baseline) paralel uzanan ve hem çıkışı olmayan küçük harflerin (a, c, e, m, x vb.) hem de iniş ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
       "images": [],
       "paragraphs": [
         {
-          "html": "Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.",
-          "text": "Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi."
+          "html": "Bir <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a>, <a class=\"inline-term-link\" href=\"../zemin-taban-hatti/\">taban hattına</a> (baseline) paralel uzanan ve hem <a class=\"inline-term-link\" href=\"../cikis/\">çıkışı</a> olmayan <a class=\"inline-term-link\" href=\"../kucuk-harf/\">küçük harflerin</a> (a, c, e, m, x vb.) hem de <a class=\"inline-term-link\" href=\"../inis/\">iniş</a> ve <a class=\"inline-term-link\" href=\"../cikis/\">çıkışa</a> sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
+          "text": "Bir yazıtipinde, taban hattına (baseline) paralel uzanan ve hem çıkışı olmayan küçük harflerin (a, c, e, m, x vb.) hem de iniş ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi."
         }
       ],
       "senses": [],
@@ -132,8 +132,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Taban hattı (baseline) ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır.",
-          "text": "Taban hattı (baseline) ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır."
+          "html": "<a class=\"inline-term-link\" href=\"../zemin-taban-hatti/\">Taban hattı</a> ile ana hat arasındaki dikey mesafe, <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinin</a> <a class=\"inline-term-link\" href=\"../x-yuksekligi/\">x-yüksekliğini</a> (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe <a class=\"inline-term-link\" href=\"../asma/\">aşabilir</a> (overshoot).",
+          "text": "Taban hattı ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe aşabilir (overshoot)."
         }
       ],
       "footnotes": [],

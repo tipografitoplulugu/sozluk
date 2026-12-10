@@ -18,9 +18,9 @@ Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi a�
 **İng.** *aperture*
 
 ### Ana Hat
-Bir yazıtipinde çıkışa sahip olmayan küçük harflerin ana gövdelerinin ulaştığı en üst noktayı belirleyen hayalî yatay çizgi.
+Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../zemin-taban-hatti/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve [çıkışa](../cikis/) sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
 
-> ☞ Taban hattı (baseline) ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır.
+> ☞ [Taban hattı](../zemin-taban-hatti/) ile ana hat arasındaki dikey mesafe, [yazıtipinin](../yazitipi-font/) [x-yüksekliğini](../x-yuksekligi/) (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe [aşabilir](../asma/) (overshoot).
 
 **İng.** *mean line, midline, x-line*
 
