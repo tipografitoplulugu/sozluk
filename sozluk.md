@@ -240,6 +240,8 @@ Bir karakteri veya karakter grubunu temsil eden görsel öğe.
 **İng.** *glyph*
 
 ### Gövde
+![Gövde (stem) tipografi diyagramı](assets/gorseller/ttt-sozluk-govde.png)
+
 Bir karakterin yapısını taşıyan dikey çizgi.
 
 > ☞ Tanımların çoğu çizgiyi dikey olarak esas alsa da bazı kaynaklar gövde kavramını eğimli çizgileri de kapsayacak şekilde genişletmekte ve A harfindeki eğimli çizgiyi de gövde olarak kabul etmektedir.
@@ -247,6 +249,8 @@ Bir karakterin yapısını taşıyan dikey çizgi.
 **İng.** *stem*
 
 ### Göz
+![Göz (eye) tipografi diyagramı](assets/gorseller/ttt-sozluk-goz.png)
+
 Küçük e harfinin içinde bulunan kapalı oda.
 
 > ☞ Kaynakların büyük çoğunluğu **göz** (*eye*) terimini küçük *e* harfinin üstte kalan kapalı [**oda**](../oda/) bölümü olarak tanımlar ve anatomi şemalarında bu biçimde gösterir[^1][^2][^3][^4]. Buna karşılık Bringhurst, terimi [**kâse**](../kase/) (*bowl*) ile eş anlamlı kabul ederek *C, G, O* ile *b, c, e, o, p* gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder[^5]. Aynı kaynakta *large eye* (büyük göz) ifadesinin geniş bir [**x-yüksekliği**](../x-yuksekligi/), *open eye* (açık göz) ifadesinin ise geniş bir [**açıklık**](../aciklik/) anlamına geldiği belirtilir[^5].
@@ -272,6 +276,8 @@ Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş
 **İng.** *lettering*
 
 ### İncelme
+![İncelme (taper) tipografi diyagramı](assets/gorseller/ttt-sozluk-incelme.png)
+
 Bir çizginin sonuna doğru giderek inceldiği kısım.
 
 > ☞ Kaynaklarda *taper* terimi, müstakil bir anatomik terimden çok [**serif**](../serif/), [**terminal**](../terminal/) ve [**çizgi**](../cizgi/) biçimlerini niteleyen sıfat hâliyle (*tapered* — incelen/daralan) kullanılır[^1][^2]. Baines ve Haslam, Roma büyük harflerinden ve el yazısından türeyen roman seriflerini *tapered serifs* olarak tanımlar. Ayrıca *c*, *e*, *r* ve *a* harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (*tapered*) uçlara yer verir[^1]. Bringhurst de roman yazıyüzlerindeki serifleri betimleyen sıfatlar arasında *tapered* ifadesini sayar ve *Scala Sans* örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (*thinned and tapered strokes*) yer alabildiğini belirtir[^2].
@@ -388,11 +394,15 @@ A, H, R, e ve f karakterlerinde bulunan yatay veya eğimli çizgi.
 **İng.** *bar, crossbar*
 
 ### Kulak
+![Kulak (ear) tipografi diyagramı](assets/gorseller/ttt-sozluk-kulak.png)
+
 Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.
 
 **İng.** *ear*
 
 ### Kuyruk
+![Kuyruk (tail) tipografi diyagramı](assets/gorseller/ttt-sozluk-kuyruk.png)
+
 Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.
 
 > ☞ Bazı kaynaklarda R karakterinin gövdesine bağlanan eğimli çizgi kuyruk, bazılarında bacak (leg) olarak geçmektedir. Bazı kaynaklarda ise karakterlere eklenen dekoratif çizgilerin de (swash) kuyruk olarak adlandırıldığı belirtilmektedir.
@@ -410,6 +420,8 @@ Serifleri kalın, dikdörtgen ya da kare biçimli olan yazı stili.
 **İng.** *slab serif*
 
 ### Nokta
+![Nokta (tittle, dot) tipografi diyagramı](assets/gorseller/ttt-sozluk-nokta.png)
+
 Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
 
 **İng.** *tittle, dot*
@@ -562,6 +574,8 @@ Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mes
 **İng.** *x-height*
 
 ### Yay
+![Yay (arch) tipografi diyagramı](assets/gorseller/ttt-sozluk-yay.png)
+
 Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü[^1][^2].
 
 > ☞ Kaligrafi kökenli tanımlarda *h* ve *n* gibi küçük harflerin gövdesinden doğan kavisli çizgi için **yay** (*arch*) terimi kullanılırken[^1], birçok tipografi kaynağında bu yapı [**omuz**](../omuz/) (*shoulder*) olarak adlandırılır[^3][^4][^5]. Bu nedenle **yay** terimi özellikle çift katlı küçük *a* harfinin kâsenin sol kenarına ulaşmayan kısa üst kavisi[^2] veya *o* gibi yuvarlak harflerin tepe kavisleri gibi omuzdan daha kısa yapılarda öne çıkar. Bazı kaynaklarda ise *a*, *s* ve *r* harflerinin gövdelerinden çıkan kavisli uzantılar benzer biçimde *arc* ([**kemer**](../kemer/)) terimiyle karşılanır[^6].

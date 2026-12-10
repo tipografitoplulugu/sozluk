@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 89,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 30,
+    "imageCount": 37,
     "noteCount": 36,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -1272,7 +1272,16 @@
       "slug": "govde",
       "letter": "G",
       "summaryText": "Bir karakterin yapısını taşıyan dikey çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-govde.png",
+          "alt": "Gövde (stem) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir karakterin yapısını taşıyan dikey çizgi.",
@@ -1293,7 +1302,7 @@
       "englishList": [
         "stem"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1305,7 +1314,16 @@
       "slug": "goz",
       "letter": "G",
       "summaryText": "Küçük e harfinin içinde bulunan kapalı oda.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-goz.png",
+          "alt": "Göz (eye) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Küçük e harfinin içinde bulunan kapalı oda.",
@@ -1362,7 +1380,7 @@
       "englishList": [
         "eye"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -1440,7 +1458,16 @@
       "slug": "incelme",
       "letter": "İ",
       "summaryText": "Bir çizginin sonuna doğru giderek inceldiği kısım.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-incelme.png",
+          "alt": "İncelme (taper) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir çizginin sonuna doğru giderek inceldiği kısım.",
@@ -1476,7 +1503,7 @@
       "englishList": [
         "taper"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2018,7 +2045,16 @@
       "slug": "kulak",
       "letter": "K",
       "summaryText": "Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kulak.png",
+          "alt": "Kulak (ear) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.",
@@ -2033,7 +2069,7 @@
       "englishList": [
         "ear"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2045,7 +2081,16 @@
       "slug": "kuyruk",
       "letter": "K",
       "summaryText": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kuyruk.png",
+          "alt": "Kuyruk (tail) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
@@ -2066,7 +2111,7 @@
       "englishList": [
         "tail"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2132,7 +2177,16 @@
       "slug": "nokta",
       "letter": "N",
       "summaryText": "Küçük i, j ve büyük İ harfinin üstünde yer alan öge.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-nokta.png",
+          "alt": "Nokta (tittle, dot) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Küçük i, j ve büyük İ harfinin üstünde yer alan öge.",
@@ -2148,7 +2202,7 @@
         "tittle",
         "dot"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2949,7 +3003,16 @@
       "slug": "yay",
       "letter": "Y",
       "summaryText": "Küçük o, h, n harfleri ile çift katlı küçük a harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-yay.png",
+          "alt": "Yay (arch) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Küçük <em>o</em>, <em>h</em>, <em>n</em> harfleri ile çift katlı küçük <em>a</em> harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>.",
@@ -3013,7 +3076,7 @@
       "englishList": [
         "arch"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
