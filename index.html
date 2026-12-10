@@ -3,24 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F8F5">
   <title>Tipografi Sözlüğü — Türkçe Tipografi Topluluğu</title>
   <meta name="description" content="Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.">
+  <meta property="og:site_name" content="Türkçe Tipografi Topluluğu">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tipografi Sözlüğü — Türkçe Tipografi Topluluğu">
   <meta property="og:description" content="Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.">
   <meta property="og:url" content="https://tipografitoplulugu.github.io/sozluk/">
+  <meta property="og:image" content="https://tipografitoplulugu.github.io/sozluk/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tipografi Sözlüğü — Türkçe Tipografi Topluluğu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tipografi">
+  <meta name="twitter:title" content="Tipografi Sözlüğü — Türkçe Tipografi Topluluğu">
+  <meta name="twitter:description" content="Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.">
+  <meta name="twitter:image" content="https://tipografitoplulugu.github.io/sozluk/assets/og-cover.png">
   <link rel="canonical" href="https://tipografitoplulugu.github.io/sozluk/">
   <link rel="icon" type="image/png" href="./assets/logo.png">
-  <link rel="apple-touch-icon" href="./assets/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- JSON-LD:START -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "name": "Tipografi Sözlüğü",
+    "description": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
+    "url": "https://tipografitoplulugu.github.io/sozluk/",
+    "inLanguage": "tr",
+    "dateModified": "2026-12-10",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Türkçe Tipografi Topluluğu",
+      "url": "https://tipografi.substack.com/"
+    }
+  }
+  </script>
+  <!-- JSON-LD:END -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('ttt-sozluk-theme');
         if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.dataset.theme = 'dark';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#121212');
         }
       } catch (e) {}
     })();
@@ -147,14 +179,14 @@
           </svg>
         </div>
 
-        <div class="toolbar-view" role="group" aria-label="Görünüm seçimi">
-          <button class="view-btn is-active" type="button" data-view="list" aria-pressed="true">
+        <div class="toolbar-view" role="radiogroup" aria-label="Görünüm seçimi">
+          <button class="view-btn is-active" type="button" role="radio" data-view="list" aria-checked="true" tabindex="0">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
             </svg>
             <span>Liste</span>
           </button>
-          <button class="view-btn" type="button" data-view="card" aria-pressed="false">
+          <button class="view-btn" type="button" role="radio" data-view="card" aria-checked="false" tabindex="-1">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>

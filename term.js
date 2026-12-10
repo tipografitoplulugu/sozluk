@@ -19,6 +19,10 @@
     var isDark = document.documentElement.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     themeToggle.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Koyu temaya geç');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#121212' : '#F7F8F5');
+    }
   }
 
   function toggleTheme() {

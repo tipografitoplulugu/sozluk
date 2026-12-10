@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -215,6 +216,82 @@ def format_apa7_date(last_updated: str) -> str:
     if m:
         return f"({m.group(2)}, {m.group(1)})"
     return "(t.y.)"
+
+
+TR_MONTHS = {
+    "ocak": "01",
+    "şubat": "02",
+    "mart": "03",
+    "nisan": "04",
+    "mayıs": "05",
+    "haziran": "06",
+    "temmuz": "07",
+    "ağustos": "08",
+    "eylül": "09",
+    "ekim": "10",
+    "kasım": "11",
+    "aralık": "12",
+}
+
+
+def format_iso_date(last_updated: str) -> str:
+    """Convert a Turkish date like '10 Aralık 2026' into ISO 8601 '2026-12-10'."""
+    cleaned = (last_updated or "").strip()
+    m = re.match(r"^(\d{1,2})\s+(\S+)\s+(\d{4})$", cleaned)
+    if m:
+        day = int(m.group(1))
+        month_num = TR_MONTHS.get(tr_lower(m.group(2)))
+        year = m.group(3)
+        if month_num:
+            return f"{year}-{month_num}-{day:02d}"
+    return ""
+
+
+def file_short_hash(path: Path) -> str:
+    """Return an 8-character SHA-256 hex digest for cache busting."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def json_ld_script(data: dict[str, Any], indent: int | None = None) -> str:
+    """Serialize a JSON-LD object safely for embedding inside <script>."""
+    serialized = json.dumps(data, ensure_ascii=False, indent=indent).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
+def build_term_set_json_ld(payload: dict[str, Any]) -> dict[str, Any]:
+    """Build schema.org DefinedTermSet structured data for the dictionary homepage."""
+    meta = payload.get("meta", {})
+    sorted_terms = sorted(payload.get("terms", []), key=lambda t: tr_sort_key(t["term"]))
+    has_defined_term = []
+    for entry in sorted_terms:
+        item: dict[str, Any] = {
+            "@type": "DefinedTerm",
+            "name": entry["term"],
+            "description": entry["summaryText"],
+            "url": f"{CANONICAL_BASE}/terim/{entry['slug']}/",
+        }
+        if entry.get("englishList"):
+            item["alternateName"] = entry["englishList"]
+        has_defined_term.append(item)
+
+    term_set: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": "Tipografi Sözlüğü",
+        "description": meta.get("lead") or meta.get("description") or "",
+        "url": f"{CANONICAL_BASE}/",
+        "inLanguage": "tr",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Türkçe Tipografi Topluluğu",
+            "url": "https://tipografi.substack.com/",
+        },
+        "hasDefinedTerm": has_defined_term,
+    }
+    iso_date = format_iso_date(meta.get("lastUpdated", ""))
+    if iso_date:
+        term_set["dateModified"] = iso_date
+    return term_set
 
 
 def parse_term_block(block: str) -> dict[str, Any]:
@@ -685,6 +762,7 @@ def render_term_page_html(
     prev_entry: dict[str, Any] | None,
     next_entry: dict[str, Any] | None,
     last_updated: str = "",
+    asset_versions: dict[str, str] | None = None,
 ) -> str:
     """Render a standalone static HTML page for a single dictionary term."""
     term_escaped = html.escape(entry["term"], quote=False)
@@ -694,11 +772,60 @@ def render_term_page_html(
     letter_url = urllib.parse.quote(entry["letter"], safe="")
     canonical_url = f"{CANONICAL_BASE}/terim/{entry['slug']}/"
 
-    og_image_tag = ""
     if entry["images"]:
-        first_src = entry["images"][0]["src"]
+        first_img = entry["images"][0]
+        first_src = first_img["src"]
         og_src = first_src if first_src.startswith("http") else f"{CANONICAL_BASE}/{first_src}"
-        og_image_tag = f'\n  <meta property="og:image" content="{html.escape(og_src, quote=True)}">'
+        og_width = first_img.get("width")
+        og_height = first_img.get("height")
+        og_alt = first_img.get("alt") or f"{entry['term']} — Tipografi Sözlüğü"
+    else:
+        og_src = f"{CANONICAL_BASE}/assets/og-cover.png"
+        og_width = 1200
+        og_height = 630
+        og_alt = f"{entry['term']} — Tipografi Sözlüğü"
+
+    og_src_attr = html.escape(og_src, quote=True)
+    og_alt_attr = html.escape(og_alt, quote=True)
+    og_dims_tags = ""
+    if og_width and og_height:
+        og_dims_tags = (
+            f'\n  <meta property="og:image:width" content="{og_width}">'
+            f'\n  <meta property="og:image:height" content="{og_height}">'
+        )
+    og_image_tag = (
+        f'\n  <meta property="og:image" content="{og_src_attr}">'
+        f"{og_dims_tags}"
+        f'\n  <meta property="og:image:alt" content="{og_alt_attr}">'
+        f'\n  <meta name="twitter:card" content="summary_large_image">'
+        f'\n  <meta name="twitter:site" content="@tipografi">'
+        f'\n  <meta name="twitter:title" content="{term_attr} — Tipografi Sözlüğü">'
+        f'\n  <meta name="twitter:description" content="{desc_attr}">'
+        f'\n  <meta name="twitter:image" content="{og_src_attr}">'
+    )
+
+    term_json_ld: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTerm",
+        "name": entry["term"],
+        "description": entry["summaryText"],
+        "url": canonical_url,
+        "inLanguage": "tr",
+        "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "name": "Tipografi Sözlüğü",
+            "url": f"{CANONICAL_BASE}/",
+        },
+    }
+    if entry.get("englishList"):
+        term_json_ld["alternateName"] = entry["englishList"]
+    if entry["images"]:
+        term_json_ld["image"] = og_src
+    term_json_ld_tag = json_ld_script(term_json_ld)
+
+    versions = asset_versions or {}
+    style_qs = f"?v={versions['style.css']}" if versions.get("style.css") else ""
+    term_js_qs = f"?v={versions['term.js']}" if versions.get("term.js") else ""
 
     has_top_english = bool(entry["englishRaw"]) and not (
         entry["senses"] and any(s["englishRaw"] for s in entry["senses"])
@@ -828,29 +955,35 @@ def render_term_page_html(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F8F5">
   <title>{term_escaped} — Tipografi Sözlüğü | Türkçe Tipografi Topluluğu</title>
   <meta name="description" content="{desc_attr}">
+  <meta property="og:site_name" content="Türkçe Tipografi Topluluğu">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{term_attr} — Tipografi Sözlüğü">
   <meta property="og:description" content="{desc_attr}">
   <meta property="og:url" content="{canonical_url}">{og_image_tag}
   <link rel="canonical" href="{canonical_url}">
   <link rel="icon" type="image/png" href="../../assets/logo.png">
-  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+  {term_json_ld_tag}
   <script>
     (function () {{
       try {{
         var saved = localStorage.getItem('ttt-sozluk-theme');
         if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
           document.documentElement.dataset.theme = 'dark';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#121212');
         }}
       }} catch (e) {{}}
     }})();
   </script>
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css{style_qs}">
 </head>
 <body class="page-term">
   <div class="skip-links">
@@ -991,13 +1124,18 @@ def render_term_page_html(
 
   <div id="live-announcer" class="sr-only" aria-live="polite"></div>
 
-  <script src="../../term.js" defer></script>
+  <script src="../../term.js{term_js_qs}" defer></script>
 </body>
 </html>
 """
 
 
-def write_term_pages(target_dir: Path, terms: list[dict[str, Any]], last_updated: str = "") -> None:
+def write_term_pages(
+    target_dir: Path,
+    terms: list[dict[str, Any]],
+    last_updated: str = "",
+    asset_versions: dict[str, str] | None = None,
+) -> None:
     """Generate all static per-term HTML pages under target_dir/<slug>/index.html."""
     if target_dir.exists():
         shutil.rmtree(target_dir)
@@ -1010,7 +1148,7 @@ def write_term_pages(target_dir: Path, terms: list[dict[str, Any]], last_updated
         page_dir = target_dir / entry["slug"]
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(
-            render_term_page_html(entry, prev_entry, next_entry, last_updated),
+            render_term_page_html(entry, prev_entry, next_entry, last_updated, asset_versions),
             encoding="utf-8",
         )
 
@@ -1018,19 +1156,51 @@ def write_term_pages(target_dir: Path, terms: list[dict[str, Any]], last_updated
 def write_dist_bundle(
     dist_dir: Path,
     data_json_path: Path,
-    terms: list[dict[str, Any]],
-    last_updated: str = "",
+    payload: dict[str, Any],
+    asset_versions: dict[str, str] | None = None,
 ) -> None:
     """Create a self-contained static bundle in dist/ for GitHub Pages."""
     if dist_dir.exists():
         shutil.rmtree(dist_dir)
     dist_dir.mkdir(parents=True, exist_ok=True)
 
+    versions = asset_versions or {}
+    terms = payload["terms"]
+    last_updated = payload["meta"].get("lastUpdated", "")
+
     for filename in ("index.html", "style.css", "app.js", "term.js", ".nojekyll"):
         src = ROOT_DIR / filename
         if not src.exists():
             raise FileNotFoundError(f"Required static asset missing: {src}")
         shutil.copy2(src, dist_dir / filename)
+
+    # Stamp cache-busting query strings and full DefinedTermSet JSON-LD into dist/index.html
+    index_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+    if versions.get("style.css"):
+        index_html = index_html.replace(
+            'href="./style.css"', f'href="./style.css?v={versions["style.css"]}"'
+        )
+    if versions.get("app.js"):
+        index_html = index_html.replace(
+            'src="./app.js"', f'src="./app.js?v={versions["app.js"]}"'
+        )
+    term_set_script = json_ld_script(build_term_set_json_ld(payload), indent=2)
+    index_html = re.sub(
+        r"<!-- JSON-LD:START -->.*?<!-- JSON-LD:END -->",
+        lambda _m: f"<!-- JSON-LD:START -->\n  {term_set_script}\n  <!-- JSON-LD:END -->",
+        index_html,
+        flags=re.S,
+    )
+    (dist_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Stamp cache-busting query string on data/sozluk.json fetch in dist/app.js
+    if versions.get("data/sozluk.json"):
+        app_js = (dist_dir / "app.js").read_text(encoding="utf-8")
+        app_js = app_js.replace(
+            "fetch('./data/sozluk.json')",
+            f"fetch('./data/sozluk.json?v={versions['data/sozluk.json']}')",
+        )
+        (dist_dir / "app.js").write_text(app_js, encoding="utf-8")
 
     assets_src = ROOT_DIR / "assets"
     if assets_src.exists():
@@ -1040,7 +1210,7 @@ def write_dist_bundle(
     dist_data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
-    write_term_pages(dist_dir / "terim", terms, last_updated)
+    write_term_pages(dist_dir / "terim", terms, last_updated, versions)
 
 
 def main() -> int:
@@ -1068,8 +1238,14 @@ def main() -> int:
 
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
     DATA_JSON.write_text(rendered_json, encoding="utf-8")
+    asset_versions = {
+        "style.css": file_short_hash(ROOT_DIR / "style.css"),
+        "app.js": file_short_hash(ROOT_DIR / "app.js"),
+        "term.js": file_short_hash(ROOT_DIR / "term.js"),
+        "data/sozluk.json": file_short_hash(DATA_JSON),
+    }
     last_updated = payload["meta"].get("lastUpdated", "")
-    write_term_pages(TERIM_DIR, payload["terms"], last_updated)
+    write_term_pages(TERIM_DIR, payload["terms"], last_updated, asset_versions)
     print(
         f"BUILT data/sozluk.json + {stats['terms']} term pages: {stats['images']} illustrated, "
         f"{stats['notes']} notes, {stats['multiSense']} multi-sense, {stats['examples']} examples, "
@@ -1078,7 +1254,7 @@ def main() -> int:
 
     if args.out:
         out_dir = args.out if args.out.is_absolute() else (ROOT_DIR / args.out)
-        write_dist_bundle(out_dir, DATA_JSON, payload["terms"], last_updated)
+        write_dist_bundle(out_dir, DATA_JSON, payload, asset_versions)
         print(f"BUNDLED static site to {out_dir}")
 
     return 0

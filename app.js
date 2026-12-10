@@ -201,6 +201,10 @@
     var isDark = document.documentElement.dataset.theme === 'dark';
     els.themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     els.themeToggle.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Koyu temaya geç');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#121212' : '#F7F8F5');
+    }
   }
 
   function toggleTheme() {
@@ -232,7 +236,8 @@
     els.viewButtons.forEach(function (btn) {
       var active = btn.dataset.view === state.view;
       btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
     });
   }
 
@@ -688,9 +693,19 @@
       renderTerms();
     });
 
-    els.viewButtons.forEach(function (btn) {
+    els.viewButtons.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         setView(btn.dataset.view);
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+          var nextIdx = (idx + dir + els.viewButtons.length) % els.viewButtons.length;
+          var nextBtn = els.viewButtons[nextIdx];
+          setView(nextBtn.dataset.view);
+          nextBtn.focus();
+        }
       });
     });
 
