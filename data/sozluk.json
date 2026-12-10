@@ -1335,8 +1335,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kaynakların büyük çoğunluğu <strong>göz</strong> (<em>eye</em>) terimini küçük <em>e</em> harfinin üstte kalan kapalı <a class=\"inline-term-link\" href=\"../oda/\"><strong>oda</strong></a> bölümü olarak tanımlar ve anatomi şemalarında bu biçimde gösterir<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup><sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>. Buna karşılık Bringhurst, terimi <a class=\"inline-term-link\" href=\"../kase/\"><strong>kâse</strong></a> (<em>bowl</em>) ile eş anlamlı kabul ederek <em>C, G, O</em> ile <em>b, c, e, o, p</em> gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder<sup class=\"fn-ref\" id=\"fnref-5\"><a href=\"#fn-5\" aria-label=\"Dipnot 5\">5</a></sup>. Aynı kaynakta <em>large eye</em> (büyük göz) ifadesinin geniş bir <a class=\"inline-term-link\" href=\"../x-yuksekligi/\"><strong>x-yüksekliği</strong></a>, <em>open eye</em> (açık göz) ifadesinin ise geniş bir <a class=\"inline-term-link\" href=\"../aciklik/\"><strong>açıklık</strong></a> anlamına geldiği belirtilir<sup class=\"fn-ref\" id=\"fnref-5-2\"><a href=\"#fn-5\" aria-label=\"Dipnot 5\">5</a></sup>.",
-          "text": "Kaynakların büyük çoğunluğu göz (eye) terimini küçük e harfinin üstte kalan kapalı oda bölümü olarak tanımlar ve anatomi şemalarında bu biçimde gösterir. Buna karşılık Bringhurst, terimi kâse (bowl) ile eş anlamlı kabul ederek C, G, O ile b, c, e, o, p gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder. Aynı kaynakta large eye (büyük göz) ifadesinin geniş bir x-yüksekliği, open eye (açık göz) ifadesinin ise geniş bir açıklık anlamına geldiği belirtilir."
+          "html": "Kaynakların bir bölümü <strong>göz</strong> (<em>eye</em>) terimini küçük <em>e</em> harfinin üstte kalan kapalı bölümü (kapalı iç boşluğu) olarak tanımlar ve anatomi şemalarında bu biçimde gösterir<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Buna karşılık Bringhurst, terimi <a class=\"inline-term-link\" href=\"../kase/\"><strong>kâse</strong></a> (<em>bowl</em>) ile eş anlamlı kabul ederek büyük <em>C, G, O</em> ile küçük <em>b, c, e, o, p</em> gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Aynı kaynakta <em>large eye</em> (büyük göz) ifadesinin geniş bir <a class=\"inline-term-link\" href=\"../x-yuksekligi/\"><strong>x-yüksekliği</strong></a>, <em>open eye</em> (açık göz) ifadesinin ise geniş bir <a class=\"inline-term-link\" href=\"../aciklik/\"><strong>açıklık</strong></a> anlamına geldiği belirtilir<sup class=\"fn-ref\" id=\"fnref-3-2\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>.",
+          "text": "Kaynakların bir bölümü göz (eye) terimini küçük e harfinin üstte kalan kapalı bölümü (kapalı iç boşluğu) olarak tanımlar ve anatomi şemalarında bu biçimde gösterir. Buna karşılık Bringhurst, terimi kâse (bowl) ile eş anlamlı kabul ederek büyük C, G, O ile küçük b, c, e, o, p gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder. Aynı kaynakta large eye (büyük göz) ifadesinin geniş bir x-yüksekliği, open eye (açık göz) ifadesinin ise geniş bir açıklık anlamına geldiği belirtilir."
         }
       ],
       "footnotes": [
@@ -1356,24 +1356,10 @@
         },
         {
           "id": "3",
-          "html": "Solomon, M. (1994). <em>The art of typography: An introduction to typo.icon.ography</em> (Rev. ed.). Art Direction Book Company.",
-          "text": "Solomon, M. (1994). The art of typography: An introduction to typo.icon.ography (Rev. ed.). Art Direction Book Company.",
-          "safeId": "3",
-          "number": 3
-        },
-        {
-          "id": "4",
-          "html": "Stocks, E. J. (2024). <em>Universal principles of typography: 100 key concepts for choosing and using type</em>. Rockport Publishers.",
-          "text": "Stocks, E. J. (2024). Universal principles of typography: 100 key concepts for choosing and using type. Rockport Publishers.",
-          "safeId": "4",
-          "number": 4
-        },
-        {
-          "id": "5",
           "html": "Bringhurst, R. (1996). <em>The elements of typographic style</em> (2nd ed.). Hartley &amp; Marks.",
           "text": "Bringhurst, R. (1996). The elements of typographic style (2nd ed.). Hartley & Marks.",
-          "safeId": "5",
-          "number": 5
+          "safeId": "3",
+          "number": 3
         }
       ],
       "englishRaw": "eye",
