@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 88
+**Sözlükte yer alan terim sayısı:** 89
 
 ---
 
@@ -266,7 +266,12 @@ Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş
 ### İncelme
 Bir çizginin sonuna doğru giderek inceldiği kısım.
 
+> ☞ Kaynaklarda *taper* terimi, müstakil bir anatomik terimden çok [**serif**](../serif/), [**terminal**](../terminal/) ve [**çizgi**](../cizgi/) biçimlerini niteleyen sıfat hâliyle (*tapered* — incelen/daralan) kullanılır[^1][^2]. Baines ve Haslam, Roma kitabe büyük harflerinden ve el yazısından türeyen roman seriflerini *tapered serifs* olarak tanımlar; ayrıca *c*, *e*, *r* ve *a* harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (*tapered*) uçlara yer verir[^1]. Bringhurst de roman yazıtiplerindeki serifleri betimleyen sıfatlar arasında *tapered* ifadesini sayar ve *Scala Sans* örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (*thinned and tapered strokes*) yer alabildiğini belirtir[^2].
+
 **İng.** *taper*
+
+[^1]: Baines, P., & Haslam, A. (2002). *Type & typography*. Laurence King Publishing.
+[^2]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### İlmik
 ![İlmik (loop) tipografi diyagramı](assets/gorseller/ttt-sozluk-ilmik.png)
@@ -547,6 +552,20 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.
 
 **İng.** *x-height*
+
+### Yay
+Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü[^1][^2].
+
+> ☞ Kaligrafi kökenli tanımlarda *h* ve *n* gibi küçük harflerin gövdesinden doğan kavisli çizgi için **yay** (*arch*) terimi kullanılırken[^1], birçok tipografi kaynağında bu yapı [**omuz**](../omuz/) (*shoulder*) olarak adlandırılır[^3][^4][^5]. Bu nedenle **yay** terimi özellikle çift katlı küçük *a* harfinin kâsenin sol kenarına ulaşmayan kısa üst kavisi[^2] veya *o* gibi yuvarlak harflerin tepe kavisleri gibi omuzdan daha kısa yapılarda öne çıkar. Bazı kaynaklarda ise *a*, *s* ve *r* harflerinin gövdelerinden çıkan kavisli uzantılar benzer biçimde *arc* ([**kemer**](../kemer/)) terimiyle karşılanır[^6].
+
+**İng.** *arch*
+
+[^1]: Harris, D. (1995). *The art of calligraphy*. Dorling Kindersley.
+[^2]: Coles, S. (2012). *The anatomy of type: A graphic guide to 100 typefaces*. Harper Design.
+[^3]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
+[^4]: Felici, J. (2012). *The complete manual of typography: A guide to setting perfect type* (2nd ed.). Adobe Press.
+[^5]: Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
+[^6]: Sinfield, D. L. (2020). *Typographical voices: Poetic reflections on the Pātea Freezing Works* [Doctoral dissertation, Auckland University of Technology].
 
 ### Yazı
 1. Taşınabilir yazıyla yapılan basımda harf, rakam ve işaretlerin ters kabartma olarak işlendiği, aynı yüksekliğe sahip her bir parça (kil, ahşap veya metal vb.) ya da bu parçaların topluca adı.

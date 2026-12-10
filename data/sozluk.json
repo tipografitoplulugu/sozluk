@@ -3,10 +3,10 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 88,
+    "termCount": 89,
     "lastUpdated": "1 Kasım 2026",
     "imageCount": 30,
-    "noteCount": 33,
+    "noteCount": 35,
     "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
@@ -68,7 +68,7 @@
       "Ü": 0,
       "V": 0,
       "X": 1,
-      "Y": 6,
+      "Y": 7,
       "Z": 1
     }
   },
@@ -1407,17 +1407,38 @@
       ],
       "senses": [],
       "examples": [],
-      "notes": [],
-      "footnotes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Kaynaklarda <em>taper</em> terimi, müstakil bir anatomik terimden çok <a class=\"inline-term-link\" href=\"../serif/\"><strong>serif</strong></a>, <a class=\"inline-term-link\" href=\"../terminal/\"><strong>terminal</strong></a> ve <a class=\"inline-term-link\" href=\"../cizgi/\"><strong>çizgi</strong></a> biçimlerini niteleyen sıfat hâliyle (<em>tapered</em> — incelen/daralan) kullanılır<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Baines ve Haslam, Roma kitabe büyük harflerinden ve el yazısından türeyen roman seriflerini <em>tapered serifs</em> olarak tanımlar; ayrıca <em>c</em>, <em>e</em>, <em>r</em> ve <em>a</em> harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (<em>tapered</em>) uçlara yer verir<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Bringhurst de roman yazıtiplerindeki serifleri betimleyen sıfatlar arasında <em>tapered</em> ifadesini sayar ve <em>Scala Sans</em> örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (<em>thinned and tapered strokes</em>) yer alabildiğini belirtir<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>.",
+          "text": "Kaynaklarda taper terimi, müstakil bir anatomik terimden çok serif, terminal ve çizgi biçimlerini niteleyen sıfat hâliyle (tapered — incelen/daralan) kullanılır. Baines ve Haslam, Roma kitabe büyük harflerinden ve el yazısından türeyen roman seriflerini tapered serifs olarak tanımlar; ayrıca c, e, r ve a harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (tapered) uçlara yer verir. Bringhurst de roman yazıtiplerindeki serifleri betimleyen sıfatlar arasında tapered ifadesini sayar ve Scala Sans örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (thinned and tapered strokes) yer alabildiğini belirtir."
+        }
+      ],
+      "footnotes": [
+        {
+          "id": "1",
+          "html": "Baines, P., &amp; Haslam, A. (2002). <em>Type &amp; typography</em>. Laurence King Publishing.",
+          "text": "Baines, P., & Haslam, A. (2002). Type & typography. Laurence King Publishing.",
+          "safeId": "1",
+          "number": 1
+        },
+        {
+          "id": "2",
+          "html": "Bringhurst, R. (1996). <em>The elements of typographic style</em> (2nd ed.). Hartley &amp; Marks.",
+          "text": "Bringhurst, R. (1996). The elements of typographic style (2nd ed.). Hartley & Marks.",
+          "safeId": "2",
+          "number": 2
+        }
+      ],
       "englishRaw": "taper",
       "englishList": [
         "taper"
       ],
       "hasImages": false,
-      "hasNote": false,
+      "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
-      "hasFootnotes": false,
+      "hasFootnotes": true,
       "related": []
     },
     {
@@ -2879,6 +2900,82 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
+      "related": []
+    },
+    {
+      "term": "Yay",
+      "slug": "yay",
+      "letter": "Y",
+      "summaryText": "Küçük o, h, n harfleri ile çift katlı küçük a harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü.",
+      "images": [],
+      "paragraphs": [
+        {
+          "html": "Küçük <em>o</em>, <em>h</em>, <em>n</em> harfleri ile çift katlı küçük <em>a</em> harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>.",
+          "text": "Küçük o, h, n harfleri ile çift katlı küçük a harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Kaligrafi kökenli tanımlarda <em>h</em> ve <em>n</em> gibi küçük harflerin gövdesinden doğan kavisli çizgi için <strong>yay</strong> (<em>arch</em>) terimi kullanılırken<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>, birçok tipografi kaynağında bu yapı <a class=\"inline-term-link\" href=\"../omuz/\"><strong>omuz</strong></a> (<em>shoulder</em>) olarak adlandırılır<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup><sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup><sup class=\"fn-ref\" id=\"fnref-5\"><a href=\"#fn-5\" aria-label=\"Dipnot 5\">5</a></sup>. Bu nedenle <strong>yay</strong> terimi özellikle çift katlı küçük <em>a</em> harfinin kâsenin sol kenarına ulaşmayan kısa üst kavisi<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup> veya <em>o</em> gibi yuvarlak harflerin tepe kavisleri gibi omuzdan daha kısa yapılarda öne çıkar. Bazı kaynaklarda ise <em>a</em>, <em>s</em> ve <em>r</em> harflerinin gövdelerinden çıkan kavisli uzantılar benzer biçimde <em>arc</em> (<a class=\"inline-term-link\" href=\"../kemer/\"><strong>kemer</strong></a>) terimiyle karşılanır<sup class=\"fn-ref\" id=\"fnref-6\"><a href=\"#fn-6\" aria-label=\"Dipnot 6\">6</a></sup>.",
+          "text": "Kaligrafi kökenli tanımlarda h ve n gibi küçük harflerin gövdesinden doğan kavisli çizgi için yay (arch) terimi kullanılırken, birçok tipografi kaynağında bu yapı omuz (shoulder) olarak adlandırılır. Bu nedenle yay terimi özellikle çift katlı küçük a harfinin kâsenin sol kenarına ulaşmayan kısa üst kavisi veya o gibi yuvarlak harflerin tepe kavisleri gibi omuzdan daha kısa yapılarda öne çıkar. Bazı kaynaklarda ise a, s ve r harflerinin gövdelerinden çıkan kavisli uzantılar benzer biçimde arc (kemer) terimiyle karşılanır."
+        }
+      ],
+      "footnotes": [
+        {
+          "id": "1",
+          "html": "Harris, D. (1995). <em>The art of calligraphy</em>. Dorling Kindersley.",
+          "text": "Harris, D. (1995). The art of calligraphy. Dorling Kindersley.",
+          "safeId": "1",
+          "number": 1
+        },
+        {
+          "id": "2",
+          "html": "Coles, S. (2012). <em>The anatomy of type: A graphic guide to 100 typefaces</em>. Harper Design.",
+          "text": "Coles, S. (2012). The anatomy of type: A graphic guide to 100 typefaces. Harper Design.",
+          "safeId": "2",
+          "number": 2
+        },
+        {
+          "id": "3",
+          "html": "Carter, R., Meggs, P. B., Day, B., Maxa, S., &amp; Sanders, M. (2015). <em>Typographic design: Form and communication</em> (6th ed.). John Wiley &amp; Sons.",
+          "text": "Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). Typographic design: Form and communication (6th ed.). John Wiley & Sons.",
+          "safeId": "3",
+          "number": 3
+        },
+        {
+          "id": "4",
+          "html": "Felici, J. (2012). <em>The complete manual of typography: A guide to setting perfect type</em> (2nd ed.). Adobe Press.",
+          "text": "Felici, J. (2012). The complete manual of typography: A guide to setting perfect type (2nd ed.). Adobe Press.",
+          "safeId": "4",
+          "number": 4
+        },
+        {
+          "id": "5",
+          "html": "Strizver, I. (2006). <em>Type rules!: The designer’s guide to professional typography</em> (2nd ed.). John Wiley &amp; Sons.",
+          "text": "Strizver, I. (2006). Type rules!: The designer’s guide to professional typography (2nd ed.). John Wiley & Sons.",
+          "safeId": "5",
+          "number": 5
+        },
+        {
+          "id": "6",
+          "html": "Sinfield, D. L. (2020). <em>Typographical voices: Poetic reflections on the Pātea Freezing Works</em> [Doctoral dissertation, Auckland University of Technology].",
+          "text": "Sinfield, D. L. (2020). Typographical voices: Poetic reflections on the Pātea Freezing Works [Doctoral dissertation, Auckland University of Technology].",
+          "safeId": "6",
+          "number": 6
+        }
+      ],
+      "englishRaw": "arch",
+      "englishList": [
+        "arch"
+      ],
+      "hasImages": false,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": true,
       "related": []
     },
     {
