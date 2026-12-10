@@ -644,8 +644,8 @@
       "summaryText": "Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.",
       "images": [
         {
-          "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
-          "alt": "Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı",
+          "src": "assets/gorseller/ttt-sozluk-cift-kapli-yapi.png",
+          "alt": "Çift katlı yapı (double storey) tipografi diyagramı",
           "captionHtml": "",
           "captionText": "",
           "width": 1500,
@@ -2696,8 +2696,8 @@
       "summaryText": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
       "images": [
         {
-          "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
-          "alt": "Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı",
+          "src": "assets/gorseller/ttt-sozluk-tek-kapli-yapi.png",
+          "alt": "Tek katlı yapı (single storey) tipografi diyagramı",
           "captionHtml": "",
           "captionText": "",
           "width": 1500,

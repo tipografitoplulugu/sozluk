@@ -121,7 +121,7 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 **İng.** *ascender line*
 
 ### Çift Katlı Yapı
-![Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
+![Çift katlı yapı (double storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-kapli-yapi.png)
 
 Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
 
@@ -515,7 +515,7 @@ Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğin
 **İng.** *movable type*
 
 ### Tek Katlı Yapı
-![Çift katlı yapı ve tek katlı yapı (double storey / single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
+![Tek katlı yapı (single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-tek-kapli-yapi.png)
 
 Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
 
