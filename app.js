@@ -15,15 +15,26 @@
     query: '',
     letter: null,
     sort: 'az',
-    view: 'card',
+    view: 'list',
     filteredTerms: [],
+    illustratedTerms: [],
+    spotlightSlug: null,
   };
 
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
     brandHomeLinks: Array.from(document.querySelectorAll('.brand-logo-link, .brand-name')),
     heroLead: document.getElementById('hero-lead'),
+    heroStatTerms: document.getElementById('hero-stat-terms'),
+    heroStatDiagrams: document.getElementById('hero-stat-diagrams'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
+    heroSpotlight: document.getElementById('hero-spotlight'),
+    spotlightShuffle: document.getElementById('spotlight-shuffle'),
+    spotlightLink: document.getElementById('spotlight-link'),
+    spotlightFrame: document.getElementById('spotlight-frame'),
+    spotlightImg: document.getElementById('spotlight-img'),
+    spotlightTerm: document.getElementById('spotlight-term'),
+    spotlightEnglish: document.getElementById('spotlight-english'),
     toolbarWrapper: document.getElementById('toolbar-wrapper'),
     searchWrap: document.querySelector('.toolbar-search'),
     searchInput: document.getElementById('search-input'),
@@ -572,6 +583,29 @@
     els.dictionaryRoot.appendChild(frag);
   }
 
+  /* Hero Diagram Spotlight */
+  function renderSpotlight(avoidSlug) {
+    if (!els.heroSpotlight || !state.illustratedTerms.length) return;
+    var pool = state.illustratedTerms;
+    if (avoidSlug && pool.length > 1) {
+      pool = pool.filter(function (item) {
+        return item.slug !== avoidSlug;
+      });
+    }
+    var chosen = pool[Math.floor(Math.random() * pool.length)];
+    if (!chosen || !chosen.images || !chosen.images.length) return;
+    var img = chosen.images[0];
+
+    state.spotlightSlug = chosen.slug;
+    els.spotlightLink.href = buildTermHref(chosen.slug);
+    els.spotlightLink.dataset.termSlug = chosen.slug;
+    els.spotlightImg.src = './' + img.src;
+    els.spotlightImg.alt = img.alt || chosen.term;
+    els.spotlightTerm.textContent = chosen.term;
+    els.spotlightEnglish.textContent = chosen.englishRaw || '';
+    els.heroSpotlight.hidden = false;
+  }
+
   /* Filter reset */
   function resetAllControls() {
     state.query = '';
@@ -699,6 +733,24 @@
     els.backToTopBtn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    if (els.spotlightShuffle) {
+      els.spotlightShuffle.addEventListener('click', function () {
+        renderSpotlight(state.spotlightSlug);
+      });
+    }
+
+    if (els.spotlightLink) {
+      els.spotlightLink.addEventListener('click', saveNavState);
+    }
+
+    if (els.spotlightFrame) {
+      ['contextmenu', 'dragstart', 'selectstart'].forEach(function (evtName) {
+        els.spotlightFrame.addEventListener(evtName, function (e) {
+          e.preventDefault();
+        });
+      });
+    }
   }
 
   /* Bootstrap */
@@ -729,9 +781,20 @@
         if (state.meta.lead) {
           els.heroLead.textContent = state.meta.lead;
         }
-        if (state.meta.lastUpdated) {
-          els.heroUpdatedAt.textContent = 'Son güncelleme: ' + state.meta.lastUpdated;
+        if (els.heroStatTerms && typeof state.meta.termCount === 'number') {
+          els.heroStatTerms.innerHTML = '<strong>' + state.meta.termCount + '</strong> TERİM';
         }
+        if (els.heroStatDiagrams && typeof state.meta.imageCount === 'number') {
+          els.heroStatDiagrams.innerHTML = '<strong>' + state.meta.imageCount + '</strong> DİYAGRAM';
+        }
+        if (state.meta.lastUpdated) {
+          els.heroUpdatedAt.textContent = 'SON GÜNCELLEME: ' + state.meta.lastUpdated.toLocaleUpperCase('tr-TR');
+        }
+
+        state.illustratedTerms = state.terms.filter(function (t) {
+          return Array.isArray(t.images) && t.images.length > 0;
+        });
+        renderSpotlight(null);
 
         var savedScrollY = restoreNavState();
         renderAlphabetBar();

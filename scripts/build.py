@@ -872,6 +872,8 @@ def render_term_page_html(
           <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
           <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="../../" class="is-current">Sözlük</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
           <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>

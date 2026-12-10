@@ -48,6 +48,8 @@
           <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
           <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="./" class="is-current" aria-current="page">Sözlük</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
           <span class="nav-sep" aria-hidden="true">·</span>
           <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
@@ -77,21 +79,45 @@
     <hr class="hero-rule">
 
     <section class="sozluk-hero" aria-labelledby="hero-title">
-      <div class="sozluk-hero-top">
-        <div>
+      <div class="sozluk-hero-grid">
+        <div class="sozluk-hero-main">
           <p class="hero-eyebrow">SÖZLÜK</p>
           <h1 id="hero-title" class="sozluk-h1" aria-label="Tipografi Sözlüğü">Tipogra<span class="lig-fi" lang="en">fi</span> Sözlüğü</h1>
-        </div>
-      </div>
-      <div class="sozluk-hero-bottom">
-        <div class="sozluk-hero-copy-wrap">
           <p id="hero-lead" class="sozluk-hero-copy">
             Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.
           </p>
+          <div class="hero-stats-strip" aria-label="Sözlük özeti">
+            <span id="hero-stat-terms"><strong>90</strong> TERİM</span>
+            <span class="nav-sep" aria-hidden="true">·</span>
+            <span id="hero-stat-diagrams"><strong>45</strong> DİYAGRAM</span>
+            <span class="nav-sep" aria-hidden="true">·</span>
+            <span id="hero-updated-at" class="hero-updated-at">SON GÜNCELLEME: 1 KASIM 2026</span>
+          </div>
         </div>
-        <div class="hero-meta">
-          <span id="hero-updated-at" class="hero-updated-at">Son güncelleme: 1 Kasım 2026</span>
-        </div>
+
+        <aside id="hero-spotlight" class="hero-spotlight" aria-label="Öne çıkan terim diyagramı" hidden>
+          <div class="hero-spotlight-head">
+            <span class="hero-spotlight-label">
+              <span class="hero-spotlight-dot" aria-hidden="true"></span>
+              TERİM KEŞFET
+            </span>
+            <button id="spotlight-shuffle" class="hero-spotlight-shuffle" type="button" aria-label="Başka bir terim göster">
+              Başka terim ↻
+            </button>
+          </div>
+          <a id="spotlight-link" class="hero-spotlight-link" href="./terim/tac/">
+            <div id="spotlight-frame" class="hero-spotlight-frame">
+              <img id="spotlight-img" src="" alt="" width="1500" height="750" draggable="false" loading="eager" decoding="async">
+            </div>
+            <div class="hero-spotlight-foot">
+              <div class="hero-spotlight-names">
+                <strong id="spotlight-term" class="hero-spotlight-term"></strong>
+                <span id="spotlight-english" class="hero-spotlight-english"></span>
+              </div>
+              <span class="hero-spotlight-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </aside>
       </div>
     </section>
 
@@ -136,7 +162,13 @@
         </div>
 
         <div class="toolbar-view" role="group" aria-label="Görünüm seçimi">
-          <button class="view-btn is-active" type="button" data-view="card" aria-pressed="true">
+          <button class="view-btn is-active" type="button" data-view="list" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+            <span>Liste</span>
+          </button>
+          <button class="view-btn" type="button" data-view="card" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -144,12 +176,6 @@
               <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
             </svg>
             <span>Kart</span>
-          </button>
-          <button class="view-btn" type="button" data-view="list" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
-            </svg>
-            <span>Liste</span>
           </button>
         </div>
       </div>
