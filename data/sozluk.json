@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
-    "imageCount": 45,
+    "imageCount": 46,
     "noteCount": 37,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -356,7 +356,16 @@
       "slug": "bitis",
       "letter": "B",
       "summaryText": "Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-bitis.png",
+          "alt": "Bitiş (finial) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.",
@@ -368,21 +377,57 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Bitiş, terminalin bir alt türüdür. Her bitiş bir terminaldir ancak düz kesilmiş uçlar gibi ne kavisli ne de incelerek sonlanan terminaller bitiş sayılmazlar.",
-          "text": "Bitiş, terminalin bir alt türüdür. Her bitiş bir terminaldir ancak düz kesilmiş uçlar gibi ne kavisli ne de incelerek sonlanan terminaller bitiş sayılmazlar."
+          "html": "Felici, <em>finial</em> terimini bir sözcüğün, cümlenin veya satırın sonunda kullanılmak üzere tasarlanan <a class=\"inline-term-link\" href=\"../calkanti/\">çalkantılı</a> (<em>swash</em>) <a class=\"inline-term-link\" href=\"../kucuk-harf/\">küçük harf</a> varyasyonu (<em>terminal character</em>) olarak tanımlar ve bunu çizgi ucu anlamındaki <a class=\"inline-term-link\" href=\"../terminal/\"><strong>terminal</strong></a> teriminden ayırır<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Bu biçimlerin kaligrafik bir geleneğe dayandığını, çok az <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinin</a> bunları alternatif karakter (<em>alternate sorts</em>) olarak sunduğunu ve gündelik metin <a class=\"inline-term-link\" href=\"../dizgi/\">dizgisi</a> için uygun olmadığını belirtir<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Lupton ise harf anatomisi şemasında <em>finial</em> ve <em>terminal</em> terimlerine iki ayrı anatomik etiket olarak yer verir, ancak <em>finial</em> için metinsel bir tanım sunmaz<sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>.",
+          "text": "Felici, finial terimini bir sözcüğün, cümlenin veya satırın sonunda kullanılmak üzere tasarlanan çalkantılı (swash) küçük harf varyasyonu (terminal character) olarak tanımlar ve bunu çizgi ucu anlamındaki terminal teriminden ayırır. Bu biçimlerin kaligrafik bir geleneğe dayandığını, çok az yazıtipinin bunları alternatif karakter (alternate sorts) olarak sunduğunu ve gündelik metin dizgisi için uygun olmadığını belirtir. Lupton ise harf anatomisi şemasında finial ve terminal terimlerine iki ayrı anatomik etiket olarak yer verir, ancak finial için metinsel bir tanım sunmaz."
         }
       ],
-      "footnotes": [],
+      "footnotes": [
+        {
+          "id": "1",
+          "html": "Felici, J. (2012). <em>The complete manual of typography: A guide to setting perfect type</em> (2nd ed.). Adobe Press.",
+          "text": "Felici, J. (2012). The complete manual of typography: A guide to setting perfect type (2nd ed.). Adobe Press.",
+          "safeId": "1",
+          "number": 1
+        },
+        {
+          "id": "2",
+          "html": "Lupton, E. (2010). <em>Thinking with type: A critical guide for designers, writers, editors, &amp; students</em> (2nd rev. and expanded ed.). Princeton Architectural Press.",
+          "text": "Lupton, E. (2010). Thinking with type: A critical guide for designers, writers, editors, & students (2nd rev. and expanded ed.). Princeton Architectural Press.",
+          "safeId": "2",
+          "number": 2
+        }
+      ],
       "englishRaw": "finial",
       "englishList": [
         "finial"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
-      "hasFootnotes": false,
-      "related": []
+      "hasFootnotes": true,
+      "related": [
+        {
+          "slug": "calkanti",
+          "term": "Çalkantı"
+        },
+        {
+          "slug": "kucuk-harf",
+          "term": "Küçük Harf"
+        },
+        {
+          "slug": "terminal",
+          "term": "Terminal"
+        },
+        {
+          "slug": "yazitipi-font",
+          "term": "Yazıtipi (Font)"
+        },
+        {
+          "slug": "dizgi",
+          "term": "Dizgi"
+        }
+      ]
     },
     {
       "term": "Boyun",

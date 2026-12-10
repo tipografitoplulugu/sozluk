@@ -26,7 +26,6 @@
     brandHomeLinks: Array.from(document.querySelectorAll('.brand-logo-link, .brand-name')),
     heroLead: document.getElementById('hero-lead'),
     heroStatTerms: document.getElementById('hero-stat-terms'),
-    heroStatDiagrams: document.getElementById('hero-stat-diagrams'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
     discoverBtn: document.getElementById('discover-term-btn'),
     discoverPanel: document.getElementById('discover-panel'),
@@ -824,9 +823,6 @@
         }
         if (els.heroStatTerms && typeof state.meta.termCount === 'number') {
           els.heroStatTerms.innerHTML = '<strong>' + state.meta.termCount + '</strong> TERİM';
-        }
-        if (els.heroStatDiagrams && typeof state.meta.imageCount === 'number') {
-          els.heroStatDiagrams.innerHTML = '<strong>' + state.meta.imageCount + '</strong> DİYAGRAM';
         }
         if (state.meta.lastUpdated) {
           els.heroUpdatedAt.textContent = 'SON GÜNCELLEME: ' + state.meta.lastUpdated.toLocaleUpperCase('tr-TR');

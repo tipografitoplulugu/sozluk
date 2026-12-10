@@ -62,11 +62,16 @@ Bağlar, **standart** ve **seçmeli** *(discretionary ligatures)* olmak üzere i
 **İng.** *ligature*
 
 ### Bitiş
+![Bitiş (finial) tipografi diyagramı](assets/gorseller/ttt-sozluk-bitis.png)
+
 Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 
-> ☞ Bitiş, terminalin bir alt türüdür. Her bitiş bir terminaldir ancak düz kesilmiş uçlar gibi ne kavisli ne de incelerek sonlanan terminaller bitiş sayılmazlar.
+> ☞ Felici, *finial* terimini bir sözcüğün, cümlenin veya satırın sonunda kullanılmak üzere tasarlanan [çalkantılı](../calkanti/) (*swash*) [küçük harf](../kucuk-harf/) varyasyonu (*terminal character*) olarak tanımlar ve bunu çizgi ucu anlamındaki [**terminal**](../terminal/) teriminden ayırır[^1]. Bu biçimlerin kaligrafik bir geleneğe dayandığını, çok az [yazıtipinin](../yazitipi-font/) bunları alternatif karakter (*alternate sorts*) olarak sunduğunu ve gündelik metin [dizgisi](../dizgi/) için uygun olmadığını belirtir[^1]. Lupton ise harf anatomisi şemasında *finial* ve *terminal* terimlerine iki ayrı anatomik etiket olarak yer verir, ancak *finial* için metinsel bir tanım sunmaz[^2].
 
 **İng.** *finial*
+
+[^1]: Felici, J. (2012). *The complete manual of typography: A guide to setting perfect type* (2nd ed.). Adobe Press.
+[^2]: Lupton, E. (2010). *Thinking with type: A critical guide for designers, writers, editors, & students* (2nd rev. and expanded ed.). Princeton Architectural Press.
 
 ### Boyun
 ![Boyun (link) tipografi diyagramı](assets/gorseller/ttt-sozluk-boyun.png)
