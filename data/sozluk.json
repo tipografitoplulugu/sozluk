@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 90,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 43,
+    "imageCount": 45,
     "noteCount": 37,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -389,7 +389,16 @@
       "slug": "boyun",
       "letter": "B",
       "summaryText": "Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-boyun.png",
+          "alt": "Boyun (link) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.",
@@ -404,7 +413,7 @@
       "englishList": [
         "link"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
@@ -2371,7 +2380,16 @@
       "slug": "omurga",
       "letter": "O",
       "summaryText": "S harfinde bulunan ana kavisli çizgi.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-omurga.png",
+          "alt": "Omurga (spine) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "S harfinde bulunan ana kavisli çizgi.",
@@ -2386,7 +2404,7 @@
       "englishList": [
         "spine"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

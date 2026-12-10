@@ -69,6 +69,8 @@ Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 **İng.** *finial*
 
 ### Boyun
+![Boyun (link) tipografi diyagramı](assets/gorseller/ttt-sozluk-boyun.png)
+
 Çift katlı g harfinde kâse ile ilmiği birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.
 
 **İng.** *link*
@@ -448,6 +450,8 @@ Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif 
 **İng.** *shoulder*
 
 ### Omurga
+![Omurga (spine) tipografi diyagramı](assets/gorseller/ttt-sozluk-omurga.png)
+
 S harfinde bulunan ana kavisli çizgi.
 
 **İng.** *spine*
