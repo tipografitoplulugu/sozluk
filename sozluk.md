@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 89
+**Sözlükte yer alan terim sayısı:** 90
 
 ---
 
@@ -516,6 +516,19 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 > ☞ Stres, kalınlığın kavisli çizgilerde nasıl dağıldığını ve hangi yönde değiştiğini anlatan görsel özelliktir. Eksen, bu yönü okunabilir kılan hayalî doğrudur. Çizgilerin en ince noktalarından geçer ve dikeyle yaptığı açıya **stres açısı** denir. Kalın ve ince bölgeler arasındaki farkın derecesi **kontrast** olarak adlandırılır ve stresten ayrı bir kavramdır.
 
 **İng.** *stress*
+
+### Taç
+![Taç (breve) tipografi diyagramı](assets/gorseller/ttt-sozluk-tac.png)
+
+Türkçedeki *ğ* ve *Ğ* harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (`˘`) [diyakritik](../diyakritik/) işareti.
+
+> ☞ Uluslararası tipografi literatüründe *ğ* harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak [diyakritik](../diyakritik/) (*diacritic*) sınıfı içinde **breve** (`˘`) adıyla tanımlanır ve Türkçedeki kullanımda **taç** olarak adlandırılır. Bringhurst, *breve* işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede *a, e, g* gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için *short* adıyla da anıldığını belirtir[^1]. *Breve* her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan **caron / haček** (`ˇ`) ile karıştırılmamalıdır[^1]. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer [glif](../glif/) olduğunu, ikisinin bir araya gelerek tek bir [karakteri](../karakter/) oluşturduğunu vurgular[^2]. Ayrıca pek çok [yazıtipinde](../yazitipi-font/) *breve* işareti **yüzer aksan** (*floating accent*) olarak bulunur. Hazır bileşik karakter (*composite character*) yer almadığında harfin üzerine [uyumlama](../uyumlama/) (*kerning*) ile hizalanarak oluşturulabilir[^2][^3].
+
+**İng.** *breve*
+
+[^1]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
+[^2]: Felici, J. (2012). *The complete manual of typography: A guide to setting perfect type* (2nd ed.). Adobe Press.
+[^3]: Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
 
 ### Taşınabilir Yazı
 Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğine sahip bağımsız bir parça (kil, ahşap veya metal vb.) üzerine ters (ayna görüntüsü) ve kabartma olarak işlendiği; bu parçaların yan yana dizilerek baskı formunu oluşturduğu ve baskı sonrasında sökülerek yeniden kullanılabildiği basım sistemi.

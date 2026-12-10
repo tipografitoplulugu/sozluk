@@ -10,7 +10,7 @@
 
 ## Proje Hakkında
 
-Bu proje; Türkçe tipografi terminolojisine katkı sunmak amacıyla hazırlanan **89** temel terimi, İngilizce karşılıklarını, çoklu anlamları, örnekleri, açıklayıcı notları, terimler arası `bkz.` göndermelerini ve tipografik anatomi diyagramlarını tek bir başvuru kaynağında sunar.
+Bu proje; Türkçe tipografi terminolojisine katkı sunmak amacıyla hazırlanan **90** temel terimi, İngilizce karşılıklarını, çoklu anlamları, örnekleri, açıklayıcı notları, terimler arası `bkz.` göndermelerini ve tipografik anatomi diyagramlarını tek bir başvuru kaynağında sunar.
 
 Sözlüğün tüm içeriği [sozluk.md](sozluk.md) dosyasında tutulur. [Bülten Arşivi](https://tipografitoplulugu.github.io/bulten-arsivi/) ve [Yazı Tasarımcıları Dizini](https://tipografitoplulugu.github.io/turkish-type-index/) projeleriyle aynı görsel kimliği ve editoryal tasarım sistemini paylaşır.
 

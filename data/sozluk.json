@@ -3,10 +3,10 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 89,
+    "termCount": 90,
     "lastUpdated": "1 Kasım 2026",
-    "imageCount": 42,
-    "noteCount": 36,
+    "imageCount": 43,
+    "noteCount": 37,
     "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
@@ -63,7 +63,7 @@
       "R": 1,
       "S": 6,
       "Ş": 0,
-      "T": 7,
+      "T": 8,
       "U": 2,
       "Ü": 0,
       "V": 0,
@@ -2743,6 +2743,91 @@
       "hasExamples": false,
       "hasFootnotes": false,
       "related": []
+    },
+    {
+      "term": "Taç",
+      "slug": "tac",
+      "letter": "T",
+      "summaryText": "Türkçedeki ğ ve Ğ harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (˘) diyakritik işareti.",
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-tac.png",
+          "alt": "Taç (breve) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
+      "paragraphs": [
+        {
+          "html": "Türkçedeki <em>ğ</em> ve <em>Ğ</em> harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (<code>˘</code>) <a class=\"inline-term-link\" href=\"../diyakritik/\">diyakritik</a> işareti.",
+          "text": "Türkçedeki ğ ve Ğ harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (˘) diyakritik işareti."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Uluslararası tipografi literatüründe <em>ğ</em> harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak <a class=\"inline-term-link\" href=\"../diyakritik/\">diyakritik</a> (<em>diacritic</em>) sınıfı içinde <strong>breve</strong> (<code>˘</code>) adıyla tanımlanır ve Türkçedeki kullanımda <strong>taç</strong> olarak adlandırılır. Bringhurst, <em>breve</em> işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede <em>a, e, g</em> gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için <em>short</em> adıyla da anıldığını belirtir<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. <em>Breve</em> her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan <strong>caron / haček</strong> (<code>ˇ</code>) ile karıştırılmamalıdır<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer <a class=\"inline-term-link\" href=\"../glif/\">glif</a> olduğunu, ikisinin bir araya gelerek tek bir <a class=\"inline-term-link\" href=\"../karakter/\">karakteri</a> oluşturduğunu vurgular<sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Ayrıca pek çok <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a> <em>breve</em> işareti <strong>yüzer aksan</strong> (<em>floating accent</em>) olarak bulunur. Hazır bileşik karakter (<em>composite character</em>) yer almadığında harfin üzerine <a class=\"inline-term-link\" href=\"../uyumlama/\">uyumlama</a> (<em>kerning</em>) ile hizalanarak oluşturulabilir<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>.",
+          "text": "Uluslararası tipografi literatüründe ğ harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak diyakritik (diacritic) sınıfı içinde breve (˘) adıyla tanımlanır ve Türkçedeki kullanımda taç olarak adlandırılır. Bringhurst, breve işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede a, e, g gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için short adıyla da anıldığını belirtir. Breve her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan caron / haček (ˇ) ile karıştırılmamalıdır. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer glif olduğunu, ikisinin bir araya gelerek tek bir karakteri oluşturduğunu vurgular. Ayrıca pek çok yazıtipinde breve işareti yüzer aksan (floating accent) olarak bulunur. Hazır bileşik karakter (composite character) yer almadığında harfin üzerine uyumlama (kerning) ile hizalanarak oluşturulabilir."
+        }
+      ],
+      "footnotes": [
+        {
+          "id": "1",
+          "html": "Bringhurst, R. (1996). <em>The elements of typographic style</em> (2nd ed.). Hartley &amp; Marks.",
+          "text": "Bringhurst, R. (1996). The elements of typographic style (2nd ed.). Hartley & Marks.",
+          "safeId": "1",
+          "number": 1
+        },
+        {
+          "id": "2",
+          "html": "Felici, J. (2012). <em>The complete manual of typography: A guide to setting perfect type</em> (2nd ed.). Adobe Press.",
+          "text": "Felici, J. (2012). The complete manual of typography: A guide to setting perfect type (2nd ed.). Adobe Press.",
+          "safeId": "2",
+          "number": 2
+        },
+        {
+          "id": "3",
+          "html": "Strizver, I. (2006). <em>Type rules!: The designer’s guide to professional typography</em> (2nd ed.). John Wiley &amp; Sons.",
+          "text": "Strizver, I. (2006). Type rules!: The designer’s guide to professional typography (2nd ed.). John Wiley & Sons.",
+          "safeId": "3",
+          "number": 3
+        }
+      ],
+      "englishRaw": "breve",
+      "englishList": [
+        "breve"
+      ],
+      "hasImages": true,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": true,
+      "related": [
+        {
+          "slug": "diyakritik",
+          "term": "Diyakritik"
+        },
+        {
+          "slug": "glif",
+          "term": "Glif"
+        },
+        {
+          "slug": "karakter",
+          "term": "Karakter"
+        },
+        {
+          "slug": "yazitipi-font",
+          "term": "Yazıtipi (Font)"
+        },
+        {
+          "slug": "uyumlama",
+          "term": "Uyumlama"
+        }
+      ]
     },
     {
       "term": "Taşınabilir Yazı",
