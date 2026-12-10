@@ -249,7 +249,15 @@ Bir karakterin yapısını taşıyan dikey çizgi.
 ### Göz
 Küçük e harfinin içinde bulunan kapalı oda.
 
+> ☞ Kaynakların büyük çoğunluğu **göz** (*eye*) terimini küçük *e* harfinin üstte kalan kapalı [**oda**](../oda/) bölümü olarak tanımlar ve anatomi şemalarında bu biçimde gösterir[^1][^2][^3][^4]. Buna karşılık Bringhurst, terimi [**kâse**](../kase/) (*bowl*) ile eş anlamlı kabul ederek *C, G, O* ile *b, c, e, o, p* gibi harflerin yuvarlak ya da eliptik gövde formlarını da bu kapsama dâhil eder[^5]. Aynı kaynakta *large eye* (büyük göz) ifadesinin geniş bir [**x-yüksekliği**](../x-yuksekligi/), *open eye* (açık göz) ifadesinin ise geniş bir [**açıklık**](../aciklik/) anlamına geldiği belirtilir[^5].
+
 **İng.** *eye*
+
+[^1]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
+[^2]: Coles, S. (2012). *The anatomy of type: A graphic guide to 100 typefaces*. Harper Design.
+[^3]: Solomon, M. (1994). *The art of typography: An introduction to typo.icon.ography* (Rev. ed.). Art Direction Book Company.
+[^4]: Stocks, E. J. (2024). *Universal principles of typography: 100 key concepts for choosing and using type*. Rockport Publishers.
+[^5]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### Harf Döşemesi
 Karakterler arasında bulunan boşluğun, fiziksel ya da dijital olarak eşit miktarda artırılması veya azaltılması.
@@ -266,7 +274,7 @@ Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş
 ### İncelme
 Bir çizginin sonuna doğru giderek inceldiği kısım.
 
-> ☞ Kaynaklarda *taper* terimi, müstakil bir anatomik terimden çok [**serif**](../serif/), [**terminal**](../terminal/) ve [**çizgi**](../cizgi/) biçimlerini niteleyen sıfat hâliyle (*tapered* — incelen/daralan) kullanılır[^1][^2]. Baines ve Haslam, Roma kitabe büyük harflerinden ve el yazısından türeyen roman seriflerini *tapered serifs* olarak tanımlar; ayrıca *c*, *e*, *r* ve *a* harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (*tapered*) uçlara yer verir[^1]. Bringhurst de roman yazıtiplerindeki serifleri betimleyen sıfatlar arasında *tapered* ifadesini sayar ve *Scala Sans* örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (*thinned and tapered strokes*) yer alabildiğini belirtir[^2].
+> ☞ Kaynaklarda *taper* terimi, müstakil bir anatomik terimden çok [**serif**](../serif/), [**terminal**](../terminal/) ve [**çizgi**](../cizgi/) biçimlerini niteleyen sıfat hâliyle (*tapered* — incelen/daralan) kullanılır[^1][^2]. Baines ve Haslam, Roma büyük harflerinden ve el yazısından türeyen roman seriflerini *tapered serifs* olarak tanımlar. Ayrıca *c*, *e*, *r* ve *a* harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (*tapered*) uçlara yer verir[^1]. Bringhurst de roman yazıyüzlerindeki serifleri betimleyen sıfatlar arasında *tapered* ifadesini sayar ve *Scala Sans* örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (*thinned and tapered strokes*) yer alabildiğini belirtir[^2].
 
 **İng.** *taper*
 
