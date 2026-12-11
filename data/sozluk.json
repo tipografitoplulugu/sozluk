@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
-    "imageCount": 46,
+    "imageCount": 47,
     "noteCount": 37,
     "multiSenseCount": 9,
     "exampleCount": 2,
@@ -2838,7 +2838,16 @@
       "slug": "taban-hatti-zemin",
       "letter": "T",
       "summaryText": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-taban-hatti.png",
+          "alt": "Taban hattı (baseline) tipografi diyagramı",
+          "captionHtml": "",
+          "captionText": "",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.",
@@ -2853,7 +2862,7 @@
       "englishList": [
         "baseline"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,

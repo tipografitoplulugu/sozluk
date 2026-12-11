@@ -527,6 +527,8 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 **İng.** *stress*
 
 ### Taban Hattı (Zemin)
+![Taban hattı (baseline) tipografi diyagramı](assets/gorseller/ttt-sozluk-taban-hatti.png)
+
 Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.
 
 **İng.** *baseline*
