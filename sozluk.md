@@ -381,7 +381,7 @@ Kısaltılmış büyük harfler.
 
 Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
 
-> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1][^2], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^3]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^3][^2]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
+> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1][^2], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^3]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^2][^3]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
 
 **İng.** *arm*
 
@@ -470,7 +470,7 @@ S harfinde bulunan ana kavisli çizgi.
 **İng.** *optical size, optical sizing*
 
 ### Orta Tire
-İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.
+İki değer arasında kullanılan, tireden uzun ve genellikle uzun tirenin yarısı ölçüsünde olan yatay çizgi.
 
 **İng.** *en dash*
 

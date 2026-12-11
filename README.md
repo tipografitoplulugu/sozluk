@@ -37,13 +37,15 @@ python3 -m http.server 8000
 
 Ardından tarayıcıda `http://127.0.0.1:8000/` adresini açabilirsiniz.
 
+[sozluk.md](sozluk.md) dosyasında değişiklik yaptıktan sonra mutlaka `python3 scripts/build.py` komutunu çalıştırıp güncellenen `data/sozluk.json` dosyasını da commit edin; aksi hâlde dağıtım ve doğrulama iş akışları `--check` adımında durur.
+
 Veri bütünlüğünü ve `data/sozluk.json` senkronizasyonunu doğrulamak için:
 
 ```bash
 python3 scripts/build.py --check
 ```
 
-`master` dalına yapılan her `push` işleminde [deploy.yml](.github/workflows/deploy.yml) iş akışı `python3 scripts/build.py --out dist` komutunu çalıştırarak siteyi otomatik olarak GitHub Pages’e dağıtır.
+`master` dalına yapılan her `push` işleminde [deploy.yml](.github/workflows/deploy.yml) iş akışı önce `python3 scripts/build.py --check`, ardından `python3 scripts/build.py --out dist` komutunu çalıştırarak siteyi otomatik olarak GitHub Pages’e dağıtır.
 
 ---
 

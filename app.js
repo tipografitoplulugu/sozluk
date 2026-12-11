@@ -847,6 +847,12 @@
         });
       });
     }
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        clearNavState();
+      }
+    });
   }
 
   /* Bootstrap */

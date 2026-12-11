@@ -116,7 +116,7 @@ def inline_md_to_html(text: str) -> str:
         label_html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", label_html)
         raw_href = match.group(2).strip()
         href = html.escape(raw_href, quote=True)
-        if raw_href.startswith(("http://", "https://", "mailto:")):
+        if raw_href.lower().startswith(("http://", "https://", "mailto:")):
             link_tokens.append(
                 f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label_html}</a>'
             )
@@ -585,10 +585,11 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         r"(bkz\.\s*)(<strong>([^<]+)</strong>|([A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû\- ]+?))(?=[).,;:]|\s*\(|$)",
         re.IGNORECASE,
     )
-    inline_term_href_pattern = re.compile(
-        r'<a\b[^>]*\bclass="inline-term-link"[^>]*\bhref="\.\./(?!\.\./)([^"#?]+?)/?(?:[#?][^"]*)?"',
+    inline_term_link_pattern = re.compile(
+        r'<a\b[^>]*\bclass="inline-term-link"[^>]*\bhref="([^"]*)"',
         re.IGNORECASE,
     )
+    strict_internal_href_pattern = re.compile(r"^\.\./([^/#?]+)/$")
     unresolved_bkz_pattern = re.compile(
         r'\bbkz\.(?!\s*<a\b[^>]*\bclass="inline-term-link")[^\n).,;:]*',
         re.IGNORECASE,
@@ -663,12 +664,18 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         fragment: str, entry_term: str, location: str
     ) -> list[dict[str, str]]:
         targets: list[dict[str, str]] = []
-        for match in inline_term_href_pattern.finditer(fragment):
-            target_slug = match.group(1)
+        for match in inline_term_link_pattern.finditer(fragment):
+            href = match.group(1)
+            strict_match = strict_internal_href_pattern.match(href)
+            if not strict_match:
+                raise ValueError(
+                    f"Invalid internal link format '{href}' in {location} of term '{entry_term}': expected '../slug/'"
+                )
+            target_slug = strict_match.group(1)
             target = slug_lookup.get(target_slug)
             if not target:
                 raise ValueError(
-                    f"Invalid inline term link '../{target_slug}/' in {location} of term '{entry_term}'"
+                    f"Invalid inline term link '{href}' in {location} of term '{entry_term}'"
                 )
             targets.append(target)
         return targets
@@ -1199,7 +1206,7 @@ def write_term_pages(
         )
 
 
-PROTECTED_OUT_DIRS = frozenset({"assets", "data", "scripts", ".git", ".github"})
+PROTECTED_OUT_DIRS = frozenset(name.casefold() for name in ("assets", "data", "scripts", ".git", ".github"))
 
 
 def validate_dist_output_dir(dist_dir: Path, root_dir: Path = ROOT_DIR) -> Path:
@@ -1224,7 +1231,7 @@ def validate_dist_output_dir(dist_dir: Path, root_dir: Path = ROOT_DIR) -> Path:
         ) from exc
 
     top_dir = rel.parts[0]
-    if top_dir in PROTECTED_OUT_DIRS:
+    if top_dir.casefold() in PROTECTED_OUT_DIRS:
         raise ValueError(
             f"Güvenli olmayan çıktı hedefi (--out): korunan kaynak klasörü '{top_dir}' veya alt klasörü silinemez ({resolved_target})"
         )
@@ -1427,16 +1434,42 @@ def write_dist_bundle(
             raise FileNotFoundError(f"Required static asset missing: {src}")
         shutil.copy2(src, safe_dist_dir / filename)
 
+    style_version = versions.get("style.css") or file_short_hash(safe_dist_dir / "style.css")
+    term_js_version = versions.get("term.js") or file_short_hash(safe_dist_dir / "term.js")
+    data_version = versions.get("data/sozluk.json") or file_short_hash(data_json_path)
+
+    # Stamp cache-busting query string on data/sozluk.json fetch in dist/app.js first
+    app_js_path = safe_dist_dir / "app.js"
+    app_js = app_js_path.read_text(encoding="utf-8")
+    data_fetch_target = "fetch('./data/sozluk.json')"
+    if app_js.count(data_fetch_target) != 1:
+        raise ValueError(
+            f"Expected exactly 1 occurrence of {data_fetch_target!r} in {app_js_path}, "
+            f"found {app_js.count(data_fetch_target)}"
+        )
+    app_js = app_js.replace(
+        data_fetch_target, f"fetch('./data/sozluk.json?v={data_version}')"
+    )
+    app_js_path.write_text(app_js, encoding="utf-8")
+    app_js_version = file_short_hash(app_js_path)
+
     # Stamp cache-busting query strings, dynamic stats, and full DefinedTermSet JSON-LD into dist/index.html
     index_html = (safe_dist_dir / "index.html").read_text(encoding="utf-8")
-    if versions.get("style.css"):
-        index_html = index_html.replace(
-            'href="./style.css"', f'href="./style.css?v={versions["style.css"]}"'
+    style_target = 'href="./style.css"'
+    if index_html.count(style_target) != 1:
+        raise ValueError(
+            f"Expected exactly 1 occurrence of {style_target!r} in dist/index.html, "
+            f"found {index_html.count(style_target)}"
         )
-    if versions.get("app.js"):
-        index_html = index_html.replace(
-            'src="./app.js"', f'src="./app.js?v={versions["app.js"]}"'
+    index_html = index_html.replace(style_target, f'href="./style.css?v={style_version}"')
+
+    app_target = 'src="./app.js"'
+    if index_html.count(app_target) != 1:
+        raise ValueError(
+            f"Expected exactly 1 occurrence of {app_target!r} in dist/index.html, "
+            f"found {index_html.count(app_target)}"
         )
+    index_html = index_html.replace(app_target, f'src="./app.js?v={app_js_version}"')
 
     term_count = payload["meta"].get("termCount", len(terms))
     index_html, stat_count = re.subn(
@@ -1480,15 +1513,6 @@ def write_dist_bundle(
     )
     (safe_dist_dir / "index.html").write_text(index_html, encoding="utf-8")
 
-    # Stamp cache-busting query string on data/sozluk.json fetch in dist/app.js
-    if versions.get("data/sozluk.json"):
-        app_js = (safe_dist_dir / "app.js").read_text(encoding="utf-8")
-        app_js = app_js.replace(
-            "fetch('./data/sozluk.json')",
-            f"fetch('./data/sozluk.json?v={versions['data/sozluk.json']}')",
-        )
-        (safe_dist_dir / "app.js").write_text(app_js, encoding="utf-8")
-
     assets_src = root_dir / "assets"
     if assets_src.exists():
         shutil.copytree(assets_src, safe_dist_dir / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
@@ -1497,9 +1521,13 @@ def write_dist_bundle(
     dist_data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
-    write_term_pages(safe_dist_dir / "terim", terms, last_updated, versions)
+    dist_versions = {
+        "style.css": style_version,
+        "term.js": term_js_version,
+    }
+    write_term_pages(safe_dist_dir / "terim", terms, last_updated, dist_versions)
     (safe_dist_dir / "sitemap.xml").write_text(render_sitemap_xml(payload), encoding="utf-8")
-    (safe_dist_dir / "404.html").write_text(render_404_page_html(versions), encoding="utf-8")
+    (safe_dist_dir / "404.html").write_text(render_404_page_html(dist_versions), encoding="utf-8")
 
 
 def main() -> int:
@@ -1533,7 +1561,6 @@ def main() -> int:
     DATA_JSON.write_text(rendered_json, encoding="utf-8")
     asset_versions = {
         "style.css": file_short_hash(ROOT_DIR / "style.css"),
-        "app.js": file_short_hash(ROOT_DIR / "app.js"),
         "term.js": file_short_hash(ROOT_DIR / "term.js"),
         "data/sozluk.json": file_short_hash(DATA_JSON),
     }

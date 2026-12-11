@@ -2072,7 +2072,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kol, kaynakların bir bölümünde <em>E</em> ve <em>F</em> harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>, bazı kaynaklarda <em>T</em> ve <em>E</em> harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Diğer kaynaklar ise tanımı genişleterek <em>K</em> harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (<em>leg</em>) olarak ayırır<sup class=\"fn-ref\" id=\"fnref-3-2\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup><sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (<em>a, c, f, g, j, r, y</em>) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (<em>arm</em>) olarak atıfta bulunur<sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>.",
+          "html": "Kol, kaynakların bir bölümünde <em>E</em> ve <em>F</em> harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>, bazı kaynaklarda <em>T</em> ve <em>E</em> harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Diğer kaynaklar ise tanımı genişleterek <em>K</em> harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (<em>leg</em>) olarak ayırır<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3-2\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (<em>a, c, f, g, j, r, y</em>) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (<em>arm</em>) olarak atıfta bulunur<sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>.",
           "text": "Kol, kaynakların bir bölümünde E ve F harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken, bazı kaynaklarda T ve E harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır. Diğer kaynaklar ise tanımı genişleterek K harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (leg) olarak ayırır. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (a, c, f, g, j, r, y) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (arm) olarak atıfta bulunur."
         }
       ],
@@ -2527,12 +2527,12 @@
       "term": "Orta Tire",
       "slug": "orta-tire",
       "letter": "O",
-      "summaryText": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
+      "summaryText": "İki değer arasında kullanılan, tireden uzun ve genellikle uzun tirenin yarısı ölçüsünde olan yatay çizgi.",
       "images": [],
       "paragraphs": [
         {
-          "html": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
-          "text": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi."
+          "html": "İki değer arasında kullanılan, tireden uzun ve genellikle uzun tirenin yarısı ölçüsünde olan yatay çizgi.",
+          "text": "İki değer arasında kullanılan, tireden uzun ve genellikle uzun tirenin yarısı ölçüsünde olan yatay çizgi."
         }
       ],
       "senses": [],
