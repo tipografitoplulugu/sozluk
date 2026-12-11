@@ -820,7 +820,7 @@ def render_footer_html() -> str:
         <div class="footer-brand">
           <p class="footer-brand-title" aria-label="Tipografi Sözlüğü">Tipogra<span class="lig-fi" lang="en">fi</span> Sözlüğü</p>
           <p class="footer-brand-desc">Türkçe Tipografi Topluluğu tarafından hazırlanan, temel tipografi terimlerine yönelik açık başvuru kaynağı.</p>
-          <a class="footer-contact-link" href="mailto:tipografitoplulugu@gmail.com">Görüş, öneri ve düzeltme talepleri için bize ulaşın <span aria-hidden="true">→</span></a>
+          <a class="footer-contact-link" href="mailto:tipografitoplulugu@gmail.com">Görüş, önerileriniz için bize ulaşın <span aria-hidden="true">→</span></a>
         </div>
 
         <nav class="footer-col" aria-label="Diğer projeler">
