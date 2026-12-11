@@ -21,6 +21,7 @@ DATA_JSON = ROOT_DIR / "data" / "sozluk.json"
 TERIM_DIR = ROOT_DIR / "terim"
 DIAGRAMS_DIR = ROOT_DIR / "assets" / "gorseller"
 CANONICAL_BASE = "https://tipografitoplulugu.github.io/sozluk"
+SITE_BASE_PATH = urllib.parse.urlparse(CANONICAL_BASE).path.rstrip("/")
 
 TURKISH_ALPHABET_BASE = [
     "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ",
@@ -55,6 +56,11 @@ def tr_lower(text: str) -> str:
 def tr_upper_initial(char: str) -> str:
     """Uppercase a single initial letter according to Turkish locale rules."""
     return char.translate(TR_UPPER_MAP).upper()
+
+
+def tr_upper(text: str) -> str:
+    """Uppercase text according to Turkish locale rules."""
+    return text.translate(TR_UPPER_MAP).upper()
 
 
 def tr_sort_key(text: str) -> tuple[list[int], str]:
@@ -561,7 +567,7 @@ def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
 
 
 def link_cross_references(terms: list[dict[str, Any]]) -> int:
-    """Link explicit 'bkz.' references, validate all internal term links, and derive related terms from notes."""
+    """Link explicit 'bkz.' references, validate all internal term links, and derive related terms from paragraphs, senses, and notes."""
     lookup: dict[str, dict[str, str]] = {}
     slug_lookup: dict[str, dict[str, str]] = {}
     for entry in terms:
@@ -670,14 +676,24 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
     for entry in terms:
         term_name = entry["term"]
         self_slug = entry["slug"]
+        related: list[dict[str, str]] = []
+        seen_related: set[str] = set()
+
+        def _add_related(targets: list[dict[str, str]]) -> None:
+            for target in targets:
+                target_slug = target["slug"]
+                if target_slug == self_slug or target_slug in seen_related:
+                    continue
+                seen_related.add(target_slug)
+                related.append(target)
 
         for p in entry["paragraphs"]:
             p["html"] = _link_html_fragment(p["html"], term_name, self_slug, "paragraph")
-            _validate_inline_term_links(p["html"], term_name, "paragraph")
+            _add_related(_validate_inline_term_links(p["html"], term_name, "paragraph"))
 
         for s in entry["senses"]:
             s["html"] = _link_html_fragment(s["html"], term_name, self_slug, "sense")
-            _validate_inline_term_links(s["html"], term_name, "sense")
+            _add_related(_validate_inline_term_links(s["html"], term_name, "sense"))
             for ex in s["examples"]:
                 ex["html"] = _link_html_fragment(ex["html"], term_name, self_slug, "sense example")
                 _validate_inline_term_links(ex["html"], term_name, "sense example")
@@ -686,14 +702,10 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             ex["html"] = _link_html_fragment(ex["html"], term_name, self_slug, "example")
             _validate_inline_term_links(ex["html"], term_name, "example")
 
-        related: list[dict[str, str]] = []
         for n in entry["notes"]:
             n["html"] = _link_html_fragment(n["html"], term_name, self_slug, "note")
-            for target in _validate_inline_term_links(n["html"], term_name, "note"):
-                if target["slug"] == self_slug:
-                    continue
-                if not any(item["slug"] == target["slug"] for item in related):
-                    related.append(target)
+            _add_related(_validate_inline_term_links(n["html"], term_name, "note"))
+
         entry["related"] = related
 
         for fn in entry["footnotes"]:
@@ -711,16 +723,17 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
 
 
 def build_alphabet(terms: list[dict[str, Any]]) -> tuple[list[str], dict[str, int]]:
-    """Build Turkish alphabet list (including X if present) and letter counts."""
+    """Build Turkish alphabet list (including Q, W, X if present) and letter counts."""
     counts: dict[str, int] = {}
     for entry in terms:
         letter = entry["letter"]
         counts[letter] = counts.get(letter, 0) + 1
 
     alphabet = list(TURKISH_ALPHABET_BASE)
-    if "X" in counts and "X" not in alphabet:
-        v_idx = alphabet.index("V")
-        alphabet.insert(v_idx + 1, "X")
+    for letter in ("Q", "W", "X"):
+        if letter in counts and letter not in alphabet:
+            alphabet.append(letter)
+    alphabet.sort(key=tr_sort_key)
 
     full_counts = {letter: counts.get(letter, 0) for letter in alphabet}
     return alphabet, full_counts
@@ -1002,7 +1015,7 @@ def render_term_page_html(
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap">
   {term_json_ld_tag}
   <script>
     (function () {{
@@ -1222,6 +1235,175 @@ def validate_dist_output_dir(dist_dir: Path, root_dir: Path = ROOT_DIR) -> Path:
     return resolved_target
 
 
+def render_sitemap_xml(payload: dict[str, Any]) -> str:
+    """Render sitemap.xml containing the homepage and all dictionary term pages."""
+    meta = payload.get("meta", {})
+    iso_date = format_iso_date(meta.get("lastUpdated", ""))
+    sorted_terms = sorted(payload.get("terms", []), key=lambda t: tr_sort_key(t["term"]))
+
+    urls = [f"{CANONICAL_BASE}/"]
+    urls.extend(f"{CANONICAL_BASE}/terim/{entry['slug']}/" for entry in sorted_terms)
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    lastmod_tag = (
+        f"    <lastmod>{html.escape(iso_date, quote=False)}</lastmod>" if iso_date else ""
+    )
+    for url in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{html.escape(url, quote=False)}</loc>")
+        if lastmod_tag:
+            lines.append(lastmod_tag)
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def render_404_page_html(asset_versions: dict[str, str] | None = None) -> str:
+    """Render a standalone 404.html page using root-relative /sozluk/ asset paths."""
+    base = SITE_BASE_PATH
+    versions = asset_versions or {}
+    style_qs = f"?v={versions['style.css']}" if versions.get("style.css") else ""
+    term_js_qs = f"?v={versions['term.js']}" if versions.get("term.js") else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F7F8F5">
+  <title>Sayfa bulunamadı (404) — Tipografi Sözlüğü | Türkçe Tipografi Topluluğu</title>
+  <link rel="icon" type="image/png" href="{base}/assets/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{base}/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap">
+  <script>
+    (function () {{
+      try {{
+        var saved = localStorage.getItem('ttt-sozluk-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
+          document.documentElement.dataset.theme = 'dark';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#121212');
+        }}
+      }} catch (e) {{}}
+    }})();
+  </script>
+  <link rel="stylesheet" href="{base}/style.css{style_qs}">
+  <style>a.empty-reset-btn {{ display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }}</style>
+</head>
+<body class="page-term">
+  <div class="skip-links">
+    <a class="skip-link" href="#sozluk-icerik">İçeriğe atla</a>
+  </div>
+
+  <div class="archive-container">
+    <header class="archive-brand-header">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <a href="{base}/" class="brand-logo-link" aria-label="Ana sayfa">
+            <img class="brand-logo" src="{base}/assets/logo.png" width="48" height="48" alt="Türkçe Tipografi Topluluğu logosu">
+          </a>
+          <a href="{base}/" class="brand-name">Türkçe Tipografi Topluluğu</a>
+        </div>
+
+        <nav class="brand-links" aria-label="Topluluk bağlantıları">
+          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="{base}/">Sözlük</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Koyu temaya geç"
+            aria-pressed="false"
+            title="Tema değiştir"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <hr class="hero-rule">
+
+    <main id="sozluk-icerik" tabindex="-1">
+      <section class="empty-state" aria-labelledby="not-found-title">
+        <p class="empty-state-eyebrow">404</p>
+        <h1 id="not-found-title" class="empty-state-title">Aradığınız sayfa bulunamadı.</h1>
+        <p class="empty-state-desc">Bağlantı değişmiş veya böyle bir terim sayfası henüz eklenmemiş olabilir.</p>
+        <a class="empty-reset-btn" href="{base}/">Sözlüğe dön</a>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <div class="footer-top-row">
+        <div class="footer-credit">
+          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Tipografi Bülteni Arşivi</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Yazı Tasarımcıları Dizini</a>
+        </div>
+        <div class="footer-actions">
+          <a href="mailto:tipografitoplulugu@gmail.com">Görüş, öneri ve düzeltme talepleri için bize ulaşın.</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://github.com/tipografitoplulugu/sozluk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Bültene Abone Ol</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="footer-social" aria-label="Sosyal medya bağlantıları">
+          <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"></path></svg>
+          </a>
+          <a href="https://x.com/tipografi" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.1l7.3-8.4L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 17.8h1.7L8.4 4.1H6.6z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/tipografitoplulugu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-stroke" x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1"></rect><circle class="icon-stroke" cx="12" cy="12" r="4.1"></circle><circle class="icon-fill" cx="17.7" cy="6.6" r="1.1"></circle></svg>
+          </a>
+          <a href="https://www.youtube.com/@tipografi" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"></path><path d="m9.6 15.8 6.2-3.8-6.2-3.8z" fill="var(--paper)"></path></svg>
+          </a>
+          <a href="https://open.spotify.com/show/1Ij0BoHaoobj5Mez7mAS22" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 0 0 12 1.8z"></path><path d="M6.2 9.1c3.8-1.1 8.6-.7 11.7 1.2M7 12.1c3.2-.9 7.3-.5 9.9 1.1M7.8 15c2.6-.7 5.8-.4 7.9.9" fill="none" stroke="var(--paper)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          </a>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v5l-9-3.5L3 21z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <script src="{base}/term.js{term_js_qs}" defer></script>
+</body>
+</html>
+"""
+
+
 def write_dist_bundle(
     dist_dir: Path,
     data_json_path: Path,
@@ -1245,7 +1427,7 @@ def write_dist_bundle(
             raise FileNotFoundError(f"Required static asset missing: {src}")
         shutil.copy2(src, safe_dist_dir / filename)
 
-    # Stamp cache-busting query strings and full DefinedTermSet JSON-LD into dist/index.html
+    # Stamp cache-busting query strings, dynamic stats, and full DefinedTermSet JSON-LD into dist/index.html
     index_html = (safe_dist_dir / "index.html").read_text(encoding="utf-8")
     if versions.get("style.css"):
         index_html = index_html.replace(
@@ -1255,6 +1437,40 @@ def write_dist_bundle(
         index_html = index_html.replace(
             'src="./app.js"', f'src="./app.js?v={versions["app.js"]}"'
         )
+
+    term_count = payload["meta"].get("termCount", len(terms))
+    index_html, stat_count = re.subn(
+        r'(<span id="hero-stat-terms">).*?(</span>)',
+        lambda m: f"{m.group(1)}<strong>{term_count}</strong> TERİM{m.group(2)}",
+        index_html,
+        flags=re.S,
+    )
+    if stat_count != 1:
+        raise ValueError("Expected #hero-stat-terms placeholder in index.html")
+
+    updated_label = (
+        f"SON GÜNCELLEME: {html.escape(tr_upper(last_updated), quote=False)}"
+        if last_updated
+        else ""
+    )
+    index_html, updated_count = re.subn(
+        r'(<span id="hero-updated-at"[^>]*>).*?(</span>)',
+        lambda m: f"{m.group(1)}{updated_label}{m.group(2)}",
+        index_html,
+        flags=re.S,
+    )
+    if updated_count != 1:
+        raise ValueError("Expected #hero-updated-at placeholder in index.html")
+
+    index_html, status_count = re.subn(
+        r'(<p id="results-status"[^>]*>).*?(</p>)',
+        lambda m: f"{m.group(1)}TOPLAM <strong>{term_count}</strong> TERİM LİSTELENİYOR{m.group(2)}",
+        index_html,
+        flags=re.S,
+    )
+    if status_count != 1:
+        raise ValueError("Expected #results-status placeholder in index.html")
+
     term_set_script = json_ld_script(build_term_set_json_ld(payload), indent=2)
     index_html = re.sub(
         r"<!-- JSON-LD:START -->.*?<!-- JSON-LD:END -->",
@@ -1282,6 +1498,8 @@ def write_dist_bundle(
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
     write_term_pages(safe_dist_dir / "terim", terms, last_updated, versions)
+    (safe_dist_dir / "sitemap.xml").write_text(render_sitemap_xml(payload), encoding="utf-8")
+    (safe_dist_dir / "404.html").write_text(render_404_page_html(versions), encoding="utf-8")
 
 
 def main() -> int:

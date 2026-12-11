@@ -56,11 +56,14 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
+      var copied = false;
       try {
-        document.execCommand('copy');
-      } catch (e) {}
+        copied = document.execCommand('copy') === true;
+      } catch (e) {
+        copied = false;
+      }
       document.body.removeChild(ta);
-      resolve();
+      resolve(copied);
     });
   }
 
@@ -75,17 +78,35 @@
           'text/plain': new Blob([plainText], { type: 'text/plain' }),
           'text/html': new Blob([htmlText], { type: 'text/html' }),
         });
-        return navigator.clipboard.write([item]).catch(function () {
-          return navigator.clipboard.writeText(plainText).catch(function () {
+        return navigator.clipboard.write([item]).then(
+          function () {
+            return true;
+          },
+          function () {
+            if (typeof navigator.clipboard.writeText === 'function') {
+              return navigator.clipboard.writeText(plainText).then(
+                function () {
+                  return true;
+                },
+                function () {
+                  return fallbackCopy(plainText);
+                }
+              );
+            }
             return fallbackCopy(plainText);
-          });
-        });
+          }
+        );
       } catch (e) {}
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(plainText).catch(function () {
-        return fallbackCopy(plainText);
-      });
+      return navigator.clipboard.writeText(plainText).then(
+        function () {
+          return true;
+        },
+        function () {
+          return fallbackCopy(plainText);
+        }
+      );
     }
     return fallbackCopy(plainText);
   }
@@ -100,7 +121,8 @@
     apaCopyBtn.addEventListener('click', function () {
       var plain = apaCitationEl.dataset.citationPlain || apaCitationEl.textContent.trim();
       var html = '<span>' + apaCitationEl.innerHTML.trim() + '</span>';
-      copyCitation(plain, html).then(function () {
+      copyCitation(plain, html).then(function (ok) {
+        if (!ok) return;
         apaCopyBtn.classList.add('is-copied');
         apaCopyLabel.textContent = 'Kopyalandı';
         announce('APA 7 alıntısı panoya kopyalandı.');

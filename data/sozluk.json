@@ -159,12 +159,24 @@
       "hasFootnotes": false,
       "related": [
         {
+          "slug": "yazitipi-font",
+          "term": "Yazıtipi (Font)"
+        },
+        {
           "slug": "zemin-taban-hatti",
           "term": "Zemin (Taban Hattı)"
         },
         {
-          "slug": "yazitipi-font",
-          "term": "Yazıtipi (Font)"
+          "slug": "cikis",
+          "term": "Çıkış"
+        },
+        {
+          "slug": "kucuk-harf",
+          "term": "Küçük Harf"
+        },
+        {
+          "slug": "inis",
+          "term": "İniş"
         },
         {
           "slug": "x-yuksekligi",
@@ -243,7 +255,7 @@
       "term": "Ayak",
       "slug": "ayak",
       "letter": "A",
-      "summaryText": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
+      "summaryText": "Karakterin gövdesinin taban hattına oturan alt kısmı.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-ayak.png",
@@ -256,8 +268,8 @@
       ],
       "paragraphs": [
         {
-          "html": "Karakterin gövdesinin taban çizgisine oturan alt kısmı.",
-          "text": "Karakterin gövdesinin taban çizgisine oturan alt kısmı."
+          "html": "Karakterin gövdesinin taban hattına oturan alt kısmı.",
+          "text": "Karakterin gövdesinin taban hattına oturan alt kısmı."
         }
       ],
       "senses": [],
@@ -742,7 +754,7 @@
       "summaryText": "Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.",
       "images": [
         {
-          "src": "assets/gorseller/ttt-sozluk-cift-kapli-yapi.png",
+          "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
           "alt": "Çift katlı yapı (double storey) tipografi diyagramı",
           "captionHtml": "",
           "captionText": "",
@@ -1193,18 +1205,23 @@
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "stres",
+          "term": "Stres"
+        }
+      ]
     },
     {
       "term": "Eski Biçem Rakamlar",
       "slug": "eski-bicem-rakamlar",
       "letter": "E",
-      "summaryText": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.",
+      "summaryText": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban hattının altına indiği rakam takımı.",
       "images": [],
       "paragraphs": [
         {
-          "html": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.",
-          "text": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı."
+          "html": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban hattının altına indiği rakam takımı.",
+          "text": "Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban hattının altına indiği rakam takımı."
         }
       ],
       "senses": [],
@@ -1212,8 +1229,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Büyük harf yüksekliğinde olup taban çizgisinde biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban çizgisinin altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından <strong>sabit</strong> (tabular) ya da <strong>orantılı</strong> (proportional) olabilir.",
-          "text": "Büyük harf yüksekliğinde olup taban çizgisinde biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban çizgisinin altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
+          "html": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından <strong>sabit</strong> (tabular) ya da <strong>orantılı</strong> (proportional) olabilir.",
+          "text": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
         }
       ],
       "footnotes": [],
@@ -1509,8 +1526,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından <strong>harf döşemesi</strong> (tracking, letter spacing), <strong>sözcük döşemesi</strong> (word spacing) veya <strong>satır döşemesi</strong> (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"../uyumlama/\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
-          "text": "Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından harf döşemesi (tracking, letter spacing), sözcük döşemesi (word spacing) veya satır döşemesi (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır."
+          "html": "Harf döşemesi, genel <a class=\"inline-term-link\" href=\"../doseme/\">döşeme</a> kavramının alt başlıklarından biridir; metindeki tüm karakterler arasındaki boşluğu eşit miktarda değiştirir. Belirli karakter çiftlerine özel olarak uygulanan ayardan (bkz. <a class=\"inline-term-link\" href=\"../uyumlama/\" data-term-slug=\"uyumlama\">uyumlama</a>) ayrıdır.",
+          "text": "Harf döşemesi, genel döşeme kavramının alt başlıklarından biridir; metindeki tüm karakterler arasındaki boşluğu eşit miktarda değiştirir. Belirli karakter çiftlerine özel olarak uygulanan ayardan (bkz. uyumlama) ayrıdır."
         }
       ],
       "footnotes": [],
@@ -1525,6 +1542,10 @@
       "hasExamples": false,
       "hasFootnotes": false,
       "related": [
+        {
+          "slug": "doseme",
+          "term": "Döşeme"
+        },
         {
           "slug": "uyumlama",
           "term": "Uyumlama"
@@ -2051,29 +2072,29 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kol, kaynakların bir bölümünde <em>E</em> ve <em>F</em> harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>, bazı kaynaklarda <em>T</em> ve <em>E</em> harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır<sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Diğer kaynaklar ise tanımı genişleterek <em>K</em> harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (<em>leg</em>) olarak ayırır<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (<em>a, c, f, g, j, r, y</em>) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (<em>arm</em>) olarak atıfta bulunur<sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>.",
+          "html": "Kol, kaynakların bir bölümünde <em>E</em> ve <em>F</em> harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup><sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>, bazı kaynaklarda <em>T</em> ve <em>E</em> harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır<sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>. Diğer kaynaklar ise tanımı genişleterek <em>K</em> harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (<em>leg</em>) olarak ayırır<sup class=\"fn-ref\" id=\"fnref-3-2\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup><sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (<em>a, c, f, g, j, r, y</em>) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (<em>arm</em>) olarak atıfta bulunur<sup class=\"fn-ref\" id=\"fnref-4\"><a href=\"#fn-4\" aria-label=\"Dipnot 4\">4</a></sup>.",
           "text": "Kol, kaynakların bir bölümünde E ve F harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken, bazı kaynaklarda T ve E harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır. Diğer kaynaklar ise tanımı genişleterek K harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (leg) olarak ayırır. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (a, c, f, g, j, r, y) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (arm) olarak atıfta bulunur."
         }
       ],
       "footnotes": [
         {
           "id": "1",
-          "html": "Harris, D. (1995). <em>The art of calligraphy</em>. Dorling Kindersley. Strizver, I. (2006). <em>Type rules!: The designer’s guide to professional typography</em> (2nd ed.). John Wiley &amp; Sons.",
-          "text": "Harris, D. (1995). The art of calligraphy. Dorling Kindersley. Strizver, I. (2006). Type rules!: The designer’s guide to professional typography (2nd ed.). John Wiley & Sons.",
+          "html": "Harris, D. (1995). <em>The art of calligraphy</em>. Dorling Kindersley.",
+          "text": "Harris, D. (1995). The art of calligraphy. Dorling Kindersley.",
           "safeId": "1",
           "number": 1
         },
         {
           "id": "2",
-          "html": "Carter, R., Meggs, P. B., Day, B., Maxa, S., &amp; Sanders, M. (2015). <em>Typographic design: Form and communication</em> (6th ed.). John Wiley &amp; Sons.",
-          "text": "Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). Typographic design: Form and communication (6th ed.). John Wiley & Sons.",
+          "html": "Strizver, I. (2006). <em>Type rules!: The designer’s guide to professional typography</em> (2nd ed.). John Wiley &amp; Sons.",
+          "text": "Strizver, I. (2006). Type rules!: The designer’s guide to professional typography (2nd ed.). John Wiley & Sons.",
           "safeId": "2",
           "number": 2
         },
         {
           "id": "3",
-          "html": "Carter vd. (2015); Strizver, 2006.",
-          "text": "Carter vd. (2015); Strizver, 2006.",
+          "html": "Carter, R., Meggs, P. B., Day, B., Maxa, S., &amp; Sanders, M. (2015). <em>Typographic design: Form and communication</em> (6th ed.). John Wiley &amp; Sons.",
+          "text": "Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). Typographic design: Form and communication (6th ed.). John Wiley & Sons.",
           "safeId": "3",
           "number": 3
         },
@@ -2207,7 +2228,7 @@
       "term": "Kuyruk",
       "slug": "kuyruk",
       "letter": "K",
-      "summaryText": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
+      "summaryText": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban hattının altına uzanan çizgi.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-kuyruk.png",
@@ -2220,8 +2241,8 @@
       ],
       "paragraphs": [
         {
-          "html": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.",
-          "text": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi."
+          "html": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban hattının altına uzanan çizgi.",
+          "text": "Büyük Q ve küçük y gibi harflerde çoğunlukla taban hattının altına uzanan çizgi."
         }
       ],
       "senses": [],
@@ -2506,12 +2527,12 @@
       "term": "Orta Tire",
       "slug": "orta-tire",
       "letter": "O",
-      "summaryText": "İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
+      "summaryText": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
       "images": [],
       "paragraphs": [
         {
-          "html": "İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
-          "text": "İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi."
+          "html": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.",
+          "text": "İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi."
         }
       ],
       "senses": [],
@@ -2805,7 +2826,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "eksen",
+          "term": "Eksen"
+        }
+      ]
     },
     {
       "term": "Taç",
@@ -2926,7 +2952,7 @@
       "summaryText": "Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.",
       "images": [
         {
-          "src": "assets/gorseller/ttt-sozluk-tek-kapli-yapi.png",
+          "src": "assets/gorseller/ttt-sozluk-tek-katli-yapi.png",
           "alt": "Tek katlı yapı (single storey) tipografi diyagramı",
           "captionHtml": "",
           "captionText": "",
@@ -3074,8 +3100,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca <em>sosyo-ekonomik</em>, <em>siyah-beyaz</em> gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Heceleme tiresi olarak ya da bağlantılı sözcüklerin kullanımının öncesinde ve sonrasında boşluk bırakılmaz.",
-          "text": "Tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca sosyo-ekonomik, siyah-beyaz gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Heceleme tiresi olarak ya da bağlantılı sözcüklerin kullanımının öncesinde ve sonrasında boşluk bırakılmaz."
+          "html": "Tire, tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca <em>sosyo-ekonomik</em>, <em>siyah-beyaz</em> gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Gerek heceleme tiresinde gerek bağlantılı sözcüklerde tirenin öncesinde ve sonrasında boşluk bırakılmaz.",
+          "text": "Tire, tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca sosyo-ekonomik, siyah-beyaz gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Gerek heceleme tiresinde gerek bağlantılı sözcüklerde tirenin öncesinde ve sonrasında boşluk bırakılmaz."
         }
       ],
       "footnotes": [],
@@ -3200,7 +3226,7 @@
       "term": "x-yüksekliği",
       "slug": "x-yuksekligi",
       "letter": "X",
-      "summaryText": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
+      "summaryText": "Taban hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-x-yuksekligi.png",
@@ -3213,8 +3239,8 @@
       ],
       "paragraphs": [
         {
-          "html": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
-          "text": "Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe."
+          "html": "Taban hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.",
+          "text": "Taban hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe."
         }
       ],
       "senses": [],
@@ -3393,8 +3419,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Türkçe-İngilizce sözcüklerde <em>type foundry</em> teriminin karşılığı olarak <em>hurufat dökümhanesi</em> veya <em>harf dökümhanesi</em> dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle <strong>yazıevi</strong> terimi tercih edilmiştir.",
-          "text": "Türkçe-İngilizce sözcüklerde type foundry teriminin karşılığı olarak hurufat dökümhanesi veya harf dökümhanesi dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle yazıevi terimi tercih edilmiştir."
+          "html": "Türkçe-İngilizce sözlüklerde <em>type foundry</em> teriminin karşılığı olarak <em>hurufat dökümhanesi</em> veya <em>harf dökümhanesi</em> dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle <strong>yazıevi</strong> terimi tercih edilmiştir.",
+          "text": "Türkçe-İngilizce sözlüklerde type foundry teriminin karşılığı olarak hurufat dökümhanesi veya harf dökümhanesi dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle yazıevi terimi tercih edilmiştir."
         }
       ],
       "footnotes": [],

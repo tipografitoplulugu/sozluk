@@ -27,12 +27,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify dictionary data
+        run: python3 scripts/build.py --check
+
       - name: Build static site
         run: |
           python3 scripts/build.py --out dist
           test -f dist/index.html
           test -f dist/term.js
           test -f dist/data/sozluk.json
+          test -f dist/sitemap.xml
+          test -f dist/404.html
           test -f dist/terim/bag/index.html
           test -f dist/terim/yazitipi-font/index.html
 

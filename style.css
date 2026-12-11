@@ -1729,6 +1729,10 @@ mark.search-hit {
     position: static;
   }
 
+  .letter-section-header {
+    top: 1rem;
+  }
+
   .toolbar-search {
     flex: 1 1 100%;
   }

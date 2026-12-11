@@ -41,7 +41,7 @@ Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlı
 ### Ayak
 ![Ayak (foot) tipografi diyagramı](assets/gorseller/ttt-sozluk-ayak.png)
 
-Karakterin gövdesinin taban çizgisine oturan alt kısmı.
+Karakterin gövdesinin taban hattına oturan alt kısmı.
 
 **İng.** *foot*
 
@@ -132,7 +132,7 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 **İng.** *ascender line*
 
 ### Çift Katlı Yapı
-![Çift katlı yapı (double storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-kapli-yapi.png)
+![Çift katlı yapı (double storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
 
 Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
 
@@ -218,9 +218,9 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 **İng.** *axis*
 
 ### Eski Biçem Rakamlar
-Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban çizgisinin altına indiği rakam takımı.
+Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban hattının altına indiği rakam takımı.
 
-> ☞ Büyük harf yüksekliğinde olup taban çizgisinde biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban çizgisinin altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından **sabit** (tabular) ya da **orantılı** (proportional) olabilir.
+> ☞ Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından **sabit** (tabular) ya da **orantılı** (proportional) olabilir.
 
 **İng.** *oldstyle figures, oldstyle numerals*
 
@@ -277,7 +277,7 @@ Küçük e harfinin içinde bulunan kapalı oda.
 ### Harf Döşemesi
 Karakterler arasında bulunan boşluğun, fiziksel ya da dijital olarak eşit miktarda artırılması veya azaltılması.
 
-> ☞ Döşeme bir şemsiye terimdir. Sadece harfler arasında yapılmadığından **harf döşemesi** (tracking, letter spacing), **sözcük döşemesi** (word spacing) veya **satır döşemesi** (line spacing) gibi alt terimleri bulunur. Belirli karakter çiftlerine uygulanan ayardan (bkz. uyumlama) ayrıdır.
+> ☞ Harf döşemesi, genel [döşeme](../doseme/) kavramının alt başlıklarından biridir; metindeki tüm karakterler arasındaki boşluğu eşit miktarda değiştirir. Belirli karakter çiftlerine özel olarak uygulanan ayardan (bkz. uyumlama) ayrıdır.
 
 **İng.** *tracking, letter spacing*
 
@@ -381,13 +381,13 @@ Kısaltılmış büyük harfler.
 
 Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
 
-> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^2]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^3]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
+> ☞ Kol, kaynakların bir bölümünde *E* ve *F* harflerinde olduğu gibi bir ucu harfe bağlı, diğer ucu serbest kalan yatay vuruş olarak tanımlanırken[^1][^2], bazı kaynaklarda *T* ve *E* harflerindeki gibi bir veya her iki ucu da serbest yatay çıkıntı vuruşlarını kapsayacak biçimde ele alınır[^3]. Diğer kaynaklar ise tanımı genişleterek *K* harfindeki gibi bir ucu bağlı, diğer ucu serbest üst (yatay veya diyagonal) çizgileri kol kapsamında değerlendirir ve alt (yatay veya diyagonal) çizgileri bacak (*leg*) olarak ayırır[^3][^2]. Bringhurst ise terime müstakil bir sözlük maddesi açmaksızın, bazı küçük harflerin (*a, c, f, g, j, r, y*) top veya damla terminalleri taşıyan uzantılarını tanımlarken bu kısımlara kol (*arm*) olarak atıfta bulunur[^4].
 
 **İng.** *arm*
 
-[^1]: Harris, D. (1995). *The art of calligraphy*. Dorling Kindersley. Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
-[^2]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
-[^3]: Carter vd. (2015); Strizver, 2006.
+[^1]: Harris, D. (1995). *The art of calligraphy*. Dorling Kindersley.
+[^2]: Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
+[^3]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
 [^4]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### Koyuluk
@@ -416,7 +416,7 @@ Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzan
 ### Kuyruk
 ![Kuyruk (tail) tipografi diyagramı](assets/gorseller/ttt-sozluk-kuyruk.png)
 
-Büyük Q ve küçük y gibi harflerde çoğunlukla taban çizgisinin altına uzanan çizgi.
+Büyük Q ve küçük y gibi harflerde çoğunlukla taban hattının altına uzanan çizgi.
 
 > ☞ Bazı kaynaklarda R karakterinin gövdesine bağlanan eğimli çizgi kuyruk, bazılarında bacak (leg) olarak geçmektedir. Bazı kaynaklarda ise karakterlere eklenen dekoratif çizgilerin de (swash) kuyruk olarak adlandırıldığı belirtilmektedir.
 
@@ -470,7 +470,7 @@ S harfinde bulunan ana kavisli çizgi.
 **İng.** *optical size, optical sizing*
 
 ### Orta Tire
-İki değer arasında kullanılan, iki tireye veya uzun tirenin yarı ölçüsüne eşit yatay çizgi.
+İki değer arasında kullanılan, genellikle tireden uzun ve uzun tirenin yarı ölçüsüne eşit yatay çizgi.
 
 **İng.** *en dash*
 
@@ -545,7 +545,7 @@ Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğin
 **İng.** *movable type*
 
 ### Tek Katlı Yapı
-![Tek katlı yapı (single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-tek-kapli-yapi.png)
+![Tek katlı yapı (single storey) tipografi diyagramı](assets/gorseller/ttt-sozluk-tek-katli-yapi.png)
 
 Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
 
@@ -573,7 +573,7 @@ Karakterleri sola eğimli olan yazı stili.
 ### Tire
 Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.
 
-> ☞ Tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca *sosyo-ekonomik*, *siyah-beyaz* gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Heceleme tiresi olarak ya da bağlantılı sözcüklerin kullanımının öncesinde ve sonrasında boşluk bırakılmaz.
+> ☞ Tire, tireleme işleminde genellikle otomatik olarak eklenir veya kaldırılır. Ayrıca *sosyo-ekonomik*, *siyah-beyaz* gibi tire ile ayrılan bağlantılı sözcüklerin yazımında kullanılır. Gerek heceleme tiresinde gerek bağlantılı sözcüklerde tirenin öncesinde ve sonrasında boşluk bırakılmaz.
 
 **İng.** *hyphen*
 
@@ -601,7 +601,7 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 ### x-yüksekliği
 ![x-yüksekliği (x-height) tipografi diyagramı](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
 
-Zemin hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.
+Taban hattı ile ana hat arasında kalan, küçük harf yüksekliğine eşit mesafe.
 
 **İng.** *x-height*
 
@@ -632,7 +632,7 @@ Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu g
 ### Yazıevi
 Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.
 
-> ☞ Türkçe-İngilizce sözcüklerde *type foundry* teriminin karşılığı olarak *hurufat dökümhanesi* veya *harf dökümhanesi* dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle **yazıevi** terimi tercih edilmiştir.
+> ☞ Türkçe-İngilizce sözlüklerde *type foundry* teriminin karşılığı olarak *hurufat dökümhanesi* veya *harf dökümhanesi* dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle **yazıevi** terimi tercih edilmiştir.
 
 **İng.** *type foundry*
 

@@ -86,9 +86,14 @@
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return fallbackCopy(text);
-      });
+      return navigator.clipboard.writeText(text).then(
+        function () {
+          return true;
+        },
+        function () {
+          return fallbackCopy(text);
+        }
+      );
     }
     return fallbackCopy(text);
   }
@@ -102,11 +107,14 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
+      var copied = false;
       try {
-        document.execCommand('copy');
-      } catch (e) {}
+        copied = document.execCommand('copy') === true;
+      } catch (e) {
+        copied = false;
+      }
       document.body.removeChild(ta);
-      resolve();
+      resolve(copied);
     });
   }
 
@@ -127,12 +135,16 @@
 
     var hash = window.location.hash || '';
     if (!hash || hash === '#') return null;
-    if (hash.indexOf('#terim=') === 0) {
-      var slug = decodeURIComponent(hash.slice('#terim='.length));
-      return state.bySlug.has(slug) ? slug : null;
+    try {
+      if (hash.indexOf('#terim=') === 0) {
+        var slug = decodeURIComponent(hash.slice('#terim='.length));
+        return state.bySlug.has(slug) ? slug : null;
+      }
+      var raw = decodeURIComponent(hash.slice(1));
+      return state.bySlug.has(raw) ? raw : null;
+    } catch (e) {
+      return null;
     }
-    var raw = decodeURIComponent(hash.slice(1));
-    return state.bySlug.has(raw) ? raw : null;
   }
 
   function saveNavState() {
@@ -170,12 +182,22 @@
         state.letter = upper;
       }
       clearNavState();
+      if (window.history && window.history.replaceState) {
+        params.delete('harf');
+        var nextSearch = params.toString();
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + (nextSearch ? '?' + nextSearch : '') + window.location.hash
+        );
+      }
       return null;
     }
 
     try {
       var raw = sessionStorage.getItem(NAV_STATE_KEY);
       if (!raw) return null;
+      clearNavState();
       var saved = JSON.parse(raw);
       if (typeof saved.query === 'string' && saved.query) {
         state.query = saved.query;
@@ -321,6 +343,26 @@
 
     els.alphabetBar.innerHTML = '';
     els.alphabetBar.appendChild(frag);
+    scrollActiveAlphaBtnIntoBar('instant');
+  }
+
+  function scrollActiveAlphaBtnIntoBar(behavior) {
+    if (!els.alphabetBar) return;
+    var bar = els.alphabetBar;
+    if (bar.scrollWidth <= bar.clientWidth) return;
+    var activeBtn = bar.querySelector('.alpha-btn.is-active');
+    if (!activeBtn) return;
+    var barRect = bar.getBoundingClientRect();
+    var btnRect = activeBtn.getBoundingClientRect();
+    var btnCenterInBar = btnRect.left - barRect.left + bar.scrollLeft + btnRect.width / 2;
+    var targetLeft = btnCenterInBar - bar.clientWidth / 2;
+    var maxLeft = bar.scrollWidth - bar.clientWidth;
+    var clampedLeft = Math.max(0, Math.min(maxLeft, targetLeft));
+    if (typeof bar.scrollTo === 'function') {
+      bar.scrollTo({ left: clampedLeft, behavior: behavior || 'instant' });
+    } else {
+      bar.scrollLeft = clampedLeft;
+    }
   }
 
   function syncAlphabetBarSelection() {
@@ -332,10 +374,8 @@
       if (!btn.disabled) {
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       }
-      if (active && btn.scrollIntoView) {
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-      }
     });
+    scrollActiveAlphaBtnIntoBar('smooth');
   }
 
   /* Filtering & Sorting */
@@ -730,7 +770,8 @@
         e.stopPropagation();
         var copySlug = copyBtn.dataset.copySlug;
         if (!copySlug) return;
-        copyText(buildTermShareUrl(copySlug)).then(function () {
+        copyText(buildTermShareUrl(copySlug)).then(function (ok) {
+          if (!ok) return;
           copyBtn.classList.add('is-copied');
           announce('Terim bağlantısı panoya kopyalandı.');
           window.setTimeout(function () {
@@ -853,7 +894,7 @@
 
         if (typeof savedScrollY === 'number' && savedScrollY > 0) {
           window.requestAnimationFrame(function () {
-            window.scrollTo(0, savedScrollY);
+            window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
           });
         }
       })

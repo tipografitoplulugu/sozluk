@@ -1,0 +1,39 @@
+name: Check Tipografi Sözlüğü
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "check-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify dictionary data
+        run: python3 scripts/build.py --check
+
+      - name: Verify static build
+        run: |
+          python3 scripts/build.py --out dist
+          test -f dist/index.html
+          test -f dist/term.js
+          test -f dist/data/sozluk.json
+          test -f dist/sitemap.xml
+          test -f dist/404.html
+          test -f dist/terim/bag/index.html
+          test -f dist/terim/yazitipi-font/index.html
