@@ -561,7 +561,7 @@ def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
 
 
 def link_cross_references(terms: list[dict[str, Any]]) -> int:
-    """Link explicit 'bkz.' references to sibling term pages and derive related terms from notes."""
+    """Link explicit 'bkz.' references, validate all internal term links, and derive related terms from notes."""
     lookup: dict[str, dict[str, str]] = {}
     slug_lookup: dict[str, dict[str, str]] = {}
     for entry in terms:
@@ -580,11 +580,15 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         re.IGNORECASE,
     )
     inline_term_href_pattern = re.compile(
-        r'<a\b[^>]*\bclass="inline-term-link"[^>]*\bhref="\.\./([a-z0-9-]+)/?"',
+        r'<a\b[^>]*\bclass="inline-term-link"[^>]*\bhref="\.\./(?!\.\./)([^"#?]+?)/?(?:[#?][^"]*)?"',
+        re.IGNORECASE,
+    )
+    unresolved_bkz_pattern = re.compile(
+        r'\bbkz\.(?!\s*<a\b[^>]*\bclass="inline-term-link")[^\n).,;:]*',
         re.IGNORECASE,
     )
 
-    def _link_html_fragment(fragment: str, self_slug: str, found: list[dict[str, str]]) -> str:
+    def _link_html_fragment(fragment: str, entry_term: str, self_slug: str, location: str) -> str:
         nonlocal total_links
 
         def _repl(match: re.Match[str]) -> str:
@@ -596,11 +600,15 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             if strong_inner is not None:
                 key = tr_lower(strong_inner.strip())
                 target = lookup.get(key)
-                if not target or target["slug"] == self_slug:
-                    return match.group(0)
+                if not target:
+                    raise ValueError(
+                        f"Unresolved bkz. reference '{match.group(0).strip()}' in {location} of term '{entry_term}'"
+                    )
+                if target["slug"] == self_slug:
+                    raise ValueError(
+                        f"Self-referencing bkz. '{match.group(0).strip()}' in {location} of term '{entry_term}'"
+                    )
                 total_links += 1
-                if not any(item["slug"] == target["slug"] for item in found):
-                    found.append(target)
                 return (
                     f'{prefix}<a class="inline-term-link" href="../{target["slug"]}/" '
                     f'data-term-slug="{target["slug"]}"><strong>{strong_inner}</strong></a>'
@@ -615,11 +623,15 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
                     break
 
             if not matched_key:
-                return match.group(0)
+                raise ValueError(
+                    f"Unresolved bkz. reference '{match.group(0).strip()}' in {location} of term '{entry_term}'"
+                )
 
             target = lookup[matched_key]
             if target["slug"] == self_slug:
-                return match.group(0)
+                raise ValueError(
+                    f"Self-referencing bkz. '{match.group(0).strip()}' in {location} of term '{entry_term}'"
+                )
 
             leading_ws_len = len(raw_candidate) - len(raw_candidate.lstrip())
             leading_ws = raw_candidate[:leading_ws_len]
@@ -627,52 +639,73 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             trailing = raw_candidate[leading_ws_len + len(matched_key) :]
 
             total_links += 1
-            if not any(item["slug"] == target["slug"] for item in found):
-                found.append(target)
-
             return (
                 f'{prefix}{leading_ws}<a class="inline-term-link" href="../{target["slug"]}/" '
                 f'data-term-slug="{target["slug"]}">{matched_text}</a>{trailing}'
             )
 
-        return bkz_pattern.sub(_repl, fragment)
+        linked = bkz_pattern.sub(_repl, fragment)
+        leftover = unresolved_bkz_pattern.search(linked)
+        if leftover:
+            snippet = re.sub(r"<[^>]+>", "", leftover.group(0)).strip()
+            raise ValueError(
+                f"Unresolved bkz. reference '{snippet}' in {location} of term '{entry_term}'"
+            )
+        return linked
+
+    def _validate_inline_term_links(
+        fragment: str, entry_term: str, location: str
+    ) -> list[dict[str, str]]:
+        targets: list[dict[str, str]] = []
+        for match in inline_term_href_pattern.finditer(fragment):
+            target_slug = match.group(1)
+            target = slug_lookup.get(target_slug)
+            if not target:
+                raise ValueError(
+                    f"Invalid inline term link '../{target_slug}/' in {location} of term '{entry_term}'"
+                )
+            targets.append(target)
+        return targets
 
     for entry in terms:
-        resolved_bkz: list[dict[str, str]] = []
+        term_name = entry["term"]
+        self_slug = entry["slug"]
+
         for p in entry["paragraphs"]:
-            p["html"] = _link_html_fragment(p["html"], entry["slug"], resolved_bkz)
+            p["html"] = _link_html_fragment(p["html"], term_name, self_slug, "paragraph")
+            _validate_inline_term_links(p["html"], term_name, "paragraph")
+
         for s in entry["senses"]:
-            s["html"] = _link_html_fragment(s["html"], entry["slug"], resolved_bkz)
+            s["html"] = _link_html_fragment(s["html"], term_name, self_slug, "sense")
+            _validate_inline_term_links(s["html"], term_name, "sense")
             for ex in s["examples"]:
-                ex["html"] = _link_html_fragment(ex["html"], entry["slug"], resolved_bkz)
+                ex["html"] = _link_html_fragment(ex["html"], term_name, self_slug, "sense example")
+                _validate_inline_term_links(ex["html"], term_name, "sense example")
+
         for ex in entry["examples"]:
-            ex["html"] = _link_html_fragment(ex["html"], entry["slug"], resolved_bkz)
-        for n in entry["notes"]:
-            n["html"] = _link_html_fragment(n["html"], entry["slug"], resolved_bkz)
+            ex["html"] = _link_html_fragment(ex["html"], term_name, self_slug, "example")
+            _validate_inline_term_links(ex["html"], term_name, "example")
 
         related: list[dict[str, str]] = []
         for n in entry["notes"]:
-            for match in inline_term_href_pattern.finditer(n["html"]):
-                target_slug = match.group(1)
-                target = slug_lookup.get(target_slug)
-                if not target:
-                    raise ValueError(
-                        f"Invalid inline term link '../{target_slug}/' in note of term: {entry['term']}"
-                    )
-                if target["slug"] == entry["slug"]:
+            n["html"] = _link_html_fragment(n["html"], term_name, self_slug, "note")
+            for target in _validate_inline_term_links(n["html"], term_name, "note"):
+                if target["slug"] == self_slug:
                     continue
                 if not any(item["slug"] == target["slug"] for item in related):
                     related.append(target)
         entry["related"] = related
 
-        raw_blob = " ".join(
-            [p["text"] for p in entry["paragraphs"]]
-            + [s["text"] for s in entry["senses"]]
-            + [n["text"] for n in entry["notes"]]
-        )
-        bkz_count_in_entry = len(re.findall(r"\bbkz\.", raw_blob, re.IGNORECASE))
-        if bkz_count_in_entry > 0 and not resolved_bkz:
-            raise ValueError(f"Unresolved bkz. reference in term: {entry['term']}")
+        for fn in entry["footnotes"]:
+            fn["html"] = _link_html_fragment(fn["html"], term_name, self_slug, "footnote")
+            _validate_inline_term_links(fn["html"], term_name, "footnote")
+
+        for img in entry["images"]:
+            if img.get("captionHtml"):
+                img["captionHtml"] = _link_html_fragment(
+                    img["captionHtml"], term_name, self_slug, "image caption"
+                )
+                _validate_inline_term_links(img["captionHtml"], term_name, "image caption")
 
     return total_links
 
@@ -1153,29 +1186,67 @@ def write_term_pages(
         )
 
 
+PROTECTED_OUT_DIRS = frozenset({"assets", "data", "scripts", ".git", ".github"})
+
+
+def validate_dist_output_dir(dist_dir: Path, root_dir: Path = ROOT_DIR) -> Path:
+    """Ensure --out target is a safe subdirectory inside root_dir before rmtree."""
+    resolved_root = root_dir.resolve()
+    candidate = dist_dir if dist_dir.is_absolute() else (resolved_root / dist_dir)
+    resolved_target = candidate.resolve()
+
+    if resolved_target == resolved_root:
+        raise ValueError(
+            f"Güvenli olmayan çıktı hedefi (--out): depo kökü silinemez ({resolved_target})"
+        )
+    if resolved_target in resolved_root.parents:
+        raise ValueError(
+            f"Güvenli olmayan çıktı hedefi (--out): depo kökünün üst klasörü silinemez ({resolved_target})"
+        )
+    try:
+        rel = resolved_target.relative_to(resolved_root)
+    except ValueError as exc:
+        raise ValueError(
+            f"Güvenli olmayan çıktı hedefi (--out): yol depo kökü dışında olamaz ({resolved_target})"
+        ) from exc
+
+    top_dir = rel.parts[0]
+    if top_dir in PROTECTED_OUT_DIRS:
+        raise ValueError(
+            f"Güvenli olmayan çıktı hedefi (--out): korunan kaynak klasörü '{top_dir}' veya alt klasörü silinemez ({resolved_target})"
+        )
+    if resolved_target.exists() and not resolved_target.is_dir():
+        raise ValueError(
+            f"Güvenli olmayan çıktı hedefi (--out): hedef mevcut bir dosya, klasör değil ({resolved_target})"
+        )
+    return resolved_target
+
+
 def write_dist_bundle(
     dist_dir: Path,
     data_json_path: Path,
     payload: dict[str, Any],
     asset_versions: dict[str, str] | None = None,
+    root_dir: Path = ROOT_DIR,
 ) -> None:
     """Create a self-contained static bundle in dist/ for GitHub Pages."""
-    if dist_dir.exists():
-        shutil.rmtree(dist_dir)
-    dist_dir.mkdir(parents=True, exist_ok=True)
+    safe_dist_dir = validate_dist_output_dir(dist_dir, root_dir=root_dir)
+    if safe_dist_dir.exists():
+        shutil.rmtree(safe_dist_dir)
+    safe_dist_dir.mkdir(parents=True, exist_ok=True)
 
     versions = asset_versions or {}
     terms = payload["terms"]
     last_updated = payload["meta"].get("lastUpdated", "")
 
     for filename in ("index.html", "style.css", "app.js", "term.js", ".nojekyll"):
-        src = ROOT_DIR / filename
+        src = root_dir / filename
         if not src.exists():
             raise FileNotFoundError(f"Required static asset missing: {src}")
-        shutil.copy2(src, dist_dir / filename)
+        shutil.copy2(src, safe_dist_dir / filename)
 
     # Stamp cache-busting query strings and full DefinedTermSet JSON-LD into dist/index.html
-    index_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+    index_html = (safe_dist_dir / "index.html").read_text(encoding="utf-8")
     if versions.get("style.css"):
         index_html = index_html.replace(
             'href="./style.css"', f'href="./style.css?v={versions["style.css"]}"'
@@ -1191,26 +1262,26 @@ def write_dist_bundle(
         index_html,
         flags=re.S,
     )
-    (dist_dir / "index.html").write_text(index_html, encoding="utf-8")
+    (safe_dist_dir / "index.html").write_text(index_html, encoding="utf-8")
 
     # Stamp cache-busting query string on data/sozluk.json fetch in dist/app.js
     if versions.get("data/sozluk.json"):
-        app_js = (dist_dir / "app.js").read_text(encoding="utf-8")
+        app_js = (safe_dist_dir / "app.js").read_text(encoding="utf-8")
         app_js = app_js.replace(
             "fetch('./data/sozluk.json')",
             f"fetch('./data/sozluk.json?v={versions['data/sozluk.json']}')",
         )
-        (dist_dir / "app.js").write_text(app_js, encoding="utf-8")
+        (safe_dist_dir / "app.js").write_text(app_js, encoding="utf-8")
 
-    assets_src = ROOT_DIR / "assets"
+    assets_src = root_dir / "assets"
     if assets_src.exists():
-        shutil.copytree(assets_src, dist_dir / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
+        shutil.copytree(assets_src, safe_dist_dir / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
 
-    dist_data_dir = dist_dir / "data"
+    dist_data_dir = safe_dist_dir / "data"
     dist_data_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(data_json_path, dist_data_dir / "sozluk.json")
 
-    write_term_pages(dist_dir / "terim", terms, last_updated, versions)
+    write_term_pages(safe_dist_dir / "terim", terms, last_updated, versions)
 
 
 def main() -> int:
@@ -1218,6 +1289,10 @@ def main() -> int:
     parser.add_argument("--out", type=Path, help="Optional output directory for static bundle (e.g. dist)")
     parser.add_argument("--check", action="store_true", help="Validate sozluk.md and verify data/sozluk.json is up to date")
     args = parser.parse_args()
+
+    if args.out and not args.check:
+        out_dir = args.out if args.out.is_absolute() else (ROOT_DIR / args.out)
+        validate_dist_output_dir(out_dir, ROOT_DIR)
 
     payload, stats = parse_sozluk(SOURCE_MD)
     rendered_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
