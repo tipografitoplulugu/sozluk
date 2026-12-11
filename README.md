@@ -66,3 +66,9 @@ X: [@tipografi](https://x.com/tipografi)
 Instagram: [@tipografitoplulugu](https://www.instagram.com/tipografitoplulugu/)
 
 YouTube: [@tipografi](https://www.youtube.com/@tipografi)
+
+---
+
+## Lisans
+
+Tipografi Sözlüğü'nün özgün metinleri ve görselleri [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.tr) ile lisanslanmıştır. Ayrıntılar ve kapsam dışı unsurlar için [LICENSE.md](LICENSE.md) dosyasına bakın.

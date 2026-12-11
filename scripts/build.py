@@ -22,6 +22,8 @@ TERIM_DIR = ROOT_DIR / "terim"
 DIAGRAMS_DIR = ROOT_DIR / "assets" / "gorseller"
 CANONICAL_BASE = "https://tipografitoplulugu.github.io/sozluk"
 SITE_BASE_PATH = urllib.parse.urlparse(CANONICAL_BASE).path.rstrip("/")
+LICENSE_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+LICENSE_DEED_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.tr"
 
 TURKISH_ALPHABET_BASE = [
     "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ",
@@ -287,6 +289,7 @@ def build_term_set_json_ld(payload: dict[str, Any]) -> dict[str, Any]:
         "description": meta.get("lead") or meta.get("description") or "",
         "url": f"{CANONICAL_BASE}/",
         "inLanguage": "tr",
+        "license": LICENSE_URL,
         "publisher": {
             "@type": "Organization",
             "name": "Türkçe Tipografi Topluluğu",
@@ -868,6 +871,7 @@ def render_term_page_html(
             "@type": "DefinedTermSet",
             "name": "Tipografi Sözlüğü",
             "url": f"{CANONICAL_BASE}/",
+            "license": LICENSE_URL,
         },
     }
     if entry.get("englishList"):
@@ -1151,6 +1155,7 @@ def render_term_page_html(
       </div>
 
       <div class="footer-bottom-row">
+        <p class="footer-license">© 2026 Türkçe Tipografi Topluluğu. Sözlük metinleri ve görselleri <a href="{LICENSE_DEED_URL}" rel="license">CC BY-NC-ND 4.0</a> ile lisanslanmıştır.</p>
         <div class="footer-social" aria-label="Sosyal medya bağlantıları">
           <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"></path></svg>
@@ -1379,6 +1384,7 @@ def render_404_page_html(asset_versions: dict[str, str] | None = None) -> str:
       </div>
 
       <div class="footer-bottom-row">
+        <p class="footer-license">© 2026 Türkçe Tipografi Topluluğu. Sözlük metinleri ve görselleri <a href="{LICENSE_DEED_URL}" rel="license">CC BY-NC-ND 4.0</a> ile lisanslanmıştır.</p>
         <div class="footer-social" aria-label="Sosyal medya bağlantıları">
           <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"></path></svg>
