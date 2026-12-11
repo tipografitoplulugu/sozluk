@@ -20,9 +20,9 @@ Glif anatomisinde odanın dışarıya doğru açılmasını sağlayan, kısmi a�
 ### Ana Hat
 ![Ana hat (mean line) tipografi diyagramı](assets/gorseller/ttt-sozluk-ana-hat.png)
 
-Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../zemin-taban-hatti/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve [çıkışa](../cikis/) sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
+Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../taban-hatti-zemin/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve [çıkışa](../cikis/) sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
 
-> ☞ [Taban hattı](../zemin-taban-hatti/) ile ana hat arasındaki dikey mesafe, [yazıtipinin](../yazitipi-font/) [x-yüksekliğini](../x-yuksekligi/) (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe [aşabilir](../asma/) (overshoot).
+> ☞ [Taban hattı](../taban-hatti-zemin/) ile ana hat arasındaki dikey mesafe, [yazıtipinin](../yazitipi-font/) [x-yüksekliğini](../x-yuksekligi/) (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe [aşabilir](../asma/) (overshoot).
 
 **İng.** *mean line, midline, x-line*
 
@@ -526,6 +526,11 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 
 **İng.** *stress*
 
+### Taban Hattı (Zemin)
+Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.
+
+**İng.** *baseline*
+
 ### Taç
 ![Taç (breve) tipografi diyagramı](assets/gorseller/ttt-sozluk-tac.png)
 
@@ -663,11 +668,6 @@ Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya g
 > ☞ Yazıyüzü (typeface) yerine de kullanılır. Yazıyüzlerini kullanım amaçlarına göre ayıran metin yüzü (text face) ve sergi yüzü (display face) gibi terimlerde bu anlamda geçer.
 
 **İng.** *face*
-
-### Zemin (Taban Hattı)
-Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.
-
-**İng.** *baseline*
 
 ---
 

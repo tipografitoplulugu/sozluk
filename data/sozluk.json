@@ -63,13 +63,13 @@
       "R": 1,
       "S": 6,
       "Ş": 0,
-      "T": 8,
+      "T": 9,
       "U": 2,
       "Ü": 0,
       "V": 0,
       "X": 1,
       "Y": 7,
-      "Z": 1
+      "Z": 0
     }
   },
   "terms": [
@@ -132,7 +132,7 @@
       ],
       "paragraphs": [
         {
-          "html": "Bir <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a>, <a class=\"inline-term-link\" href=\"../zemin-taban-hatti/\">taban hattına</a> (baseline) paralel uzanan ve hem <a class=\"inline-term-link\" href=\"../cikis/\">çıkışı</a> olmayan <a class=\"inline-term-link\" href=\"../kucuk-harf/\">küçük harflerin</a> (a, c, e, m, x vb.) hem de <a class=\"inline-term-link\" href=\"../inis/\">iniş</a> ve <a class=\"inline-term-link\" href=\"../cikis/\">çıkışa</a> sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
+          "html": "Bir <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a>, <a class=\"inline-term-link\" href=\"../taban-hatti-zemin/\">taban hattına</a> (baseline) paralel uzanan ve hem <a class=\"inline-term-link\" href=\"../cikis/\">çıkışı</a> olmayan <a class=\"inline-term-link\" href=\"../kucuk-harf/\">küçük harflerin</a> (a, c, e, m, x vb.) hem de <a class=\"inline-term-link\" href=\"../inis/\">iniş</a> ve <a class=\"inline-term-link\" href=\"../cikis/\">çıkışa</a> sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.",
           "text": "Bir yazıtipinde, taban hattına (baseline) paralel uzanan ve hem çıkışı olmayan küçük harflerin (a, c, e, m, x vb.) hem de iniş ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi."
         }
       ],
@@ -141,7 +141,7 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "<a class=\"inline-term-link\" href=\"../zemin-taban-hatti/\">Taban hattı</a> ile ana hat arasındaki dikey mesafe, <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinin</a> <a class=\"inline-term-link\" href=\"../x-yuksekligi/\">x-yüksekliğini</a> (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe <a class=\"inline-term-link\" href=\"../asma/\">aşabilir</a> (overshoot).",
+          "html": "<a class=\"inline-term-link\" href=\"../taban-hatti-zemin/\">Taban hattı</a> ile ana hat arasındaki dikey mesafe, <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinin</a> <a class=\"inline-term-link\" href=\"../x-yuksekligi/\">x-yüksekliğini</a> (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe <a class=\"inline-term-link\" href=\"../asma/\">aşabilir</a> (overshoot).",
           "text": "Taban hattı ile ana hat arasındaki dikey mesafe, yazıtipinin x-yüksekliğini (x-height) belirler. Genellikle küçük x harfinin üst hizası esas alınır. Yuvarlak veya sivri tepeli harfler, optik denge gereği bu çizgiyi hafifçe aşabilir (overshoot)."
         }
       ],
@@ -163,8 +163,8 @@
           "term": "Yazıtipi (Font)"
         },
         {
-          "slug": "zemin-taban-hatti",
-          "term": "Zemin (Taban Hattı)"
+          "slug": "taban-hatti-zemin",
+          "term": "Taban Hattı (Zemin)"
         },
         {
           "slug": "cikis",
@@ -2834,6 +2834,33 @@
       ]
     },
     {
+      "term": "Taban Hattı (Zemin)",
+      "slug": "taban-hatti-zemin",
+      "letter": "T",
+      "summaryText": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.",
+      "images": [],
+      "paragraphs": [
+        {
+          "html": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.",
+          "text": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [],
+      "footnotes": [],
+      "englishRaw": "baseline",
+      "englishList": [
+        "baseline"
+      ],
+      "hasImages": false,
+      "hasNote": false,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": []
+    },
+    {
       "term": "Taç",
       "slug": "tac",
       "letter": "T",
@@ -3592,33 +3619,6 @@
       "hasImages": false,
       "hasNote": true,
       "hasMultipleSenses": true,
-      "hasExamples": false,
-      "hasFootnotes": false,
-      "related": []
-    },
-    {
-      "term": "Zemin (Taban Hattı)",
-      "slug": "zemin-taban-hatti",
-      "letter": "Z",
-      "summaryText": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.",
-      "images": [],
-      "paragraphs": [
-        {
-          "html": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı.",
-          "text": "Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Taban hattı."
-        }
-      ],
-      "senses": [],
-      "examples": [],
-      "notes": [],
-      "footnotes": [],
-      "englishRaw": "baseline",
-      "englishList": [
-        "baseline"
-      ],
-      "hasImages": false,
-      "hasNote": false,
-      "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
       "related": []

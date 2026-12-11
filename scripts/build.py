@@ -1188,6 +1188,34 @@ def render_term_page_html(
 """
 
 
+TERM_SLUG_REDIRECTS: dict[str, str] = {
+    "zemin-taban-hatti": "taban-hatti-zemin",
+}
+
+
+def render_term_redirect_html(target_entry: dict[str, Any]) -> str:
+    """Render a minimal static HTML redirect page for a renamed term slug."""
+    target_slug = target_entry["slug"]
+    target_title = html.escape(target_entry["term"], quote=False)
+    canonical_url = f"{CANONICAL_BASE}/terim/{target_slug}/"
+    rel_target = f"../{target_slug}/"
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>{target_title} — Tipografi Sözlüğü</title>
+  <link rel="canonical" href="{canonical_url}">
+  <meta http-equiv="refresh" content="0; url={rel_target}">
+  <script>window.location.replace('{rel_target}' + window.location.search + window.location.hash);</script>
+</head>
+<body>
+  <p>Bu sayfa taşındı: <a href="{rel_target}">{target_title}</a></p>
+</body>
+</html>
+"""
+
+
 def write_term_pages(
     target_dir: Path,
     terms: list[dict[str, Any]],
@@ -1207,6 +1235,20 @@ def write_term_pages(
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(
             render_term_page_html(entry, prev_entry, next_entry, last_updated, asset_versions),
+            encoding="utf-8",
+        )
+
+    by_slug = {entry["slug"]: entry for entry in sorted_terms}
+    for old_slug, new_slug in TERM_SLUG_REDIRECTS.items():
+        if old_slug in by_slug:
+            raise ValueError(f"Redirect source slug '{old_slug}' conflicts with an active term")
+        target_entry = by_slug.get(new_slug)
+        if not target_entry:
+            raise ValueError(f"Redirect target slug '{new_slug}' does not exist")
+        redirect_dir = target_dir / old_slug
+        redirect_dir.mkdir(parents=True, exist_ok=True)
+        (redirect_dir / "index.html").write_text(
+            render_term_redirect_html(target_entry),
             encoding="utf-8",
         )
 
