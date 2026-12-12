@@ -78,6 +78,10 @@
     });
   }
 
+  function compactPhrase(text) {
+    return text.replace(/[\s\p{Pd}]+/gu, '');
+  }
+
   function escapeHtml(str) {
     return (str || '')
       .replace(/&/g, '&amp;')
@@ -310,15 +314,24 @@
       var title = normalizeTr(entry.term);
       var aliases = (entry.searchAliases || []).map(normalizeTr);
       var english = entry.englishList.map(normalizeEn);
+      var englishAliases = (entry.englishSearchAliases || []).map(normalizeEn);
       var body = normalizeTr(parts.join(' '));
 
       return Object.assign({}, entry, {
-        _search: { title: title, aliases: aliases, english: english, body: body },
+        _search: { title: title, aliases: aliases, english: english, englishAliases: englishAliases, body: body },
         _ascii: {
           title: foldAscii(title),
           aliases: aliases.map(foldAscii),
           english: english.map(foldAscii),
+          englishAliases: englishAliases.map(foldAscii),
           body: foldAscii(body),
+        },
+        // Whole phrases only. Joining every word in definitions would create incidental matches.
+        _compact: {
+          title: compactPhrase(title.replace(/\s+\([^)]*\)$/, '')),
+          aliases: aliases.map(compactPhrase),
+          english: english.map(compactPhrase),
+          englishAliases: englishAliases.map(compactPhrase),
         },
       });
     });
@@ -427,10 +440,14 @@
     var trPattern = trSource ? new RegExp(trSource, 'gu') : null;
     var enPattern = trPattern;
     if (enSource !== trSource) enPattern = enSource ? new RegExp(enSource, 'gu') : null;
+    var tr = tokens.map(function (token) { return token.tr; }).join(' ');
+    var en = tokens.map(function (token) { return token.en; }).join(' ');
     return {
       text: text,
-      tr: tokens.map(function (token) { return token.tr; }).join(' '),
-      en: tokens.map(function (token) { return token.en; }).join(' '),
+      tr: tr,
+      en: en,
+      compactTr: compactPhrase(tr),
+      compactEn: compactPhrase(en),
       folded: tokens.every(function (token) { return token.folded; })
         ? tokens.map(function (token) { return token.folded; }).join(' ')
         : '',
@@ -440,13 +457,20 @@
     };
   }
 
-  function rankPhrase(index, tr, en) {
+  function rankExactPhrase(index, tr, en) {
     if (tr && index.title === tr) return 7;
     if (en && index.english.includes(en)) return 6;
-    if (tr && index.aliases.includes(tr)) return 5;
+    if ((tr && index.aliases.includes(tr)) || (en && index.englishAliases.includes(en))) return 5;
+    return 0;
+  }
+
+  function rankPhrase(index, tr, en) {
+    var exactRank = rankExactPhrase(index, tr, en);
+    if (exactRank) return exactRank;
     if (tr && index.title.startsWith(tr)) return 4;
     if (en && index.english.some(function (field) { return field.startsWith(en); })) return 3;
-    if (tr && index.aliases.some(function (field) { return field.startsWith(tr); })) return 2;
+    if ((tr && index.aliases.some(function (field) { return field.startsWith(tr); })) ||
+        (en && index.englishAliases.some(function (field) { return field.startsWith(en); }))) return 2;
     return 0;
   }
 
@@ -454,7 +478,8 @@
     return Boolean(
       (tr && (index.title.includes(tr) || index.body.includes(tr) ||
         index.aliases.some(function (field) { return field.includes(tr); }))) ||
-      (en && index.english.some(function (field) { return field.includes(en); }))
+      (en && (index.english.some(function (field) { return field.includes(en); }) ||
+        index.englishAliases.some(function (field) { return field.includes(en); })))
     );
   }
 
@@ -463,9 +488,10 @@
 
     var strictRank = rankPhrase(entry._search, query.tr, query.en);
     var foldedRank = rankPhrase(entry._ascii, query.folded, query.folded);
+    var compactRank = rankExactPhrase(entry._compact, query.compactTr, query.compactEn);
     // Within each match category, prefer the spelling with its Turkish letters intact.
-    if (strictRank || foldedRank) {
-      return Math.max(strictRank ? 2 * strictRank + 1 : 0, 2 * foldedRank);
+    if (strictRank || foldedRank || compactRank) {
+      return Math.max(strictRank ? 2 * strictRank + 1 : 0, 2 * foldedRank, 2 * compactRank);
     }
 
     var allStrict = query.tokens.every(function (token) {

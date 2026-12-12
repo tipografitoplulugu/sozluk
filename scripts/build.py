@@ -30,7 +30,7 @@ TERM_SLUG_REDIRECTS = {
 }
 
 # Explicit equivalents already given in the dictionary text.
-SEARCH_ALIASES = {
+EDITORIAL_ALIASES = {
     "bag": ["Ligatür"],
     "buyuk-harf": ["Majüskül"],
     "cati": ["Büyük harf hattı"],
@@ -41,6 +41,62 @@ SEARCH_ALIASES = {
     "satirlama": ["Satır döşemesi"],
     "taban-hatti-zemin": ["Zemin"],
     "yaziyuzu": ["Yazı ailesi"],
+}
+
+SEARCH_ALIASES = {
+    "asma": ["optik taşma"],
+    "cati": ["büyük harf çizgisi"],
+    "diyakritik": ["diakritik"],
+    "doseme": ["boşluklandırma"],
+    "egik": ["İtalik"],
+    "genislik": ["ilerleme genişliği"],
+    "harf-dosemesi": ["harf aralığı"],
+    "kirpma": ["mürekkep tuzağı"],
+    "satirlama": ["satır aralığı"],
+    "serif": ["tırnak"],
+    "sozcuk-dosemesi": ["kelime aralığı"],
+    "taban-hatti-zemin": ["taban çizgisi"],
+    "tasinabilir-yazi": ["hareketli harf"],
+    "uyumlama": ["kernleme", "kerning ayarı"],
+    "yazi-numunesi": ["font numunesi"],
+    "yazievi": ["font dökümhanesi"],
+    "yazitipi-font": ["font dosyası"],
+    "yaziyuzu": ["font ailesi"],
+}
+
+ENGLISH_SEARCH_ALIASES = {
+    "agirlik": ["font weight"],
+    "asma": ["optical overshoot"],
+    "bag": ["ligatura"],
+    "cift-katli-yapi": ["double-storey", "double story"],
+    "eski-bicem-rakamlar": ["old-style figures", "text figures"],
+    "genislik": ["advance width"],
+    "harf-dosemesi": ["letter-spacing"],
+    "kisa-buyuk-harfler": ["small capitals"],
+    "optik-boyut": ["opsz"],
+    "orta-tire": ["en dash"],
+    "sozcuk-dosemesi": ["word-spacing"],
+    "tasinabilir-yazi": ["moveable type"],
+    "tek-katli-yapi": ["single-storey", "single story"],
+    "uzun-tire": ["em dash"],
+    "yazi-numunesi": ["font specimen"],
+    "yazievi": ["font foundry"],
+    "yaziyuzu": ["font family"],
+}
+
+# Standalone descriptions for entries that need more context or a shorter summary.
+META_DESCRIPTIONS = {
+    "ana-hat": "Ana hat, taban hattına paralel uzanan ve küçük harflerin ana gövdelerinin üst sınırını gösteren yatay kılavuzdur.",
+    "asma": "Aşma, yuvarlak harflerin düz kenarlı harflerle aynı hizada görünmesi için referans çizgisini hafifçe geçmesidir.",
+    "bag": "Bağ (ligature), yan yana gelen karakterlerin etkileşimini düzenlemek veya görsel zenginlik katmak için tasarlanan birleşik gliftir.",
+    "eski-bicem-rakamlar": "Eski biçem rakamlar, küçük harflerle uyum için farklı yüksekliklerde tasarlanan rakamlardır. Bazıları taban hattının altına iner.",
+    "kisa-buyuk-harfler": "Kısa-büyük harfler (small caps), metinde kullanılmak üzere daha kısa boyda tasarlanmış büyük harflerdir.",
+    "tasinabilir-yazi": "Taşınabilir yazı, tek tek hazırlanmış harf, rakam ve işaretlerin dizilip baskıdan sonra sökülerek yeniden kullanılabildiği basım sistemidir.",
+    "uzun-tire": "Uzun tire (em dash), cümle içinde bir duraklama veya düşünce kırılması belirtmek için kullanılan yatay çizgidir.",
+    "yay": "Yay (arch), harfin üst bölümündeki kavisli çizgidir. Küçük o, h, n ve çift katlı a harflerinde görülebilir.",
+    "yazi": "Yazı, taşınabilir baskıda kullanılan fiziksel parçayı ve basılı sayfada ya da ekranda görülen harf, rakam ve işaret biçimlerini ifade eder.",
+    "yazi-numunesi": "Yazı numunesi (type specimen), bir yazıyüzünün, onu oluşturan yazıtiplerinin ve karakterlerin özelliklerini sergileyen yayındır.",
+    "yazitipi-font": "Yazıtipi (font), geleneksel baskıda bir karakter grubunu, dijital tipografide ise bu grubu içeren yazılımı ifade eder.",
 }
 
 TURKISH_ALPHABET_BASE = [
@@ -284,6 +340,10 @@ def json_ld_script(data: dict[str, Any], indent: int | None = None) -> str:
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+def term_alternate_names(entry: dict[str, Any]) -> list[str]:
+    return entry["englishList"] + EDITORIAL_ALIASES.get(entry["slug"], [])
+
+
 def build_term_set_json_ld(payload: dict[str, Any]) -> dict[str, Any]:
     """Build schema.org DefinedTermSet structured data for the dictionary homepage."""
     meta = payload.get("meta", {})
@@ -296,8 +356,9 @@ def build_term_set_json_ld(payload: dict[str, Any]) -> dict[str, Any]:
             "description": entry["summaryText"],
             "url": f"{CANONICAL_BASE}/terim/{entry['slug']}/",
         }
-        if entry.get("englishList"):
-            item["alternateName"] = entry["englishList"]
+        alternate_names = term_alternate_names(entry)
+        if alternate_names:
+            item["alternateName"] = alternate_names
         has_defined_term.append(item)
 
     term_set: dict[str, Any] = {
@@ -543,8 +604,11 @@ def parse_term_block(block: str) -> dict[str, Any]:
         "hasFootnotes": len(footnotes) > 0,
         "related": [],
     }
-    if slug in SEARCH_ALIASES:
-        entry["searchAliases"] = SEARCH_ALIASES[slug]
+    search_aliases = EDITORIAL_ALIASES.get(slug, []) + SEARCH_ALIASES.get(slug, [])
+    if search_aliases:
+        entry["searchAliases"] = search_aliases
+    if slug in ENGLISH_SEARCH_ALIASES:
+        entry["englishSearchAliases"] = ENGLISH_SEARCH_ALIASES[slug]
     link_footnotes_in_entry(entry)
     return entry
 
@@ -617,12 +681,12 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
         r'\bbkz\.(?!\s*<a\b[^>]*\bclass="inline-term-link")[^\n).,;:]*',
         re.IGNORECASE,
     )
+    linked_bkz_pattern = re.compile(r'\bbkz\.\s*' + inline_term_link_pattern.pattern, re.IGNORECASE)
 
     def _link_html_fragment(fragment: str, entry_term: str, self_slug: str, location: str) -> str:
         nonlocal total_links
 
         def _repl(match: re.Match[str]) -> str:
-            nonlocal total_links
             prefix = match.group(1)
             strong_inner = match.group(3)
             plain_target = match.group(4)
@@ -638,7 +702,6 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
                     raise ValueError(
                         f"Self-referencing bkz. '{match.group(0).strip()}' in {location} of term '{entry_term}'"
                     )
-                total_links += 1
                 return (
                     f'{prefix}<a class="inline-term-link" href="../{target["slug"]}/" '
                     f'data-term-slug="{target["slug"]}"><strong>{strong_inner}</strong></a>'
@@ -668,7 +731,6 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             matched_text = raw_candidate[leading_ws_len : leading_ws_len + len(matched_key)]
             trailing = raw_candidate[leading_ws_len + len(matched_key) :]
 
-            total_links += 1
             return (
                 f'{prefix}{leading_ws}<a class="inline-term-link" href="../{target["slug"]}/" '
                 f'data-term-slug="{target["slug"]}">{matched_text}</a>{trailing}'
@@ -681,6 +743,10 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             raise ValueError(
                 f"Unresolved bkz. reference '{snippet}' in {location} of term '{entry_term}'"
             )
+        for match in linked_bkz_pattern.finditer(linked):
+            if match.group(1) == f"../{self_slug}/":
+                raise ValueError(f"Self-referencing bkz. in {location} of term '{entry_term}'")
+            total_links += 1
         return linked
 
     def _validate_inline_term_links(
@@ -897,7 +963,12 @@ def render_term_page_html(
     """Render a standalone static HTML page for a single dictionary term."""
     term_escaped = html.escape(entry["term"], quote=False)
     term_attr = html.escape(entry["term"], quote=True)
-    desc_attr = html.escape(entry["summaryText"], quote=True)
+    description = META_DESCRIPTIONS.get(entry["slug"], entry["summaryText"])
+    if len(description) < 60 and entry["englishList"]:
+        if not description.endswith((".", "!", "?")):
+            description += "."
+        description += f' İngilizce karşılığı: {entry["englishList"][0]}.'
+    desc_attr = html.escape(description, quote=True)
     letter_escaped = html.escape(entry["letter"], quote=False)
     letter_url = urllib.parse.quote(entry["letter"], safe="")
     canonical_url = f"{CANONICAL_BASE}/terim/{entry['slug']}/"
@@ -948,8 +1019,9 @@ def render_term_page_html(
             "license": LICENSE_URL,
         },
     }
-    if entry.get("englishList"):
-        term_json_ld["alternateName"] = entry["englishList"]
+    alternate_names = term_alternate_names(entry)
+    if alternate_names:
+        term_json_ld["alternateName"] = alternate_names
     if entry["images"]:
         term_json_ld["image"] = og_src
     term_json_ld_tag = json_ld_script(term_json_ld)
@@ -1087,7 +1159,7 @@ def render_term_page_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F8F5">
-  <title>{term_escaped} — Tipografi Sözlüğü | Türkçe Tipografi Topluluğu</title>
+  <title>{term_escaped} | Tipografi Sözlüğü</title>
   <meta name="description" content="{desc_attr}">
   <meta property="og:site_name" content="Türkçe Tipografi Topluluğu">
   <meta property="og:locale" content="tr_TR">
