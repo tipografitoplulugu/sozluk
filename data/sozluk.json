@@ -6,7 +6,7 @@
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
     "imageCount": 47,
-    "noteCount": 45,
+    "noteCount": 46,
     "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
@@ -370,22 +370,24 @@
         {
           "html": "Bazı <a class=\"inline-term-link\" href=\"../karakter/\">karakterlerin</a> yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir <a class=\"inline-term-link\" href=\"../glif/\">glif</a> olmuş hâllerine verilen ad. Ligatür.",
           "text": "Bazı karakterlerin yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir glif olmuş hâllerine verilen ad. Ligatür."
-        },
-        {
-          "html": "Bağlar, <strong>standart</strong> ve <strong>seçmeli</strong> <em>(discretionary ligatures)</em> olmak üzere ikiye ayrılır. <strong>Standart bağlar</strong> ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturan karakterlerin (fl, fi, ff, ffl, ffi, ft ve bazen tasarımın yapısına göre Th, TT, fb, fh, fk gibi) oluşturdukları bağlardır. <strong>Seçmeli bağlar</strong> ise st, ct, sp, fs gibi ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturmasalar da yazı tasarımcısının isteğine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır.",
-          "text": "Bağlar, standart ve seçmeli (discretionary ligatures) olmak üzere ikiye ayrılır. Standart bağlar ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturan karakterlerin (fl, fi, ff, ffl, ffi, ft ve bazen tasarımın yapısına göre Th, TT, fb, fh, fk gibi) oluşturdukları bağlardır. Seçmeli bağlar ise st, ct, sp, fs gibi ardışık kullanıldıkları zaman, anatomik ve matematiksel problemler oluşturmasalar da yazı tasarımcısının isteğine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır."
         }
       ],
       "senses": [],
       "examples": [],
-      "notes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Bağlar, tipografi pratiğinde başlıca standart ve seçmeli (discretionary ligatures) olmak üzere iki temel grupta ele alınır. Standart bağlar; fl, fi, ff, ffl, ffi, ft ve tasarımın yapısına göre Th, TT, fb, fh, fk gibi ardışık kullanıldıklarında anatomik ve optik çakışma sorunları yaratan karakterlerin birleştirilmesiyle oluşturulur. Seçmeli bağlar ise st, ct, sp, fs gibi yan yana geldiklerinde böyle bir sorun oluşturmasalar da yazı tasarımcısının tercihine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır. OpenType yazıtiplerinde bu sınıflandırma genişletilerek bağlar; standart (liga), seçmeli (dlig), tarihsel (hlig), bağlamsal (clig) ve zorunlu (rlig) olmak üzere beş farklı özellik grubu altında tanımlanır.",
+          "text": "Bağlar, tipografi pratiğinde başlıca standart ve seçmeli (discretionary ligatures) olmak üzere iki temel grupta ele alınır. Standart bağlar; fl, fi, ff, ffl, ffi, ft ve tasarımın yapısına göre Th, TT, fb, fh, fk gibi ardışık kullanıldıklarında anatomik ve optik çakışma sorunları yaratan karakterlerin birleştirilmesiyle oluşturulur. Seçmeli bağlar ise st, ct, sp, fs gibi yan yana geldiklerinde böyle bir sorun oluşturmasalar da yazı tasarımcısının tercihine bağlı olarak görsel zenginlik amacıyla tasarlanan bağlardır. OpenType yazıtiplerinde bu sınıflandırma genişletilerek bağlar; standart (liga), seçmeli (dlig), tarihsel (hlig), bağlamsal (clig) ve zorunlu (rlig) olmak üzere beş farklı özellik grubu altında tanımlanır."
+        }
+      ],
       "footnotes": [],
       "englishRaw": "ligature",
       "englishList": [
         "ligature"
       ],
       "hasImages": true,
-      "hasNote": false,
+      "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
@@ -1361,8 +1363,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından <strong>sabit</strong> (tabular) ya da <strong>orantılı</strong> (proportional) olabilir.",
-          "text": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamlarda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine ulaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Bu dağılım rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
+          "html": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir tasarımda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine yaklaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir.",
+          "text": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir tasarımda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine yaklaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
         }
       ],
       "footnotes": [],
@@ -3284,8 +3286,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Uluslararası tipografi literatüründe <em>ğ</em> harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak <a class=\"inline-term-link\" href=\"../diyakritik/\">diyakritik</a> (<em>diacritic</em>) sınıfı içinde <strong>breve</strong> (<code>˘</code>) adıyla tanımlanır ve Türkçedeki kullanımda <strong>taç</strong> olarak adlandırılır. Bringhurst, <em>breve</em> işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede <em>a, e, g</em> gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için <em>short</em> adıyla da anıldığını belirtir<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. <em>Breve</em> her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan <strong>caron / haček</strong> (<code>ˇ</code>) ile karıştırılmamalıdır<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer <a class=\"inline-term-link\" href=\"../glif/\">glif</a> olduğunu, ikisinin bir araya gelerek tek bir <a class=\"inline-term-link\" href=\"../karakter/\">karakteri</a> oluşturduğunu vurgular<sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Ayrıca pek çok <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a> <em>breve</em> işareti <strong>yüzer aksan</strong> (<em>floating accent</em>) olarak bulunur. Hazır bileşik karakter (<em>composite character</em>) yer almadığında harfin üzerine <a class=\"inline-term-link\" href=\"../uyumlama/\">uyumlama</a> (<em>kerning</em>) ile hizalanarak oluşturulabilir<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>.",
-          "text": "Uluslararası tipografi literatüründe ğ harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak diyakritik (diacritic) sınıfı içinde breve (˘) adıyla tanımlanır ve Türkçedeki kullanımda taç olarak adlandırılır. Bringhurst, breve işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede a, e, g gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için short adıyla da anıldığını belirtir. Breve her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan caron / haček (ˇ) ile karıştırılmamalıdır. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer glif olduğunu, ikisinin bir araya gelerek tek bir karakteri oluşturduğunu vurgular. Ayrıca pek çok yazıtipinde breve işareti yüzer aksan (floating accent) olarak bulunur. Hazır bileşik karakter (composite character) yer almadığında harfin üzerine uyumlama (kerning) ile hizalanarak oluşturulabilir."
+          "html": "Uluslararası tipografi literatüründe <em>ğ</em> harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak <a class=\"inline-term-link\" href=\"../diyakritik/\">diyakritik</a> (<em>diacritic</em>) sınıfı içinde <strong>breve</strong> (<code>˘</code>) adıyla tanımlanır ve Türkçedeki kullanımda <strong>taç</strong> olarak adlandırılır. Bringhurst, <em>breve</em> işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede <em>a, e, g</em> gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için <em>short</em> adıyla da anıldığını belirtir<sup class=\"fn-ref\" id=\"fnref-1\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. <em>Breve</em> her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan <strong>caron / haček</strong> (<code>ˇ</code>) ile karıştırılmamalıdır<sup class=\"fn-ref\" id=\"fnref-1-2\"><a href=\"#fn-1\" aria-label=\"Dipnot 1\">1</a></sup>. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer <a class=\"inline-term-link\" href=\"../glif/\">glif</a> olduğunu, ikisinin bir araya gelerek tek bir <a class=\"inline-term-link\" href=\"../karakter/\">karakteri</a> oluşturduğunu vurgular<sup class=\"fn-ref\" id=\"fnref-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup>. Ayrıca pek çok <a class=\"inline-term-link\" href=\"../yazitipi-font/\">yazıtipinde</a> <em>breve</em> işareti <strong>yüzer aksan</strong> (<em>floating accent</em>) olarak bulunur. Hazır aksanlı glif bulunmadığında, taç ayrı bir glif olarak harfin üzerine konumlandırılır<sup class=\"fn-ref\" id=\"fnref-2-2\"><a href=\"#fn-2\" aria-label=\"Dipnot 2\">2</a></sup><sup class=\"fn-ref\" id=\"fnref-3\"><a href=\"#fn-3\" aria-label=\"Dipnot 3\">3</a></sup>.",
+          "text": "Uluslararası tipografi literatüründe ğ harfine özgü ayrı bir anatomi terimi yer almaz. Bu işaret genel olarak diyakritik (diacritic) sınıfı içinde breve (˘) adıyla tanımlanır ve Türkçedeki kullanımda taç olarak adlandırılır. Bringhurst, breve işaretinin Türkçe, Rumence, Vietnamca, Malayca ve Latinize Korecede a, e, g gibi harfler üzerinde kullanıldığını, ölçü yazımında kısa ünlü veya heceyi gösterdiği için short adıyla da anıldığını belirtir. Breve her zaman yuvarlak kavisli bir biçime sahiptir. Bu nedenle köşeli ve açılı bir işaret olan caron / haček (ˇ) ile karıştırılmamalıdır. Felici, bir diyakritiğin ve üzerine geldiği harfin ayrı birer glif olduğunu, ikisinin bir araya gelerek tek bir karakteri oluşturduğunu vurgular. Ayrıca pek çok yazıtipinde breve işareti yüzer aksan (floating accent) olarak bulunur. Hazır aksanlı glif bulunmadığında, taç ayrı bir glif olarak harfin üzerine konumlandırılır."
         }
       ],
       "footnotes": [
@@ -3336,10 +3338,6 @@
         {
           "slug": "yazitipi-font",
           "term": "Yazıtipi (Font)"
-        },
-        {
-          "slug": "uyumlama",
-          "term": "Uyumlama"
         }
       ]
     },
