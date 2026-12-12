@@ -257,9 +257,16 @@ Bir karakteri veya karakter grubunu temsil eden görsel öğe.
 
 Bir karakterin yapısını taşıyan dikey çizgi.
 
-> ☞ Tanımların çoğu çizgiyi dikey olarak esas alsa da bazı kaynaklar gövde kavramını eğimli çizgileri de kapsayacak şekilde genişletmekte ve A harfindeki eğimli çizgiyi de gövde olarak kabul etmektedir.
+> ☞ Tanımların çoğu gövdeyi yalnızca dikey çizgi olarak esas alıp eğimli çizgilerden ayırırken[^1][^2][^3][^4], bazı kaynaklar kavramı eğimli çizgileri de kapsayacak şekilde genişleterek karakterdeki başlıca dikey ve diyagonal çizgileri[^5] veya dikey çizgisi bulunmayan harflerdeki ana düz diyagonal çizgileri de[^6] gövde sayar. Gövde (*stem*) maddesinde dikey çizgilere sahip *T* ve *L* harflerini örnek gösteren Felici, *A* harfinin eğimli vuruşlarından *"gövdeler"* (*stems*) olarak söz eder[^1].
 
 **İng.** *stem*
+
+[^1]: Felici, J. (2012). *The complete manual of typography: A guide to setting perfect type* (2nd ed.). Adobe Press.
+[^2]: Willis, N. (2023). *A systematic analysis of visual and algorithmic letter fitting* [Doctoral dissertation, University of Reading].
+[^3]: Coles, S. (2012). *The anatomy of type: A graphic guide to 100 typefaces*. Harper Design.
+[^4]: Solomon, M. (1994). *The art of typography: An introduction to typo.icon.ography* (Rev. ed.). Art Direction Book Company.
+[^5]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
+[^6]: Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
 
 ### Göz
 ![Göz (eye) tipografi diyagramı](assets/gorseller/ttt-sozluk-goz.png)
