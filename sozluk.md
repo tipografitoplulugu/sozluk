@@ -410,11 +410,12 @@ Kısaltılmış büyük harfler.
 [^4]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### Koyuluk
-[Harf genişliğini](../genislik/) değiştirmeden çizgi kalınlığını artırıp azaltan, böylece metnin tonunu dizgiyi bozmadan ayarlayan değişken yazıtipi ekseni.
+1. Karakterlerin toplam [genişliğini](../genislik/) ve satır akışını değiştirmeden, çizgi kalınlığı ve kontrast üzerinde yapılan ince ayarlarla metnin algılanan koyuluğunu (tipografik rengini) düzenleyen yazıtipi özelliği.
+2. Değişken yazıtiplerinde bu ayarı sağlayan özel eksen (`GRAD`).
 
-Baskıda mürekkep, kâğıt ya da makine yüzünden [ağırlık](../agirlik/) kazanan veya kaybeden bir yüzü, dizgiyi bozmadan telafi etmek için kesilen biraz daha ağır ya da hafif sürüm. Terimin adı bu kullanımdan gelmektedir.
-
-> ☞ Koyuluk, ağırlık (weight) ile karıştırılmamalıdır. Ağırlık karakterin gövde kalınlığını değiştirir, koyuluk ise optik olarak yapılan telafidir. Araçlarda ve CSS’te eksen etiketi büyük harflerle `GRAD` biçiminde yazılır.
+> ☞ İlk bakışta [ağırlık](../agirlik/) (*weight*) ile benzer görünse de koyuluğun amacı farklıdır. Ağırlık, metnin farklı bölümleri arasında hiyerarşi ve vurgu oluşturmak için kullanılır. Çizgiler kalınlaştıkça karakter genişliği de artar ve dizgi akışı değişir (eş genişlikli / *multiplexed* ağırlıklar hariç). Koyuluk ise farklı baskı ve görüntüleme koşullarında metnin görsel tutarlılığını korumak için tasarlanır. Karakterlerin toplam yatay genişliği sabit kaldığından, koyuluk değiştiğinde sütun düzeni ve satır kırılımları bozulmaz.
+> Kavram, farklı kâğıt türleri ve baskı tekniklerindeki mürekkep yayılmasını dengeleme ihtiyacından doğmuştur. Emici ve mat kâğıtlarda (örneğin gazete kâğıdında) mürekkep liflere dağılıp harfleri koyulaştırdığı için daha açık bir koyuluk derecesi seçilir, kuşe veya parlak kâğıtlarda aynı görsel yoğunluğu korumak için biraz daha dolgun bir derece kullanılır. Gazete ve dergi dizgisi için geliştirilen Bureau Roman ve Mercury gibi yazıyüzleri, mizanpajı yeniden kurmadan farklı kâğıtlara uyum sağlamak üzere birden fazla koyuluk derecesiyle üretilmiştir.
+> Dijital ekranlarda koyuluk, baskıdakinin tersi bir optik etkiyi telafi eder. Koyu zemin üzerindeki açık renkli metinler (negatif dizgi / koyu tema), açık zemin üzerindeki koyu metinlere kıyasla ışık yayılımı nedeniyle gözde daha dolgun ve şişkin algılanır. Roboto Flex gibi `GRAD` ekseni sunan değişken yazıtiplerinde, koyu temada daha düşük (negatif) bir koyuluk değeri verilerek satır kaymasına yol açmadan görsel denge korunabilir. Arayüzlerde üzerine gelme (*hover*) gibi durumlarda da metni kaydırmadan ince vurgu yapılabilir. OpenType belirtiminde `GRAD`, beş kayıtlı eksenden (`wght`, `wdth`, `ital`, `slnt`, `opsz`) biri değil, yazıtipi tasarımcılarının tanımladığı özel (*custom*) bir eksendir.
 
 **İng.** *grade*
 
@@ -486,7 +487,7 @@ S harfinde bulunan ana kavisli çizgi.
 1. Bir yazıyüzünün çizim ayrıntılarının ve oranlarının, kullanılacağı punto boyutuna göre uyarlanması. Bu uyarlama sonucunda tasarlanan sürüm.
 2. Değişken yazıtipinde, çizim ayrıntılarının ve oranlarının kullanım boyutuna göre sürekli olarak uyarlanmasını sağlayan eksen.
 
-> ☞ Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük ve yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama tasarım sürecinin doğal bir parçasıydı. Fotodizgide ve erken dijital yazıtiplerinde tek bir çizimin doğrusal olarak ölçeklenmesiyle bu yaklaşım büyük ölçüde geriledi; ancak önce ayrı optik alt ailelerle, günümüzde ise değişken yazıtiplerindeki optik boyut (opsz) ekseniyle yeniden yaygınlaştı. Ayrı sürümler hâlinde sunulan bu optik boyutlar genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.
+> ☞ Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük ve yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama tasarım sürecinin doğal bir parçasıydı. Fotodizgide ve erken dijital yazıtiplerinde tek bir çizimin doğrusal olarak ölçeklenmesiyle bu yaklaşım büyük ölçüde geriledi ancak önce ayrı optik alt ailelerle, günümüzde ise değişken yazıtiplerindeki optik boyut (opsz) ekseniyle yeniden yaygınlaştı. Ayrı sürümler hâlinde sunulan bu optik boyutlar genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.
 
 **İng.** *optical size, optical sizing*
 
@@ -507,9 +508,11 @@ Yazı boyutunu, satırlamayı ve küçük tipografik mesafeleri ölçmek için k
 **İng.** *roman*
 
 ### Sahte Eğik
-Dik (roman) biçimlerin eğik konuma getirilip optik olarak düzeltilmesiyle oluşturulan yazı stili.
+Dik (roman) karakterlerin optik düzeltme yapılmadan, otomatik olarak ya da kullanıcı tarafından mekanik biçimde yana yatırılmasıyla oluşturulan yapay eğik biçim.
 
-> ☞ Eğik (italic) ve sahte eğik (oblique, slanted) görsel olarak benzer olsa da sahte eğik, dik biçime eğim verilerek oluşturulur; eğik ise dik biçimden ayrı tasarlanır ve karakter biçimleri değişebilir.
+> ☞ Sahte eğik, bir yazıyüzünün ayrı tasarlanmış eğik (italik) ya da eğimli (oblique) stili bulunmadığında veya sisteme yüklenmediğinde yazılımın (işletim sistemi, dizgi programı, web tarayıcısı) otomatik eğim uygulaması sonucu ortaya çıkabilir. Bunun yanında, gerçek eğik stil mevcut ve yüklü olsa bile kullanıcının doğru yazıtipini seçmek yerine dik karakterleri eğme araçlarıyla doğrudan yatırması da sahte eğik üretir.
+> Mekanik yatırma işlemi, harflerin biçimsel dengesini, çizgi kontrastını ve boşluk oranlarını bozar. Dik harfler doğrudan eğildiğinde yatay çizgilerin kalınlığı değişmezken dikey ve eğik çizgilerin ağırlığı bozulur.
+> Tipografide sahte eğik, iki gerçek stilden ayrılır: Gerçek eğik (true italic), çoğunlukla kaligrafik bir temelle dik biçimden ayrı tasarlanan ve özellikle a, e, f, g gibi harflerde farklı anatomi gösteren bağımsız bir stildir. Eğimli (oblique ya da slanted) stil ise özellikle serifsiz yazıyüzlerinde dik yapının eğilmesiyle oluşturulsa da yazı tasarımcısı tarafından optik olarak düzeltilir. Eğimin yol açtığı biçim ve kalınlık bozulmaları dengelenerek kontrast ve oranlar korunur. Bu nedenle tasarımcı elinden çıkan gerçek eğimli (oblique) stiller sahte eğik sayılmaz. Mekanik eğim ise serifli yazıyüzlerinde kaligrafik yapıyı taklit edemediği, serifsiz yazıyüzlerinde de çizgi kalınlığı ve oran dengesini bozduğu için tipografide kusur kabul edilir.
 
 **İng.** *oblique, slanted*
 

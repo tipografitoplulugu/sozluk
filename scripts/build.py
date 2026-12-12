@@ -91,6 +91,8 @@ META_DESCRIPTIONS = {
     "bag": "Bağ (ligature), yan yana gelen karakterlerin etkileşimini düzenlemek veya görsel zenginlik katmak için tasarlanan birleşik gliftir.",
     "eski-bicem-rakamlar": "Eski biçem rakamlar, küçük harflerle uyum için farklı yüksekliklerde tasarlanan rakamlardır. Bazıları taban hattının altına iner.",
     "kisa-buyuk-harfler": "Kısa-büyük harfler (small caps), metinde kullanılmak üzere daha kısa boyda tasarlanmış büyük harflerdir.",
+    "koyuluk": "Koyuluk (grade), karakter genişliğini ve satır akışını koruyarak metnin algılanan koyuluğunu ayarlayan yazıtipi özelliğidir.",
+    "sahte-egik": "Sahte eğik, dik (roman) karakterlerin optik düzeltme yapılmadan mekanik biçimde yana yatırılmasıyla oluşturulan yapay eğik biçimdir.",
     "tasinabilir-yazi": "Taşınabilir yazı, tek tek hazırlanmış harf, rakam ve işaretlerin dizilip baskıdan sonra sökülerek yeniden kullanılabildiği basım sistemidir.",
     "uzun-tire": "Uzun tire (em dash), cümle içinde bir duraklama veya düşünce kırılması belirtmek için kullanılan yatay çizgidir.",
     "yay": "Yay (arch), harfin üst bölümündeki kavisli çizgidir. Küçük o, h, n ve çift katlı a harflerinde görülebilir.",
