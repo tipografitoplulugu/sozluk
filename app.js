@@ -441,11 +441,12 @@
   }
 
   function rankPhrase(index, tr, en) {
-    if (tr && index.title === tr) return 5;
-    if (en && index.english.includes(en)) return 4;
-    if (tr && index.aliases.includes(tr)) return 3;
-    if ((tr && index.title.startsWith(tr)) ||
-        (en && index.english.some(function (field) { return field.startsWith(en); }))) return 2;
+    if (tr && index.title === tr) return 7;
+    if (en && index.english.includes(en)) return 6;
+    if (tr && index.aliases.includes(tr)) return 5;
+    if (tr && index.title.startsWith(tr)) return 4;
+    if (en && index.english.some(function (field) { return field.startsWith(en); })) return 3;
+    if (tr && index.aliases.some(function (field) { return field.startsWith(tr); })) return 2;
     return 0;
   }
 
