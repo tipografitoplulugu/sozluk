@@ -224,7 +224,7 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 ### Eski Biçem Rakamlar
 Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; bazılarının x-yüksekliğinde kaldığı, bazılarının büyük harf yüksekliğine ulaştığı, bazılarınınsa taban hattının altına indiği rakam takımı.
 
-> ☞ Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir tasarımda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine yaklaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir.
+> ☞ Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir yazı tasarımında 0, 1 ve 2 x-yüksekliği düzeyinde kalır. 6 ve 8 çıkış hattına ya da büyük harf yüksekliğine doğru yükselir. 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına doğru uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir.
 
 **İng.** *oldstyle figures, oldstyle numerals*
 
@@ -253,10 +253,6 @@ Bir karakterin kapladığı toplam yatay alan, karakterin kendisi ile sol ve sa�
 
 ### Glif
 Bir [karakteri](../karakter/) veya karakter grubunu temsil eden görsel öge.
-
-> ☞ Latin kökenli dillerin birçoğunda, i harfi üzerindeki nokta bir glif olarak kabul edilmese de Türkçe gibi, noktalı ve noktasız kullanımın (i, ı) olduğu dillerde, nokta bir anlam ifade ettiğinden, bir glif olarak kabul edilmektedir. Öte yandan, iki karakterin bir araya gelerek oluşturduğu [bağlardan](../bag/) (ß ve & gibi zamanla sembolleşmiş bağlar da dahil) her biri birer gliftir.
-
-> ☞ İlgili terimler: [Diyakritik](../diyakritik/).
 
 **İng.** *glyph*
 
@@ -486,7 +482,7 @@ S harfinde bulunan ana kavisli çizgi.
 1. Bir yazıyüzünün çizim ayrıntılarının ve oranlarının, kullanılacağı punto boyutuna göre uyarlanması. Bu uyarlama sonucunda tasarlanan sürüm.
 2. Değişken yazıtipinde, çizim ayrıntılarının ve oranlarının kullanım boyutuna göre sürekli olarak uyarlanmasını sağlayan eksen.
 
-> ☞ Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük, yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama kendiliğinden vardı. Bu uyarlama, fotodizgide ve ilk dijital yazıtiplerinde tek bir çizim ölçeklendiği için büyük ölçüde terk edildi. Bu uyarlamayla üretilen sürümler genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.
+> ☞ Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük ve yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama tasarım sürecinin doğal bir parçasıydı. Fotodizgide ve erken dijital yazıtiplerinde tek bir çizimin doğrusal olarak ölçeklenmesiyle bu yaklaşım büyük ölçüde geriledi; ancak önce ayrı optik alt ailelerle, günümüzde ise değişken yazıtiplerindeki optik boyut (opsz) ekseniyle yeniden yaygınlaştı. Ayrı sürümler hâlinde sunulan bu optik boyutlar genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.
 
 **İng.** *optical size, optical sizing*
 

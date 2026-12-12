@@ -6,7 +6,7 @@
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
     "imageCount": 47,
-    "noteCount": 46,
+    "noteCount": 45,
     "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
@@ -1363,8 +1363,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir tasarımda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine yaklaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir.",
-          "text": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir tasarımda 0, 1 ve 2 x-yüksekliği düzeyinde kalır; 6 ve 8 büyük harf yüksekliğine yaklaşır; 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
+          "html": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir yazı tasarımında 0, 1 ve 2 x-yüksekliği düzeyinde kalır. 6 ve 8 çıkış hattına ya da büyük harf yüksekliğine doğru yükselir. 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına doğru uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir.",
+          "text": "Büyük harf yüksekliğinde olup taban hattında biten rakamlardan (lining figures) farklı olarak eski biçem rakamların yükseklikleri ve taban hattına göre konumları değişir. Yaygın bir yazı tasarımında 0, 1 ve 2 x-yüksekliği düzeyinde kalır. 6 ve 8 çıkış hattına ya da büyük harf yüksekliğine doğru yükselir. 3, 4, 5, 7 ve 9 ise taban hattının altına, iniş hattına doğru uzanır. Ancak bu dağılım yazıyüzüne göre değişebilir. Bu çeşitlilik, rakamların gövde metninin ritmine ve dokusuna uyum sağlamasına yardımcı olur. Eski biçem rakamlar genişlik bakımından sabit (tabular) ya da orantılı (proportional) olabilir."
         }
       ],
       "footnotes": [],
@@ -1525,25 +1525,14 @@
       ],
       "senses": [],
       "examples": [],
-      "notes": [
-        {
-          "hasPointer": true,
-          "html": "Latin kökenli dillerin birçoğunda, i harfi üzerindeki nokta bir glif olarak kabul edilmese de Türkçe gibi, noktalı ve noktasız kullanımın (i, ı) olduğu dillerde, nokta bir anlam ifade ettiğinden, bir glif olarak kabul edilmektedir. Öte yandan, iki karakterin bir araya gelerek oluşturduğu <a class=\"inline-term-link\" href=\"../bag/\">bağlardan</a> (ß ve &amp; gibi zamanla sembolleşmiş bağlar da dahil) her biri birer gliftir.",
-          "text": "Latin kökenli dillerin birçoğunda, i harfi üzerindeki nokta bir glif olarak kabul edilmese de Türkçe gibi, noktalı ve noktasız kullanımın (i, ı) olduğu dillerde, nokta bir anlam ifade ettiğinden, bir glif olarak kabul edilmektedir. Öte yandan, iki karakterin bir araya gelerek oluşturduğu bağlardan (ß ve & gibi zamanla sembolleşmiş bağlar da dahil) her biri birer gliftir."
-        },
-        {
-          "hasPointer": true,
-          "html": "İlgili terimler: <a class=\"inline-term-link\" href=\"../diyakritik/\">Diyakritik</a>.",
-          "text": "İlgili terimler: Diyakritik."
-        }
-      ],
+      "notes": [],
       "footnotes": [],
       "englishRaw": "glyph",
       "englishList": [
         "glyph"
       ],
       "hasImages": false,
-      "hasNote": true,
+      "hasNote": false,
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
@@ -1551,14 +1540,6 @@
         {
           "slug": "karakter",
           "term": "Karakter"
-        },
-        {
-          "slug": "bag",
-          "term": "Bağ"
-        },
-        {
-          "slug": "diyakritik",
-          "term": "Diyakritik"
         }
       ]
     },
@@ -2823,8 +2804,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük, yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama kendiliğinden vardı. Bu uyarlama, fotodizgide ve ilk dijital yazıtiplerinde tek bir çizim ölçeklendiği için büyük ölçüde terk edildi. Bu uyarlamayla üretilen sürümler genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.",
-          "text": "Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük, yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama kendiliğinden vardı. Bu uyarlama, fotodizgide ve ilk dijital yazıtiplerinde tek bir çizim ölçeklendiği için büyük ölçüde terk edildi. Bu uyarlamayla üretilen sürümler genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır."
+          "html": "Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük ve yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama tasarım sürecinin doğal bir parçasıydı. Fotodizgide ve erken dijital yazıtiplerinde tek bir çizimin doğrusal olarak ölçeklenmesiyle bu yaklaşım büyük ölçüde geriledi; ancak önce ayrı optik alt ailelerle, günümüzde ise değişken yazıtiplerindeki optik boyut (opsz) ekseniyle yeniden yaygınlaştı. Ayrı sürümler hâlinde sunulan bu optik boyutlar genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır.",
+          "text": "Küçük boyutlar için çizilen sürümlerde çizgiler daha dolgun, odalar daha açık, x-yüksekliği daha büyük, kontrast daha düşük ve yan boşluklar daha geniştir. Büyük boyutlar için çizilen sürümlerde ise ayrıntılar daha ince, kontrast daha yüksek, yan boşluklar daha dardır. Taşınabilir yazıyla dizgide her boyut ayrı kesildiğinden bu uyarlama tasarım sürecinin doğal bir parçasıydı. Fotodizgide ve erken dijital yazıtiplerinde tek bir çizimin doğrusal olarak ölçeklenmesiyle bu yaklaşım büyük ölçüde geriledi; ancak önce ayrı optik alt ailelerle, günümüzde ise değişken yazıtiplerindeki optik boyut (opsz) ekseniyle yeniden yaygınlaştı. Ayrı sürümler hâlinde sunulan bu optik boyutlar genellikle altyazı (caption), metin (text), ara başlık (subhead) ve sergi (display) adlarıyla anılır."
         }
       ],
       "footnotes": [],
