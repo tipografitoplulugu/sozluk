@@ -141,6 +141,7 @@
             spellcheck="false"
             placeholder="Terim, açıklama veya İngilizce karşılık ara..."
             aria-label="Sözlükte ara"
+            aria-keyshortcuts="Control+K Meta+K"
           >
           <button
             id="search-clear"
@@ -171,6 +172,7 @@
 
         <div class="toolbar-sort">
           <select id="sort-select" class="toolbar-sort-select" aria-label="Sıralama">
+            <option value="auto">Otomatik</option>
             <option value="az">A → Z</option>
             <option value="za">Z → A</option>
             <option value="en-az">İngilizce A → Z</option>
@@ -233,7 +235,7 @@
             <h2 class="discover-title">
               <a id="discover-title-link" class="discover-title-link" href="./terim/tac/"></a>
             </h2>
-            <p id="discover-english" class="discover-english"></p>
+            <p id="discover-english" class="discover-english" lang="en"></p>
             <p id="discover-excerpt" class="discover-excerpt"></p>
             <a id="discover-cta" class="discover-cta" href="./terim/tac/">Terim sayfasına git →</a>
           </div>
@@ -252,7 +254,7 @@
       <section id="error-state" class="empty-state" hidden aria-live="polite">
         <p class="empty-state-eyebrow">VERİ YÜKLENEMEDİ</p>
         <h2 class="empty-state-title">Sözlük verileri şu anda yüklenemiyor.</h2>
-        <p class="empty-state-desc">Yerel olarak görüntülüyorsanız lütfen bir HTTP sunucusu üzerinden açın (ör. <code>python3 -m http.server 8000</code>).</p>
+        <p class="empty-state-desc">Lütfen sayfayı yenileyin veya daha sonra tekrar deneyin.</p>
       </section>
     </main>
 

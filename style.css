@@ -15,6 +15,7 @@
   --placeholder: #5D6255;
   --line: #DDE1D4;
   --line-strong: #C4CBB7;
+  --control-line: #848978;
   --accent: #D5FD42;
   --accent-hover: #C7EE35;
   --on-accent: #121212;
@@ -23,7 +24,6 @@
   --link: #334500;
   --link-hover: #243400;
   --focus: #334500;
-  --disabled-bg: #ECEEE7;
   --disabled-ink: #5D6255;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -39,6 +39,7 @@
   --placeholder: #A3A3A3;
   --line: #333333;
   --line-strong: #4A4A4A;
+  --control-line: #71786B;
   --accent: #D5FD42;
   --accent-hover: #C7EE35;
   --on-accent: #121212;
@@ -47,7 +48,6 @@
   --link: #D5FD42;
   --link-hover: #C7EE35;
   --focus: #D5FD42;
-  --disabled-bg: #1F1F1F;
   --disabled-ink: #6D6D6D;
 }
 
@@ -357,7 +357,7 @@ select {
   height: 46px;
   display: flex;
   align-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 12px;
   background: var(--surface);
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -618,7 +618,7 @@ select {
 .toolbar-sort {
   position: relative;
   height: 46px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 12px;
   background: var(--surface);
   display: inline-flex;
@@ -680,6 +680,7 @@ select {
 
 .view-btn.is-active {
   background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--control-line);
   color: var(--ink);
   font-weight: 500;
 }
@@ -757,6 +758,8 @@ select {
 
 .results-status {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   letter-spacing: 0.02em;
 }
 
@@ -1899,6 +1902,10 @@ mark.search-hit {
 }
 
 @media (max-width: 760px) {
+  .discover-cta {
+    min-height: 24px;
+  }
+
   .archive-container {
     padding: 1.25rem 1rem 3.5rem;
   }
@@ -2022,6 +2029,15 @@ mark.search-hit {
 }
 
 @media (max-width: 480px) {
+  .toolbar-sub-bar {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .results-status {
+    flex: 1 1 auto;
+  }
+
   .sozluk-h1 {
     font-size: 2.05rem;
   }

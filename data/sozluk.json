@@ -70,6 +70,9 @@
       "X": 1,
       "Y": 7,
       "Z": 0
+    },
+    "slugRedirects": {
+      "zemin-taban-hatti": "taban-hatti-zemin"
     }
   },
   "terms": [
@@ -361,7 +364,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Ligatür"
+      ]
     },
     {
       "term": "Bitiş",
@@ -503,7 +509,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Majüskül"
+      ]
     },
     {
       "term": "Büyük Harf Yüksekliği",
@@ -667,6 +676,9 @@
           "slug": "buyuk-harf-yuksekligi",
           "term": "Büyük Harf Yüksekliği"
         }
+      ],
+      "searchAliases": [
+        "Büyük harf hattı"
       ]
     },
     {
@@ -1025,7 +1037,11 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Aksan işareti",
+        "Ayırıcı im"
+      ]
     },
     {
       "term": "Dizgi",
@@ -1817,7 +1833,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Sakal çizgisi"
+      ]
     },
     {
       "term": "Kanca",
@@ -2334,7 +2353,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Minüskül"
+      ]
     },
     {
       "term": "Levha Serif",
@@ -2727,7 +2749,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Serifsiz"
+      ]
     },
     {
       "term": "Satırlama",
@@ -2767,7 +2792,10 @@
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Satır döşemesi"
+      ]
     },
     {
       "term": "Serif",
@@ -2910,7 +2938,10 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Zemin"
+      ]
     },
     {
       "term": "Taç",
@@ -3628,7 +3659,10 @@
       "hasMultipleSenses": false,
       "hasExamples": true,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "searchAliases": [
+        "Yazı ailesi"
+      ]
     },
     {
       "term": "Yüz",

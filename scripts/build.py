@@ -25,6 +25,24 @@ SITE_BASE_PATH = urllib.parse.urlparse(CANONICAL_BASE).path.rstrip("/")
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
 LICENSE_DEED_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.tr"
 
+TERM_SLUG_REDIRECTS = {
+    "zemin-taban-hatti": "taban-hatti-zemin",
+}
+
+# Explicit equivalents already given in the dictionary text.
+SEARCH_ALIASES = {
+    "bag": ["Ligatür"],
+    "buyuk-harf": ["Majüskül"],
+    "cati": ["Büyük harf hattı"],
+    "diyakritik": ["Aksan işareti", "Ayırıcı im"],
+    "inis-hatti": ["Sakal çizgisi"],
+    "kucuk-harf": ["Minüskül"],
+    "sans-serif": ["Serifsiz"],
+    "satirlama": ["Satır döşemesi"],
+    "taban-hatti-zemin": ["Zemin"],
+    "yaziyuzu": ["Yazı ailesi"],
+}
+
 TURKISH_ALPHABET_BASE = [
     "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ",
     "J", "K", "L", "M", "N", "O", "Ö", "P", "R", "S", "Ş",
@@ -525,6 +543,8 @@ def parse_term_block(block: str) -> dict[str, Any]:
         "hasFootnotes": len(footnotes) > 0,
         "related": [],
     }
+    if slug in SEARCH_ALIASES:
+        entry["searchAliases"] = SEARCH_ALIASES[slug]
     link_footnotes_in_entry(entry)
     return entry
 
@@ -799,6 +819,7 @@ def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
             "exampleCount": sum(1 for t in terms if t["hasExamples"]),
             "alphabet": alphabet,
             "letterCounts": letter_counts,
+            "slugRedirects": TERM_SLUG_REDIRECTS,
         },
         "terms": terms,
     }
@@ -944,7 +965,7 @@ def render_term_page_html(
     if has_top_english:
         english_block = (
             f'\n          <p class="term-article-english"><strong>İng.</strong> '
-            f'<em>{html.escape(entry["englishRaw"], quote=False)}</em></p>'
+            f'<em lang="en">{html.escape(entry["englishRaw"], quote=False)}</em></p>'
         )
 
     figures_html = ""
@@ -989,7 +1010,7 @@ def render_term_page_html(
                 if sense["englishRaw"]:
                     body_parts.append(
                         f'                <p class="term-sense-english"><strong>İng.</strong> '
-                        f'<em>{html.escape(sense["englishRaw"], quote=False)}</em></p>'
+                        f'<em lang="en">{html.escape(sense["englishRaw"], quote=False)}</em></p>'
                     )
                 body_parts.append("              </div>")
             body_parts.append("            </li>")
@@ -1016,7 +1037,7 @@ def render_term_page_html(
 
     if entry.get("footnotes"):
         body_parts.append('          <section class="term-footnotes" aria-labelledby="term-footnotes-heading">')
-        body_parts.append('            <p id="term-footnotes-heading" class="term-box-label">Dipnotlar</p>')
+        body_parts.append('            <h2 id="term-footnotes-heading" class="term-box-label">Dipnotlar</h2>')
         body_parts.append('            <ol class="term-footnotes-list">')
         for fn in entry["footnotes"]:
             safe_id = fn["safeId"]
@@ -1031,8 +1052,8 @@ def render_term_page_html(
         body_parts.append("          </section>")
 
     if entry["related"]:
-        body_parts.append('          <section class="term-related-section" aria-label="İlgili terimler">')
-        body_parts.append('            <p class="term-box-label">İlgili terimler</p>')
+        body_parts.append('          <section class="term-related-section" aria-labelledby="term-related-heading">')
+        body_parts.append('            <h2 id="term-related-heading" class="term-box-label">İlgili terimler</h2>')
         body_parts.append('            <div class="term-related-chips">')
         for rel in entry["related"]:
             body_parts.append(
@@ -1200,11 +1221,6 @@ def render_term_page_html(
 </body>
 </html>
 """
-
-
-TERM_SLUG_REDIRECTS: dict[str, str] = {
-    "zemin-taban-hatti": "taban-hatti-zemin",
-}
 
 
 def render_term_redirect_html(target_entry: dict[str, Any]) -> str:

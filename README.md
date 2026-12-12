@@ -18,8 +18,8 @@ Sözlüğün tüm içeriği [sozluk.md](sozluk.md) dosyasında tutulur. [Bülten
 
 ## Özellikler
 
-* **Türkçe Uyumlu Anlık Arama:** Terim adı, açıklama ve İngilizce karşılıklar içinde `I/ı/İ/i` ayrımlarını ve şapkalı karakterleri (`â`, `î`, `û`) doğru değerlendirerek anlık arama yapar (`/` kısayolu ile hızlı odaklanma).
-* **Alfabetik Gezinme ve Yerel Sıralama:** Türk alfabesine göre düzenlenmiş harf çubuğu ve `Intl.Collator('tr-TR')` tabanlı `A → Z`, `Z → A` ve `İngilizce A → Z` sıralama seçenekleri sunar.
+* **Türkçe Uyumlu Anlık Arama:** Türkçe karakterleri ve ASCII yazımları terim adlarında, İngilizce karşılıklarda ve açıklamalarda arar. `Ctrl+K` veya `Cmd+K` arama alanına odaklanır.
+* **Alfabetik Gezinme ve Sıralama:** Türk alfabesine göre düzenlenmiş harf çubuğu ile `Otomatik`, `A → Z`, `Z → A` ve `İngilizce A → Z` seçenekleri sunar. Otomatik sıralama, arama sırasında en ilgili sonuçları öne alır.
 * **Kart ve Liste Görünümleri:** Terimleri taramaya uygun **Kart** veya kompakt **Liste** görünümünde listeler; seçilen görünüm ve açık/koyu tema tercihi tarayıcıda hatırlanır.
 * **Ayrı Terim Sayfaları ve Görseller:** Her terim kendi kalıcı sayfasında (`terim/<slug>/`) açılır; diyagram içeren maddelerde görselleri, tıklanabilir `bkz.` bağlantılarını, önceki/sonraki terim geçişini ve açılır-kapanır **APA 7 Alıntısı** kartını içerir.
 * **Saf Statik Mimari:** Harici JavaScript framework’ü veya çalışma zamanı bağımlılığı olmadan çalışır. [scripts/build.py](scripts/build.py) betiği, [sozluk.md](sozluk.md) dosyasını `data/sozluk.json` ve statik `terim/<slug>/index.html` sayfalarına dönüştürür.

@@ -7,6 +7,9 @@
 
   var trCollator = new Intl.Collator('tr-TR', { sensitivity: 'base', numeric: true });
   var enCollator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  var mobileToolbar = window.matchMedia('(max-width: 1100px)');
+  var textSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('tr') : null;
+  var asciiVariants = { c: 'cç', g: 'gğ', i: 'iı', o: 'oö', s: 'sş', u: 'uü' };
 
   var state = {
     meta: null,
@@ -14,12 +17,13 @@
     bySlug: new Map(),
     query: '',
     letter: null,
-    sort: 'az',
+    sort: 'auto',
     view: 'list',
-    filteredTerms: [],
     illustratedTerms: [],
     spotlightSlug: null,
   };
+  var searchQuery = null;
+  var renderedResults = { layout: '', query: '' };
 
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
@@ -39,7 +43,6 @@
     discoverExcerpt: document.getElementById('discover-excerpt'),
     discoverCta: document.getElementById('discover-cta'),
     toolbarWrapper: document.getElementById('toolbar-wrapper'),
-    searchWrap: document.querySelector('.toolbar-search'),
     searchInput: document.getElementById('search-input'),
     searchClear: document.getElementById('search-clear'),
     sortSelect: document.getElementById('sort-select'),
@@ -57,6 +60,7 @@
 
   function normalizeTr(str) {
     return (str || '')
+      .normalize('NFC')
       .toLocaleLowerCase('tr-TR')
       .replace(/\u0307/g, '')
       .replace(/â/g, 'a')
@@ -65,7 +69,13 @@
   }
 
   function normalizeEn(str) {
-    return (str || '').toLocaleLowerCase('en-US');
+    return (str || '').normalize('NFC').toLocaleLowerCase('en-US').replace(/\u0307/g, '');
+  }
+
+  function foldAscii(text) {
+    return text.replace(/[çğıöşü]/g, function (letter) {
+      return 'cgiosu'.charAt('çğıöşü'.indexOf(letter));
+    });
   }
 
   function escapeHtml(str) {
@@ -127,21 +137,22 @@
   }
 
   function extractLegacySlug() {
-    var searchParams = new URLSearchParams(window.location.search);
-    var querySlug = searchParams.get('terim');
-    if (querySlug && state.bySlug.has(querySlug)) {
-      return querySlug;
+    function resolveSlug(slug) {
+      if (state.bySlug.has(slug)) return slug;
+      var redirects = state.meta.slugRedirects || {};
+      var target = redirects[slug];
+      return state.bySlug.has(target) ? target : null;
     }
+
+    var searchParams = new URLSearchParams(window.location.search);
+    var querySlug = resolveSlug(searchParams.get('terim'));
+    if (querySlug) return querySlug;
 
     var hash = window.location.hash || '';
     if (!hash || hash === '#') return null;
     try {
-      if (hash.indexOf('#terim=') === 0) {
-        var slug = decodeURIComponent(hash.slice('#terim='.length));
-        return state.bySlug.has(slug) ? slug : null;
-      }
-      var raw = decodeURIComponent(hash.slice(1));
-      return state.bySlug.has(raw) ? raw : null;
+      var start = hash.indexOf('#terim=') === 0 ? '#terim='.length : 1;
+      return resolveSlug(decodeURIComponent(hash.slice(start)));
     } catch (e) {
       return null;
     }
@@ -203,12 +214,11 @@
         state.query = saved.query;
         els.searchInput.value = saved.query;
         els.searchClear.hidden = false;
-        els.searchWrap.classList.add('has-query');
       }
       if (typeof saved.letter === 'string' && saved.letter) {
         state.letter = saved.letter;
       }
-      if (saved.sort === 'az' || saved.sort === 'za' || saved.sort === 'en-az') {
+      if (Array.from(els.sortSelect.options).some(function (option) { return option.value === saved.sort; })) {
         state.sort = saved.sort;
         els.sortSelect.value = saved.sort;
       }
@@ -277,7 +287,7 @@
   /* Prepare searchable index */
   function indexTerms(terms) {
     return terms.map(function (entry) {
-      var parts = [entry.term, entry.summaryText];
+      var parts = [entry.summaryText];
       entry.paragraphs.forEach(function (p) {
         parts.push(p.text);
       });
@@ -297,11 +307,19 @@
         parts.push(fn.text);
       });
 
+      var title = normalizeTr(entry.term);
+      var aliases = (entry.searchAliases || []).map(normalizeTr);
+      var english = entry.englishList.map(normalizeEn);
+      var body = normalizeTr(parts.join(' '));
+
       return Object.assign({}, entry, {
-        _termTr: normalizeTr(entry.term),
-        _bodyTr: normalizeTr(parts.join(' ')),
-        _englishEn: normalizeEn(entry.englishRaw + ' ' + entry.englishList.join(' ')),
-        _englishTr: normalizeTr(entry.englishRaw),
+        _search: { title: title, aliases: aliases, english: english, body: body },
+        _ascii: {
+          title: foldAscii(title),
+          aliases: aliases.map(foldAscii),
+          english: english.map(foldAscii),
+          body: foldAscii(body),
+        },
       });
     });
   }
@@ -379,44 +397,110 @@
   }
 
   /* Filtering & Sorting */
-  function computeFilteredTerms() {
-    var rawQuery = state.query.trim();
-    var tokensTr = rawQuery ? normalizeTr(rawQuery).split(/\s+/).filter(Boolean) : [];
-    var tokensEn = rawQuery ? normalizeEn(rawQuery).split(/\s+/).filter(Boolean) : [];
-
-    var filtered = state.terms.filter(function (entry) {
-      if (state.letter && entry.letter !== state.letter) return false;
-
-      if (tokensTr.length > 0) {
-        for (var i = 0; i < tokensTr.length; i += 1) {
-          var tTr = tokensTr[i];
-          var tEn = tokensEn[i];
-          var hit =
-            entry._termTr.indexOf(tTr) !== -1 ||
-            entry._bodyTr.indexOf(tTr) !== -1 ||
-            entry._englishEn.indexOf(tEn) !== -1 ||
-            entry._englishTr.indexOf(tTr) !== -1;
-          if (!hit) return false;
-        }
-      }
-      return true;
+  function prepareQuery(text) {
+    var tokens = text.split(' ').filter(Boolean).map(function (token) {
+      var tr = normalizeTr(token);
+      return {
+        tr: tr,
+        en: normalizeEn(token),
+        // Keep the two Turkish I letters distinct when the query token is a single I.
+        folded: /^[\x00-\x7f]+$/.test(token) && !/^[Ii]$/.test(token) ? foldAscii(tr) : '',
+      };
+    }).filter(function (token) {
+      return token.tr || token.en;
     });
 
-    filtered.sort(function (a, b) {
-      if (state.sort === 'za') {
-        return trCollator.compare(b.term, a.term);
-      }
-      if (state.sort === 'en-az') {
-        return enCollator.compare(a.englishRaw, b.englishRaw) || trCollator.compare(a.term, b.term);
-      }
-      return trCollator.compare(a.term, b.term);
-    });
+    function highlightSource(language) {
+      return tokens.slice().sort(function (a, b) {
+        return b[language].length - a[language].length;
+      }).map(function (token) {
+        var normalized = token[language];
+        if (!token.folded) return escapeRegExp(normalized);
+        return Array.from(token.folded, function (letter) {
+          return asciiVariants[letter] ? '[' + asciiVariants[letter] + ']' : escapeRegExp(letter);
+        }).join('');
+      }).filter(Boolean).join('|');
+    }
 
-    state.filteredTerms = filtered;
+    var trSource = highlightSource('tr');
+    var enSource = highlightSource('en');
+    var trPattern = trSource ? new RegExp(trSource, 'gu') : null;
+    var enPattern = trPattern;
+    if (enSource !== trSource) enPattern = enSource ? new RegExp(enSource, 'gu') : null;
+    return {
+      text: text,
+      tr: tokens.map(function (token) { return token.tr; }).join(' '),
+      en: tokens.map(function (token) { return token.en; }).join(' '),
+      folded: tokens.every(function (token) { return token.folded; })
+        ? tokens.map(function (token) { return token.folded; }).join(' ')
+        : '',
+      tokens: tokens,
+      trPattern: trPattern,
+      enPattern: enPattern,
+    };
   }
 
-  function updateStatusBar() {
-    var count = state.filteredTerms.length;
+  function rankPhrase(index, tr, en) {
+    if (tr && index.title === tr) return 5;
+    if (en && index.english.includes(en)) return 4;
+    if (tr && index.aliases.includes(tr)) return 3;
+    if ((tr && index.title.startsWith(tr)) ||
+        (en && index.english.some(function (field) { return field.startsWith(en); }))) return 2;
+    return 0;
+  }
+
+  function matchesToken(index, tr, en) {
+    return Boolean(
+      (tr && (index.title.includes(tr) || index.body.includes(tr) ||
+        index.aliases.some(function (field) { return field.includes(tr); }))) ||
+      (en && index.english.some(function (field) { return field.includes(en); }))
+    );
+  }
+
+  function searchRank(entry, query) {
+    if (!query.tokens.length) return 1;
+
+    var strictRank = rankPhrase(entry._search, query.tr, query.en);
+    var foldedRank = rankPhrase(entry._ascii, query.folded, query.folded);
+    // Within each match category, prefer the spelling with its Turkish letters intact.
+    if (strictRank || foldedRank) {
+      return Math.max(strictRank ? 2 * strictRank + 1 : 0, 2 * foldedRank);
+    }
+
+    var allStrict = query.tokens.every(function (token) {
+      return matchesToken(entry._search, token.tr, token.en);
+    });
+    if (allStrict) return 3;
+
+    var allMatch = query.tokens.every(function (token) {
+      return matchesToken(entry._search, token.tr, token.en) ||
+        (token.folded && matchesToken(entry._ascii, token.folded, token.folded));
+    });
+    return allMatch ? 2 : 0;
+  }
+
+  function computeFilteredTerms(query) {
+    var ranked = [];
+    state.terms.forEach(function (entry) {
+      if (state.letter && entry.letter !== state.letter) return;
+      var rank = searchRank(entry, query);
+      if (rank) ranked.push({ entry: entry, rank: rank });
+    });
+
+    ranked.sort(function (a, b) {
+      if (state.sort === 'za') return trCollator.compare(b.entry.term, a.entry.term);
+      if (state.sort === 'en-az') {
+        return enCollator.compare(a.entry.englishRaw, b.entry.englishRaw) ||
+          trCollator.compare(a.entry.term, b.entry.term);
+      }
+      if (state.sort === 'auto' && a.rank !== b.rank) return b.rank - a.rank;
+      return trCollator.compare(a.entry.term, b.entry.term);
+    });
+
+    return ranked.map(function (item) { return item.entry; });
+  }
+
+  function updateStatusBar(count) {
     var hasActiveControl = Boolean(state.query.trim() || state.letter);
     els.resetFiltersBtn.hidden = !hasActiveControl;
 
@@ -428,77 +512,60 @@
       parts.push(escapeHtml(state.letter) + ' harfi');
     }
 
-    if (parts.length === 0) {
-      els.resultsStatus.innerHTML = 'TOPLAM <strong>' + count + '</strong> TERİM LİSTELENİYOR';
-    } else {
-      els.resultsStatus.innerHTML =
-        parts.join(' · ').toLocaleUpperCase('tr-TR') + ' İÇİN <strong>' + count + '</strong> TERİM LİSTELENİYOR';
-    }
+    var label = parts.length ? parts.join(' · ').toLocaleUpperCase('tr-TR') + ' İÇİN' : 'TOPLAM';
+    var status = label + ' <strong>' + count + '</strong> TERİM LİSTELENİYOR';
+    if (els.resultsStatus.innerHTML !== status) els.resultsStatus.innerHTML = status;
   }
 
   function escapeRegExp(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
-  function tokenToTrRegexPattern(token) {
-    var normalized = normalizeTr(token);
-    var pattern = '';
-    for (var i = 0; i < normalized.length; i += 1) {
-      var ch = normalized.charAt(i);
-      if (ch === 'a') {
-        pattern += '[aAâÂ]';
-      } else if (ch === 'i') {
-        pattern += '[iİîÎ]';
-      } else if (ch === 'ı') {
-        pattern += '[ıI]';
-      } else if (ch === 'u') {
-        pattern += '[uUûÛ]';
-      } else {
-        var upper = ch.toLocaleUpperCase('tr-TR');
-        if (upper !== ch) {
-          pattern += '[' + escapeRegExp(ch) + escapeRegExp(upper) + ']';
-        } else {
-          pattern += escapeRegExp(ch);
+  /* Match normalized text while escaping and marking the original characters. */
+  function highlightPlainText(text, query, isEnglish) {
+    var pattern = isEnglish ? query.enPattern : query.trPattern;
+    if (!pattern) return escapeHtml(text);
+
+    var normalize = isEnglish ? normalizeEn : normalizeTr;
+    var normalized = normalize(text);
+    var matches = Array.from(normalized.matchAll(pattern));
+    if (!matches.length) return escapeHtml(text);
+
+    var offsets = null;
+    if (normalized.length !== text.length || text !== text.normalize('NFC')) {
+      offsets = [];
+      var segments = textSegmenter ? textSegmenter.segment(text) : text.matchAll(/\P{M}\p{M}*|\p{M}+/gu);
+      for (var segment of segments) {
+        var original = segment.segment || segment[0];
+        var end = segment.index + original.length;
+        var length = normalize(original).length;
+        for (var i = 0; i < length; i += 1) {
+          offsets.push({ start: segment.index, end: end });
         }
       }
+      if (offsets.length !== normalized.length) return escapeHtml(text);
     }
-    return pattern;
-  }
 
-  /* Highlight matched tokens safely on plain text */
-  function highlightPlainText(text, query, isEnglish) {
-    var clean = query.trim();
-    if (!clean) return escapeHtml(text);
-
-    var tokens = clean.split(/\s+/).filter(Boolean);
-    if (tokens.length === 0) return escapeHtml(text);
-
-    tokens.sort(function (a, b) {
-      return b.length - a.length;
+    var ranges = [];
+    matches.forEach(function (match) {
+      var start = offsets ? offsets[match.index].start : match.index;
+      var matchEnd = match.index + match[0].length;
+      var end = offsets ? offsets[matchEnd - 1].end : matchEnd;
+      var last = ranges[ranges.length - 1];
+      if (last && start < last.end) {
+        last.end = Math.max(last.end, end);
+      } else {
+        ranges.push({ start: start, end: end });
+      }
     });
-
-    var patterns = tokens
-      .map(function (t) {
-        return isEnglish ? escapeRegExp(t) : tokenToTrRegexPattern(t);
-      })
-      .filter(Boolean);
-    if (patterns.length === 0) return escapeHtml(text);
-
-    var regex = new RegExp('(' + patterns.join('|') + ')', isEnglish ? 'gi' : 'g');
     var result = '';
     var lastIndex = 0;
-    var match;
-
-    while ((match = regex.exec(text)) !== null) {
-      if (match.index > lastIndex) {
-        result += escapeHtml(text.slice(lastIndex, match.index));
-      }
-      result += '<mark class="search-hit">' + escapeHtml(match[0]) + '</mark>';
-      lastIndex = regex.lastIndex;
-      if (match.index === regex.lastIndex) regex.lastIndex += 1;
-    }
-    result += escapeHtml(text.slice(lastIndex));
-    return result;
+    ranges.forEach(function (range) {
+      result += escapeHtml(text.slice(lastIndex, range.start)) +
+        '<mark class="search-hit">' + escapeHtml(text.slice(range.start, range.end)) + '</mark>';
+      lastIndex = range.end;
+    });
+    return result + escapeHtml(text.slice(lastIndex));
   }
 
   function createCardElement(entry, query) {
@@ -524,7 +591,7 @@
       '      </svg>' +
       '    </button>' +
       '  </div>' +
-      '  <p class="term-english-line">' + engHtml + '</p>' +
+      '  <p class="term-english-line" lang="en">' + engHtml + '</p>' +
       '  <p class="term-card-excerpt">' + excerptHtml + '</p>' +
       '</div>' +
       '<div class="term-card-footer">' +
@@ -549,7 +616,7 @@
       '  <h3 class="term-list-title">' +
       '    <a class="term-list-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
       '  </h3>' +
-      '  <p class="term-list-english">' + engHtml + '</p>' +
+      '  <p class="term-list-english" lang="en">' + engHtml + '</p>' +
       '</div>' +
       '<p class="term-list-excerpt">' + excerptHtml + '</p>' +
       '<div class="term-list-meta">' +
@@ -560,19 +627,28 @@
   }
 
   function renderTerms() {
-    computeFilteredTerms();
-    updateStatusBar();
+    var text = state.query.trim().normalize('NFC').replace(/\s+/g, ' ');
+    if (!searchQuery || searchQuery.text !== text) searchQuery = prepareQuery(text);
 
-    var items = state.filteredTerms;
-    els.dictionaryRoot.innerHTML = '';
+    var items = computeFilteredTerms(searchQuery);
+    updateStatusBar(items.length);
+    els.emptyState.hidden = items.length !== 0;
 
-    if (items.length === 0) {
-      els.emptyState.hidden = false;
+    var shouldGroupByLetter = state.sort !== 'en-az' && !text;
+    var layout = JSON.stringify([state.view, shouldGroupByLetter, items.map(function (entry) {
+      return entry.slug;
+    })]);
+    if (renderedResults.layout === layout) {
+      if (renderedResults.query !== text) {
+        refreshHighlights(items, searchQuery);
+        renderedResults.query = text;
+      }
       return;
     }
-    els.emptyState.hidden = true;
+    renderedResults = { layout: layout, query: text };
+    els.dictionaryRoot.innerHTML = '';
+    if (!items.length) return;
 
-    var shouldGroupByLetter = state.sort !== 'en-az' && !state.query.trim();
     var frag = document.createDocumentFragment();
 
     if (shouldGroupByLetter) {
@@ -605,8 +681,8 @@
         group.items.forEach(function (entry) {
           container.appendChild(
             state.view === 'card'
-              ? createCardElement(entry, state.query)
-              : createListRowElement(entry, state.query)
+              ? createCardElement(entry, searchQuery)
+              : createListRowElement(entry, searchQuery)
           );
         });
 
@@ -614,14 +690,19 @@
         frag.appendChild(section);
       });
     } else {
+      var heading = document.createElement('h2');
+      heading.className = 'sr-only';
+      heading.textContent = 'Sözlük terimleri';
+      frag.appendChild(heading);
+
       var flatContainer = document.createElement('div');
       flatContainer.className = state.view === 'card' ? 'dictionary-grid' : 'dictionary-list';
 
       items.forEach(function (entry) {
         flatContainer.appendChild(
           state.view === 'card'
-            ? createCardElement(entry, state.query)
-            : createListRowElement(entry, state.query)
+            ? createCardElement(entry, searchQuery)
+            : createListRowElement(entry, searchQuery)
         );
       });
 
@@ -629,6 +710,20 @@
     }
 
     els.dictionaryRoot.appendChild(frag);
+  }
+
+  function refreshHighlights(items, query) {
+    els.dictionaryRoot.querySelectorAll('article').forEach(function (article, index) {
+      var entry = items[index];
+      var fields = [
+        [article.querySelector('h3 a'), highlightPlainText(entry.term, query)],
+        [article.querySelector('[lang="en"]'), highlightPlainText(entry.englishRaw, query, true)],
+        [article.querySelector('.term-list-excerpt, .term-card-excerpt'), highlightPlainText(entry.summaryText, query)],
+      ];
+      fields.forEach(function (field) {
+        if (field[0].innerHTML !== field[1]) field[0].innerHTML = field[1];
+      });
+    });
   }
 
   /* Discover Term Panel */
@@ -666,11 +761,12 @@
     announce(chosen.term + ' terimi keşif alanında gösteriliyor.');
   }
 
-  function closeDiscoverPanel() {
+  function closeDiscoverPanel(restoreFocus) {
     if (!els.discoverPanel || els.discoverPanel.hidden) return;
     els.discoverPanel.hidden = true;
     if (els.discoverBtn) {
       els.discoverBtn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) els.discoverBtn.focus();
     }
   }
 
@@ -680,13 +776,13 @@
     state.letter = null;
     els.searchInput.value = '';
     els.searchClear.hidden = true;
-    els.searchWrap.classList.remove('has-query');
 
     clearNavState();
     clearUrlQueryParams();
     closeDiscoverPanel();
     syncAlphabetBarSelection();
     renderTerms();
+    els.searchInput.focus();
   }
 
   /* Event bindings */
@@ -701,7 +797,6 @@
       state.query = els.searchInput.value;
       var hasQuery = state.query.length > 0;
       els.searchClear.hidden = !hasQuery;
-      els.searchWrap.classList.toggle('has-query', hasQuery);
       if (hasQuery) {
         closeDiscoverPanel();
       }
@@ -709,12 +804,11 @@
     });
 
     els.searchInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && els.searchInput.value) {
+      if (e.key === 'Escape' && els.searchInput.value && els.discoverPanel.hidden) {
         e.preventDefault();
         els.searchInput.value = '';
         state.query = '';
         els.searchClear.hidden = true;
-        els.searchWrap.classList.remove('has-query');
         renderTerms();
       }
     });
@@ -723,7 +817,6 @@
       els.searchInput.value = '';
       state.query = '';
       els.searchClear.hidden = true;
-      els.searchWrap.classList.remove('has-query');
       els.searchInput.focus();
       renderTerms();
     });
@@ -787,11 +880,14 @@
       }
     });
 
-    // Global keyboard shortcut '/' to focus search
     document.addEventListener('keydown', function (e) {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      var activeTag = document.activeElement ? document.activeElement.tagName : '';
-      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.key === 'Escape' && !els.discoverPanel.hidden) {
+        e.preventDefault();
+        closeDiscoverPanel(true);
+        return;
+      }
+      if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
       e.preventDefault();
       els.searchInput.focus();
       els.searchInput.select();
@@ -802,7 +898,7 @@
       'scroll',
       function () {
         var y = window.scrollY || window.pageYOffset;
-        if (els.toolbarWrapper) {
+        if (els.toolbarWrapper && !mobileToolbar.matches) {
           var rect = els.toolbarWrapper.getBoundingClientRect();
           els.toolbarWrapper.classList.toggle('is-stuck', rect.top <= 1 && y > 120);
         }
@@ -812,6 +908,9 @@
       },
       { passive: true }
     );
+    mobileToolbar.addEventListener('change', function (event) {
+      if (event.matches && els.toolbarWrapper) els.toolbarWrapper.classList.remove('is-stuck');
+    });
 
     els.backToTopBtn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -831,8 +930,7 @@
 
     if (els.discoverClose) {
       els.discoverClose.addEventListener('click', function () {
-        closeDiscoverPanel();
-        if (els.discoverBtn) els.discoverBtn.focus();
+        closeDiscoverPanel(true);
       });
     }
 
