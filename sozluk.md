@@ -136,7 +136,9 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 ### Çift Katlı Yapı
 ![Küçük a ve g harflerinin çift katlı biçimleri yan yana gösterilir.](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
 
-Küçük harf a ve g harflerinde görülen, iki odaya sahip biçim.
+Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı. Çift katlı a harfinde alt kâsenin üzerinde açık bir oda oluşturan üst kavisli bölüm yer alır; çift katlı g harfinde ise üst kâse, boyun aracılığıyla taban hattının altındaki ilmiğe bağlanır.
+
+> ☞ Tarihî olarak serifli roman yazıyüzlerine dayanan bu yapı, hümanist ve grotesk serifsizlerde de yaygın biçimde kullanılır. Çift katlı g harfindeki alt ilmik çoğunlukla kapalı, bazı tasarımlarda ise açık olabilir. Bu nedenle çift katlılık, iki kapalı odaya sahip olmaktan çok dikeyde iki ayrı yapısal katın bulunmasıyla tanımlanır. Aynı yazıyüzünde a ve g harflerinin birlikte çift katlı olması zorunlu değildir.
 
 > ☞ İlgili terimler: [Tek Katlı Yapı](../tek-katli-yapi/), [Boyun](../boyun/), [İlmik](../ilmik/).
 
@@ -579,7 +581,9 @@ Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğin
 ### Tek Katlı Yapı
 ![Küçük a ve g harflerinin tek katlı biçimleri yan yana gösterilir.](assets/gorseller/ttt-sozluk-tek-katli-yapi.png)
 
-Küçük harf a ve g harflerinde görülen, tek kapalı odaya sahip biçim.
+Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı. Tek katlı a, üstte ikinci bir kavisli bölüm olmaksızın tek bir kâse ile gövdeden; tek katlı g ise üstteki kâse ile taban hattının altına uzanan bir iniş çizgisinden oluşur.
+
+> ☞ El yazısına ve okuma öğreniminde kullanılan temel harf biçimlerine daha yakın olan bu yapı; geometrik serifsizlerde, gerçek eğik (italik) stillerde ve pek çok neo-grotesk yazıyüzünde (özellikle g harfinde) yaygındır. Aynı yazıyüzünde a ve g harflerinin ikisinin de tek katlı olması gerekmez, bir tasarımda çift katlı a ile tek katlı g bir arada bulunabilir.
 
 > ☞ İlgili terimler: [Çift Katlı Yapı](../cift-katli-yapi/).
 
