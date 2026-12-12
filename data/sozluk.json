@@ -6,7 +6,7 @@
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
     "imageCount": 47,
-    "noteCount": 45,
+    "noteCount": 46,
     "multiSenseCount": 9,
     "exampleCount": 2,
     "alphabet": [
@@ -1868,7 +1868,7 @@
       "term": "İlmik",
       "slug": "ilmik",
       "letter": "İ",
-      "summaryText": "Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.",
+      "summaryText": "Çift katlı yapıdaki küçük g harfinin taban hattının altında yer alan, boyun aracılığıyla üst kâseye bağlanan ve çoğunlukla kapalı (bazı tasarımlarda açık) bir odayı çevreleyen alt kavisli bölümü.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-ilmik.png",
@@ -1883,31 +1883,36 @@
       "senses": [
         {
           "number": 1,
-          "html": "<a class=\"inline-term-link\" href=\"../cift-katli-yapi/\">Çift katlı</a> g harfinin alt kısmında, <a class=\"inline-term-link\" href=\"../boyun/\">boynunun</a> devamında yer alan, kapalı ya da açık odalı kısım.",
-          "text": "Çift katlı g harfinin alt kısmında, boynunun devamında yer alan, kapalı ya da açık odalı kısım.",
+          "html": "<a class=\"inline-term-link\" href=\"../cift-katli-yapi/\">Çift katlı yapıdaki</a> küçük g harfinin taban hattının altında yer alan, <a class=\"inline-term-link\" href=\"../boyun/\">boyun</a> aracılığıyla üst kâseye bağlanan ve çoğunlukla kapalı (bazı tasarımlarda açık) bir odayı çevreleyen alt kavisli bölümü.",
+          "text": "Çift katlı yapıdaki küçük g harfinin taban hattının altında yer alan, boyun aracılığıyla üst kâseye bağlanan ve çoğunlukla kapalı (bazı tasarımlarda açık) bir odayı çevreleyen alt kavisli bölümü.",
           "examples": [],
           "english": [],
           "englishRaw": ""
         },
         {
           "number": 2,
-          "html": "El yazısı formundaki p, b, l ve benzeri harflerin iniş veya çıkışlarında bulunan, kapalı ya da açık odalı kısım.",
-          "text": "El yazısı formundaki p, b, l ve benzeri harflerin iniş veya çıkışlarında bulunan, kapalı ya da açık odalı kısım.",
+          "html": "Özellikle el yazısı ve kaligrafi temelli yazıtiplerinde, harflerin iniş (g, j, y) veya çıkış (b, f, h, k, l) bölümlerinde çizginin kendi üzerine dönerek oluşturduğu halka.",
+          "text": "Özellikle el yazısı ve kaligrafi temelli yazıtiplerinde, harflerin iniş (g, j, y) veya çıkış (b, f, h, k, l) bölümlerinde çizginin kendi üzerine dönerek oluşturduğu halka.",
           "examples": [],
           "english": [],
           "englishRaw": ""
         }
       ],
       "examples": [],
-      "notes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Bir odayı çevreleyen kavisli çizgiler genel olarak kâse (<em>bowl</em>) adıyla anılsa da tipografi literatüründe çift katlı küçük g harfinin alt bölümü bu kurala istisna oluşturarak ilmik (<em>loop</em>) olarak adlandırılır.",
+          "text": "Bir odayı çevreleyen kavisli çizgiler genel olarak kâse (bowl) adıyla anılsa da tipografi literatüründe çift katlı küçük g harfinin alt bölümü bu kurala istisna oluşturarak ilmik (loop) olarak adlandırılır."
+        }
+      ],
       "footnotes": [],
-      "englishRaw": "loop, lobe",
+      "englishRaw": "loop",
       "englishList": [
-        "loop",
-        "lobe"
+        "loop"
       ],
       "hasImages": true,
-      "hasNote": false,
+      "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
@@ -2294,8 +2299,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kısa-büyük harfler, okurun dikkatini metnin belirli bir bölümüne çekmek, metne dekoratif ve estetik bir görünüm kazandırmak amacıyla kullanılan, büyük harften daha kısa, genellikle küçük harften biraz daha uzun tasarlanmış büyük harflerdir. Türkçe-İngilizce sözlüklerde <em>small caps</em> terimi için genellikle “küçük-büyük harfler” ifadesi kullanılsa da <em>small</em> sözcüğünün doğrudan küçük anlamına gelmemesi ve pratikte yapılan işlemin gliflerin küçük harf boyuna çekilmesi, yani kısaltılması olması nedeniyle <strong>kısa-büyük harfler</strong> ifadesi tercih edilmiştir.",
-          "text": "Kısa-büyük harfler, okurun dikkatini metnin belirli bir bölümüne çekmek, metne dekoratif ve estetik bir görünüm kazandırmak amacıyla kullanılan, büyük harften daha kısa, genellikle küçük harften biraz daha uzun tasarlanmış büyük harflerdir. Türkçe-İngilizce sözlüklerde small caps terimi için genellikle “küçük-büyük harfler” ifadesi kullanılsa da small sözcüğünün doğrudan küçük anlamına gelmemesi ve pratikte yapılan işlemin gliflerin küçük harf boyuna çekilmesi, yani kısaltılması olması nedeniyle kısa-büyük harfler ifadesi tercih edilmiştir."
+          "html": "Kısa-büyük harfler; gövde metninin görsel akışını ve dokusunu bozmadan kısaltmaları (TDK, NATO gibi), paragraf girişlerini, alt başlıkları veya vurgu gerektiren bölümleri dizmek için kullanılan, x-yüksekliği düzeyinde ya da ondan biraz daha uzun tasarlanan büyük harflerdir. Gerçek kısa-büyük harfler, standart büyük harflerin yazılımla küçültülmesiyle elde edilmez; çizgi kalınlıkları, genişlik oranları ve aralıkları çevredeki küçük harflerin dokusuna uyum sağlayacak biçimde ayrı glifler olarak tasarlanır. Yazılımla ölçeklenen sahte biçimler ise çevrelerindeki küçük harflere göre fazla ince ve dar görünür. Türkçede \"küçük-büyük harf\" karşılığı da kullanılsa da küçük harf terimiyle anlam karışıklığını önlemek ve harflerin büyük harf yapısını koruyup boyca kısa olduğunu vurgulamak amacıyla kısa-büyük harfler ifadesi tercih edilmiştir.",
+          "text": "Kısa-büyük harfler; gövde metninin görsel akışını ve dokusunu bozmadan kısaltmaları (TDK, NATO gibi), paragraf girişlerini, alt başlıkları veya vurgu gerektiren bölümleri dizmek için kullanılan, x-yüksekliği düzeyinde ya da ondan biraz daha uzun tasarlanan büyük harflerdir. Gerçek kısa-büyük harfler, standart büyük harflerin yazılımla küçültülmesiyle elde edilmez; çizgi kalınlıkları, genişlik oranları ve aralıkları çevredeki küçük harflerin dokusuna uyum sağlayacak biçimde ayrı glifler olarak tasarlanır. Yazılımla ölçeklenen sahte biçimler ise çevrelerindeki küçük harflere göre fazla ince ve dar görünür. Türkçede \"küçük-büyük harf\" karşılığı da kullanılsa da küçük harf terimiyle anlam karışıklığını önlemek ve harflerin büyük harf yapısını koruyup boyca kısa olduğunu vurgulamak amacıyla kısa-büyük harfler ifadesi tercih edilmiştir."
         }
       ],
       "footnotes": [],

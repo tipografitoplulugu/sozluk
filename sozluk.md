@@ -314,10 +314,12 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 ### İlmik
 ![Çift katlı g harfinin alt halkası işaretlenir.](assets/gorseller/ttt-sozluk-ilmik.png)
 
-1. [Çift katlı](../cift-katli-yapi/) g harfinin alt kısmında, [boynunun](../boyun/) devamında yer alan, kapalı ya da açık odalı kısım.
-2. El yazısı formundaki p, b, l ve benzeri harflerin iniş veya çıkışlarında bulunan, kapalı ya da açık odalı kısım.
+1. [Çift katlı yapıdaki](../cift-katli-yapi/) küçük g harfinin taban hattının altında yer alan, [boyun](../boyun/) aracılığıyla üst kâseye bağlanan ve çoğunlukla kapalı (bazı tasarımlarda açık) bir odayı çevreleyen alt kavisli bölümü.
+2. Özellikle el yazısı ve kaligrafi temelli yazıtiplerinde, harflerin iniş (g, j, y) veya çıkış (b, f, h, k, l) bölümlerinde çizginin kendi üzerine dönerek oluşturduğu halka.
 
-**İng.** *loop, lobe*
+> ☞ Bir odayı çevreleyen kavisli çizgiler genel olarak kâse (*bowl*) adıyla anılsa da tipografi literatüründe çift katlı küçük g harfinin alt bölümü bu kurala istisna oluşturarak ilmik (*loop*) olarak adlandırılır.
+
+**İng.** *loop*
 
 ### İniş
 ![Küçük j harfinin taban hattının altına inen kavisli bölümü işaretlenir.](assets/gorseller/ttt-sozluk-inis.png)
@@ -387,7 +389,7 @@ Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek am
 ### Kısa-büyük Harfler
 Kısaltılmış büyük harfler.
 
-> ☞ Kısa-büyük harfler, okurun dikkatini metnin belirli bir bölümüne çekmek, metne dekoratif ve estetik bir görünüm kazandırmak amacıyla kullanılan, büyük harften daha kısa, genellikle küçük harften biraz daha uzun tasarlanmış büyük harflerdir. Türkçe-İngilizce sözlüklerde *small caps* terimi için genellikle “küçük-büyük harfler” ifadesi kullanılsa da *small* sözcüğünün doğrudan küçük anlamına gelmemesi ve pratikte yapılan işlemin gliflerin küçük harf boyuna çekilmesi, yani kısaltılması olması nedeniyle **kısa-büyük harfler** ifadesi tercih edilmiştir.
+> ☞ Kısa-büyük harfler; gövde metninin görsel akışını ve dokusunu bozmadan kısaltmaları (TDK, NATO gibi), paragraf girişlerini, alt başlıkları veya vurgu gerektiren bölümleri dizmek için kullanılan, x-yüksekliği düzeyinde ya da ondan biraz daha uzun tasarlanan büyük harflerdir. Gerçek kısa-büyük harfler, standart büyük harflerin yazılımla küçültülmesiyle elde edilmez; çizgi kalınlıkları, genişlik oranları ve aralıkları çevredeki küçük harflerin dokusuna uyum sağlayacak biçimde ayrı glifler olarak tasarlanır. Yazılımla ölçeklenen sahte biçimler ise çevrelerindeki küçük harflere göre fazla ince ve dar görünür. Türkçede "küçük-büyük harf" karşılığı da kullanılsa da küçük harf terimiyle anlam karışıklığını önlemek ve harflerin büyük harf yapısını koruyup boyca kısa olduğunu vurgulamak amacıyla kısa-büyük harfler ifadesi tercih edilmiştir.
 
 **İng.** *small caps*
 
