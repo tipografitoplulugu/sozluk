@@ -131,7 +131,7 @@ select {
 
 /* Layout shell */
 .archive-container {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 2rem 2rem 5rem;
 }
@@ -1047,6 +1047,10 @@ mark.search-hit {
   text-align: center;
 }
 
+.page-term .empty-state {
+  margin-inline: 0;
+}
+
 .empty-state[hidden] {
   display: none;
 }
@@ -1364,7 +1368,7 @@ mark.search-hit {
 /* Dedicated Term Page */
 .term-page-topbar {
   max-width: 780px;
-  margin: 0 auto;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1423,7 +1427,7 @@ mark.search-hit {
 
 .term-article {
   max-width: 780px;
-  margin: 1.75rem auto 0;
+  margin: 1.75rem 0 0;
 }
 
 .term-article-header {
@@ -1523,7 +1527,7 @@ mark.search-hit {
 
 .term-citation-card {
   max-width: 780px;
-  margin: 2.25rem auto 0;
+  margin: 2.25rem 0 0;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
@@ -1601,7 +1605,7 @@ mark.search-hit {
 
 .term-pagination {
   max-width: 780px;
-  margin: 1.5rem auto 0;
+  margin: 1.5rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   display: grid;
@@ -1940,7 +1944,7 @@ mark.search-hit {
   }
 
   .archive-container {
-    padding: 1.25rem 1rem 3.5rem;
+    padding-bottom: 3.5rem;
   }
 
   .site-header {
@@ -2069,6 +2073,11 @@ mark.search-hit {
 }
 
 @media (max-width: 480px) {
+  .archive-container {
+    padding-top: 1.25rem;
+    padding-inline: 1rem;
+  }
+
   .toolbar-sub-bar {
     flex-wrap: wrap;
     gap: 0.35rem 1rem;
