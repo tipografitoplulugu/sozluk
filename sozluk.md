@@ -387,7 +387,7 @@ Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek am
 **İng.** *ink trap*
 
 ### Kısa-büyük Harfler
-Kısaltılmış büyük harfler.
+Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
 > ☞ Kısa-büyük harfler; gövde metninin görsel akışını ve dokusunu bozmadan kısaltmaları (TDK, NATO gibi), paragraf girişlerini, alt başlıkları veya vurgu gerektiren bölümleri dizmek için kullanılan, x-yüksekliği düzeyinde ya da ondan biraz daha uzun tasarlanan büyük harflerdir. Gerçek kısa-büyük harfler, standart büyük harflerin yazılımla küçültülmesiyle elde edilmez; çizgi kalınlıkları, genişlik oranları ve aralıkları çevredeki küçük harflerin dokusuna uyum sağlayacak biçimde ayrı glifler olarak tasarlanır. Yazılımla ölçeklenen sahte biçimler ise çevrelerindeki küçük harflere göre fazla ince ve dar görünür. Türkçede "küçük-büyük harf" karşılığı da kullanılsa da küçük harf terimiyle anlam karışıklığını önlemek ve harflerin büyük harf yapısını koruyup boyca kısa olduğunu vurgulamak amacıyla kısa-büyük harfler ifadesi tercih edilmiştir.
 
