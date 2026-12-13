@@ -4030,6 +4030,13 @@
       "related": [],
       "searchAliases": [
         "font dosyası"
+      ],
+      "readingRecommendations": [
+        {
+          "title": "Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?",
+          "url": "https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9",
+          "source": "Medium"
+        }
       ]
     },
     {
@@ -4070,6 +4077,13 @@
       ],
       "englishSearchAliases": [
         "font family"
+      ],
+      "readingRecommendations": [
+        {
+          "title": "Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?",
+          "url": "https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9",
+          "source": "Medium"
+        }
       ]
     },
     {
@@ -4115,7 +4129,14 @@
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [],
+      "readingRecommendations": [
+        {
+          "title": "Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?",
+          "url": "https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9",
+          "source": "Medium"
+        }
+      ]
     }
   ]
 }

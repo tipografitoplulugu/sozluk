@@ -699,12 +699,18 @@ Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yaz
    * **Örnek:** Open Sans, beş ağırlığa sahip bir yazıyüzüdür.
    * **İng.** *computer font*
 
+**Okuma önerisi:**
+- [Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?](https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9) | Medium
+
 ### Yazıyüzü
 Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya gelmesiyle oluşan yazıtipi takımı. Yazı ailesi.
 
 * **Örnek:** “Thesis yazıyüzü, şimdiye kadar tasarlanmış en geniş yazı ailelerinden biridir.” “Open Sans, eğiklerle birlikte on yazıtipine sahip bir yazıyüzüdür.”
 
 **İng.** *typeface, type family*
+
+**Okuma önerisi:**
+- [Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?](https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9) | Medium
 
 ### Yüz
 1. Taşınabilir yazıda mürekkebi taşıyan, kâğıda temas eden ve baskı için yükseltilmiş en üst yüzey.
@@ -713,6 +719,9 @@ Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya g
 > ☞ Yazıyüzü (typeface) yerine de kullanılır. Yazıyüzlerini kullanım amaçlarına göre ayıran metin yüzü (text face) ve sergi yüzü (display face) gibi terimlerde bu anlamda geçer.
 
 **İng.** *face*
+
+**Okuma önerisi:**
+- [Tipografi Terminolojisinde Kavramsal Netlik: Neden Yazıyüzü?](https://medium.com/tipografi/tipografi-terminolojisinde-kavramsal-netlik-neden-yaz%C4%B1y%C3%BCz%C3%BC-04f9886640e9) | Medium
 
 ---
 
