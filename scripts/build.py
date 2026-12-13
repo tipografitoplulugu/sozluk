@@ -1342,7 +1342,7 @@ def render_term_page_html(
     <main id="terim-icerik" tabindex="-1">
       <div class="term-page-topbar">
         <nav class="term-breadcrumb" aria-label="Konum">
-          <a class="term-back-link" href="../../">← Sözlüğe dön</a>
+          <a class="term-back-link" href="../../">← SÖZLÜĞE DÖN</a>
           <span class="nav-sep" aria-hidden="true">/</span>
           <a class="term-letter-link" href="../../?harf={letter_url}">{letter_escaped}</a>
         </nav>
