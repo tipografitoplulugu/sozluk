@@ -1055,7 +1055,7 @@ mark.search-hit {
 }
 
 .page-term .empty-state {
-  margin-inline: 0;
+  text-align: left;
 }
 
 .empty-state[hidden] {
@@ -1275,6 +1275,13 @@ mark.search-hit {
   margin-left: -0.45rem;
 }
 
+.fn-backrefs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
 .fn-backref {
   white-space: nowrap;
   margin-left: 0.35rem;
@@ -1375,8 +1382,14 @@ mark.search-hit {
 }
 
 /* Dedicated Term Page */
-.term-page-topbar {
+.term-reading-column {
   max-width: 780px;
+  margin-inline: auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.term-page-topbar {
   margin: 0;
   display: flex;
   align-items: center;
@@ -1435,7 +1448,6 @@ mark.search-hit {
 }
 
 .term-article {
-  max-width: 780px;
   margin: 1.75rem 0 0;
 }
 
@@ -1535,7 +1547,6 @@ mark.search-hit {
 }
 
 .term-citation-card {
-  max-width: 780px;
   margin: 2.25rem 0 0;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -1613,7 +1624,6 @@ mark.search-hit {
 }
 
 .term-pagination {
-  max-width: 780px;
   margin: 1.5rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);

@@ -1315,16 +1315,22 @@ def render_term_page_html(
             body_parts.append(f'              <li id="fn-{safe_id}" class="term-footnote-item">')
             body_parts.append(f'                <span class="term-footnote-text">{fn["html"]}</span>')
             ref_ids = fn["refIds"]
+            multiple_refs = len(ref_ids) > 1
+            link_indent = " " * (18 if multiple_refs else 16)
+            if multiple_refs:
+                body_parts.append('                <span class="fn-backrefs">')
             for position, ref_id in enumerate(ref_ids, 1):
                 label = "Metne dön"
                 text = "↩"
-                if len(ref_ids) > 1:
+                if multiple_refs:
                     label = f'Dipnot {fn["number"]} için metindeki {position}. atfa dön'
                     text = f"↩ {position}"
                 body_parts.append(
-                    f'                <a class="fn-backref" href="#{ref_id}" '
+                    f'{link_indent}<a class="fn-backref" href="#{ref_id}" '
                     f'aria-label="{label}" title="{label}">{text}</a>'
                 )
+            if multiple_refs:
+                body_parts.append('                </span>')
             body_parts.append("              </li>")
         body_parts.append("            </ol>")
         body_parts.append("          </section>")
@@ -1415,7 +1421,7 @@ def render_term_page_html(
   <div class="archive-container">
 {render_header_html("../../")}
 
-    <main id="terim-icerik" tabindex="-1">
+    <main id="terim-icerik" class="term-reading-column" tabindex="-1">
       <div class="term-page-topbar">
         <nav class="term-breadcrumb" aria-label="Konum">
           <a class="term-back-link" href="../../">← SÖZLÜĞE DÖN</a>
@@ -1626,7 +1632,7 @@ def render_404_page_html(asset_versions: dict[str, str] | None = None) -> str:
   <div class="archive-container">
 {render_header_html(base + "/")}
 
-    <main id="sozluk-icerik" tabindex="-1">
+    <main id="sozluk-icerik" class="term-reading-column" tabindex="-1">
       <section class="empty-state" aria-labelledby="not-found-title">
         <p class="empty-state-eyebrow">404</p>
         <h1 id="not-found-title" class="empty-state-title">Aradığınız sayfa bulunamadı.</h1>
