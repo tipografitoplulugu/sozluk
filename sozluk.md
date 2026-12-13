@@ -130,7 +130,7 @@ Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarını
 
 ### Çıkış
 ![Küçük d ve h harflerinin ana hattın üstüne uzanan dikey bölümleri işaretlenir.](assets/gorseller/ttt-sozluk-cikis.png)
-*d ve h’nin ana gövdeleri ana hatta ulaşır ve bu hizanın üstünde kalan çizgileri çıkışı oluşturur.*
+*d ve h’nin x-yüksekliğini aşan gövdeleri çıkışı oluşturur.*
 
 Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 
@@ -138,7 +138,7 @@ Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 
 ### Çıkış Hattı
 ![Büyük H ile küçük h yan yana gösterilir ve h’nin ulaştığı çıkış hattı işaretlenir.](assets/gorseller/ttt-sozluk-cikis-hatti.png)
-*h’nin çıkışı bu yazıyüzünde H’nin tepesini geçer ve çıkış hattı büyük harf hattının üzerinde kalır.*
+*çıkış hattı, görselde görüldüğü gibi büyük harf hattının üzerinde olabilir.*
 
 Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.
 

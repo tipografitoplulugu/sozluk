@@ -826,8 +826,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-cikis.png",
           "alt": "Küçük d ve h harflerinin ana hattın üstüne uzanan dikey bölümleri işaretlenir.",
-          "captionHtml": "d ve h’nin ana gövdeleri ana hatta ulaşır ve bu hizanın üstünde kalan çizgileri çıkışı oluşturur.",
-          "captionText": "d ve h’nin ana gövdeleri ana hatta ulaşır ve bu hizanın üstünde kalan çizgileri çıkışı oluşturur.",
+          "captionHtml": "d ve h’nin x-yüksekliğini aşan gövdeleri çıkışı oluşturur.",
+          "captionText": "d ve h’nin x-yüksekliğini aşan gövdeleri çıkışı oluşturur.",
           "width": 1500,
           "height": 750
         }
@@ -862,8 +862,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-cikis-hatti.png",
           "alt": "Büyük H ile küçük h yan yana gösterilir ve h’nin ulaştığı çıkış hattı işaretlenir.",
-          "captionHtml": "h’nin çıkışı bu yazıyüzünde H’nin tepesini geçer ve çıkış hattı büyük harf hattının üzerinde kalır.",
-          "captionText": "h’nin çıkışı bu yazıyüzünde H’nin tepesini geçer ve çıkış hattı büyük harf hattının üzerinde kalır.",
+          "captionHtml": "çıkış hattı, görselde görüldüğü gibi büyük harf hattının üzerinde olabilir.",
+          "captionText": "çıkış hattı, görselde görüldüğü gibi büyük harf hattının üzerinde olabilir.",
           "width": 1500,
           "height": 750
         }
