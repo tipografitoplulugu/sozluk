@@ -6,8 +6,8 @@
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
     "imageCount": 48,
-    "noteCount": 40,
-    "multiSenseCount": 10,
+    "noteCount": 41,
+    "multiSenseCount": 11,
     "exampleCount": 2,
     "alphabet": [
       "A",
@@ -132,8 +132,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-ana-hat.png",
           "alt": "Küçük x harfinin tepesinden geçen yatay ana hat işaretlenir.",
-          "captionHtml": "Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin ana gövdelerini hizalar.",
-          "captionText": "Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin ana gövdelerini hizalar.",
+          "captionHtml": "Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin gövdelerini hizalar.",
+          "captionText": "Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin gövdelerini hizalar.",
           "width": 1500,
           "height": 750
         }
@@ -286,29 +286,48 @@
         {
           "src": "assets/gorseller/ttt-sozluk-ayak.png",
           "alt": "Küçük r harfinin gövdesinin tabanındaki ayak işaretlenir.",
-          "captionHtml": "r’nin ayağı taban hattına oturur ve serif bu bölgenin yanlara taşan uç biçimini oluşturur.",
-          "captionText": "r’nin ayağı taban hattına oturur ve serif bu bölgenin yanlara taşan uç biçimini oluşturur.",
+          "captionHtml": "Ayak, müstakil bir anatomik parçadan çok karakterin taban hattına oturan bölgesini ifade eder.",
+          "captionText": "Ayak, müstakil bir anatomik parçadan çok karakterin taban hattına oturan bölgesini ifade eder.",
           "width": 1500,
           "height": 750
         }
       ],
-      "paragraphs": [
+      "paragraphs": [],
+      "senses": [
         {
+          "number": 1,
           "html": "Karakterin gövdesinin taban hattına oturan alt kısmı.",
-          "text": "Karakterin gövdesinin taban hattına oturan alt kısmı."
+          "text": "Karakterin gövdesinin taban hattına oturan alt kısmı.",
+          "examples": [],
+          "english": [],
+          "englishRaw": ""
+        },
+        {
+          "number": 2,
+          "html": "Metal hurufat parçasının en altında yer alan, aralarındaki olukla birbirinden ayrılan ve gövdenin dizgi yüzeyine düz biçimde oturmasını sağlayan iki taban çıkıntısı.",
+          "text": "Metal hurufat parçasının en altında yer alan, aralarındaki olukla birbirinden ayrılan ve gövdenin dizgi yüzeyine düz biçimde oturmasını sağlayan iki taban çıkıntısı.",
+          "examples": [],
+          "english": [],
+          "englishRaw": ""
         }
       ],
-      "senses": [],
       "examples": [],
-      "notes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Metal hurufat dökümünde kalıptan çıkan artık metal parçası (<em>jet</em>) kırılıp planyalandığında iki ayak arasında bir oluk (<em>groove</em>) oluşur. Bu sayede her hurufat ayakları üzerinde eşit yükseklikte durur. Standart baskı yüksekliği de bu ayakların tabanından karakterin baskı yüzeyine kadar (<em>foot-to-face</em>) ölçülür. Karakter anatomisinde ayak terimi, bazı kaynaklarda dikey gövdelerin taban hattına oturan alt serifleri (<em>foot serifs</em>) ile birlikte anılır. Metal hurufat bağlamında İngilizcede çoğunlukla çoğul biçimiyle (<em>feet</em>) kullanılır.",
+          "text": "Metal hurufat dökümünde kalıptan çıkan artık metal parçası (jet) kırılıp planyalandığında iki ayak arasında bir oluk (groove) oluşur. Bu sayede her hurufat ayakları üzerinde eşit yükseklikte durur. Standart baskı yüksekliği de bu ayakların tabanından karakterin baskı yüzeyine kadar (foot-to-face) ölçülür. Karakter anatomisinde ayak terimi, bazı kaynaklarda dikey gövdelerin taban hattına oturan alt serifleri (foot serifs) ile birlikte anılır. Metal hurufat bağlamında İngilizcede çoğunlukla çoğul biçimiyle (feet) kullanılır."
+        }
+      ],
       "footnotes": [],
-      "englishRaw": "foot",
+      "englishRaw": "foot, feet",
       "englishList": [
-        "foot"
+        "foot",
+        "feet"
       ],
       "hasImages": true,
-      "hasNote": false,
-      "hasMultipleSenses": false,
+      "hasNote": true,
+      "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
       "related": [
@@ -331,8 +350,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-bacak.png",
           "alt": "Küçük k harfinin gövdeden sağa ve aşağı uzanan bacağı işaretlenir.",
-          "captionHtml": "k’nin alt uzantısı bacağı, aynı birleşimden yukarı yönelen çizgisi ise kolu oluşturur.",
-          "captionText": "k’nin alt uzantısı bacağı, aynı birleşimden yukarı yönelen çizgisi ise kolu oluşturur.",
+          "captionHtml": "k'nın gövdesinden aşağı yönelen çizgisi bacak, yukarı yönelen çizgisi ise kolu oluşturur.",
+          "captionText": "k'nın gövdesinden aşağı yönelen çizgisi bacak, yukarı yönelen çizgisi ise kolu oluşturur.",
           "width": 1500,
           "height": 750
         }
@@ -376,8 +395,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-bag.png",
           "alt": "ff birleşiminde standart bağ, st birleşiminde harflerin üstünden geçen seçmeli bağ işaretlenir.",
-          "captionHtml": "ff’deki standart bağ iki f’nin yatay çizgilerini birleştirir ve st’deki seçmeli bağ harflerin üzerinden kavisle geçer.",
-          "captionText": "ff’deki standart bağ iki f’nin yatay çizgilerini birleştirir ve st’deki seçmeli bağ harflerin üzerinden kavisle geçer.",
+          "captionHtml": "standart ve seçmeli bağ örneği.",
+          "captionText": "standart ve seçmeli bağ örneği.",
           "width": 1500,
           "height": 750
         }
@@ -692,8 +711,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-catal.png",
           "alt": "Küçük y harfinin iki eğik çizgisinin birleştiği iç bölge işaretlenir.",
-          "captionHtml": "y’de çatal, iki eğik çizginin dış birleşme noktası değil, aralarında kalan iç açıdır.",
-          "captionText": "y’de çatal, iki eğik çizginin dış birleşme noktası değil, aralarında kalan iç açıdır.",
+          "captionHtml": "çatal, iki çapraz çizginin birleştiği bölge veya birleştiği iç açı olarak bilinir.",
+          "captionText": "çatal, iki çapraz çizginin birleştiği bölge veya birleştiği iç açı olarak bilinir.",
           "width": 1500,
           "height": 750
         }

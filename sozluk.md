@@ -20,7 +20,7 @@ Glif anatomisinde [odanın](../oda/) dışarıya doğru açılmasını sağlayan
 
 ### Ana Hat
 ![Küçük x harfinin tepesinden geçen yatay ana hat işaretlenir.](assets/gorseller/ttt-sozluk-ana-hat.png)
-*Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin ana gövdelerini hizalar.*
+*Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin gövdelerini hizalar.*
 
 Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../taban-hatti-zemin/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
 
@@ -43,15 +43,18 @@ Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlı
 
 ### Ayak
 ![Küçük r harfinin gövdesinin tabanındaki ayak işaretlenir.](assets/gorseller/ttt-sozluk-ayak.png)
-*r’nin ayağı taban hattına oturur ve serif bu bölgenin yanlara taşan uç biçimini oluşturur.*
+*Ayak, müstakil bir anatomik parçadan çok karakterin taban hattına oturan bölgesini ifade eder.*
 
-Karakterin gövdesinin taban hattına oturan alt kısmı.
+1. Karakterin gövdesinin taban hattına oturan alt kısmı.
+2. Metal hurufat parçasının en altında yer alan, aralarındaki olukla birbirinden ayrılan ve gövdenin dizgi yüzeyine düz biçimde oturmasını sağlayan iki taban çıkıntısı.
 
-**İng.** *foot*
+> ☞ Metal hurufat dökümünde kalıptan çıkan artık metal parçası (*jet*) kırılıp planyalandığında iki ayak arasında bir oluk (*groove*) oluşur. Bu sayede her hurufat ayakları üzerinde eşit yükseklikte durur. Standart baskı yüksekliği de bu ayakların tabanından karakterin baskı yüzeyine kadar (*foot-to-face*) ölçülür. Karakter anatomisinde ayak terimi, bazı kaynaklarda dikey gövdelerin taban hattına oturan alt serifleri (*foot serifs*) ile birlikte anılır. Metal hurufat bağlamında İngilizcede çoğunlukla çoğul biçimiyle (*feet*) kullanılır.
+
+**İng.** *foot, feet*
 
 ### Bacak
 ![Küçük k harfinin gövdeden sağa ve aşağı uzanan bacağı işaretlenir.](assets/gorseller/ttt-sozluk-bacak.png)
-*k’nin alt uzantısı bacağı, aynı birleşimden yukarı yönelen çizgisi ise kolu oluşturur.*
+*k'nın gövdesinden aşağı yönelen çizgisi bacak, yukarı yönelen çizgisi ise kolu oluşturur.*
 
 Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.
 
@@ -59,7 +62,7 @@ Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak
 
 ### Bağ
 ![ff birleşiminde standart bağ, st birleşiminde harflerin üstünden geçen seçmeli bağ işaretlenir.](assets/gorseller/ttt-sozluk-bag.png)
-*ff’deki standart bağ iki f’nin yatay çizgilerini birleştirir ve st’deki seçmeli bağ harflerin üzerinden kavisle geçer.*
+*standart ve seçmeli bağ örneği.*
 
 Bazı [karakterlerin](../karakter/) yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir [glif](../glif/) olmuş hâllerine verilen ad. Ligatür.
 
@@ -108,7 +111,7 @@ Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakt
 
 ### Çatal
 ![Küçük y harfinin iki eğik çizgisinin birleştiği iç bölge işaretlenir.](assets/gorseller/ttt-sozluk-catal.png)
-*y’de çatal, iki eğik çizginin dış birleşme noktası değil, aralarında kalan iç açıdır.*
+*çatal, iki çapraz çizginin birleştiği bölge veya birleştiği iç açı olarak bilinir.*
 
 A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.
 
