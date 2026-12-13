@@ -48,14 +48,23 @@
   <!-- JSON-LD:END -->
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem('ttt-sozluk-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.dataset.theme = 'dark';
-          var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', '#121212');
-        }
-      } catch (e) {}
+      var theme = new URLSearchParams(window.location.search).get('theme');
+      if (theme !== 'dark' && theme !== 'light') {
+        try {
+          theme = localStorage.getItem('ttt-theme');
+          if (theme !== 'dark' && theme !== 'light') {
+            theme = localStorage.getItem('ttt-sozluk-theme');
+          }
+        } catch (e) {}
+      }
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (theme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#121212');
+      }
     })();
   </script>
   <link rel="stylesheet" href="./style.css">
@@ -67,53 +76,38 @@
   </div>
 
   <div class="archive-container">
-    <header class="archive-brand-header">
-      <div class="brand-row">
-        <div class="brand-identity">
-          <a href="./" class="brand-logo-link" aria-label="Ana sayfa">
-            <img class="brand-logo" src="./assets/logo.png" width="48" height="48" alt="Türkçe Tipografi Topluluğu logosu">
-          </a>
-          <a href="./" class="brand-name">Türkçe Tipografi Topluluğu</a>
-        </div>
-
-        <nav class="brand-links" aria-label="Topluluk bağlantıları">
-          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="./" class="is-current" aria-current="page">Sözlük</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
-        </nav>
-
-        <div class="header-controls">
-          <button
-            id="theme-toggle"
-            class="theme-toggle-btn"
-            type="button"
-            aria-label="Koyu temaya geç"
-            aria-pressed="false"
-            title="Tema değiştir"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-        </div>
+    <header class="site-header">
+      <div class="site-header__top">
+        <a class="site-header__brand" href="./" aria-label="Türkçe Tipografi Topluluğu, Sözlük ana sayfası">
+          <img class="site-header__logo" src="./assets/logo.png" width="36" height="36" alt="">
+          <span>Türkçe Tipografi Topluluğu</span>
+        </a>
+        <button
+          id="theme-toggle"
+          class="site-header__theme"
+          type="button"
+          aria-label="Koyu temaya geç"
+          aria-pressed="false"
+          title="Tema değiştir"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
       </div>
+      <nav class="site-header__projects" aria-label="Projeler">
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
+        <a class="site-header__project" href="./" aria-current="page">Sözlük</a>
+      </nav>
     </header>
-
-    <hr class="hero-rule">
 
     <section class="sozluk-hero" aria-labelledby="hero-title">
       <div class="sozluk-hero-main">
-        <p class="hero-eyebrow">SÖZLÜK</p>
         <h1 id="hero-title" class="sozluk-h1" aria-label="Tipografi Sözlüğü">Tipogra<span class="lig-fi" lang="en">fi</span> Sözlüğü</h1>
         <p id="hero-lead" class="sozluk-hero-copy">
           Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.
@@ -278,6 +272,7 @@
           <p class="footer-col-title">TOPLULUK</p>
           <ul class="footer-link-list">
             <li><a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Bültene Abone Ol <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/tipografitoplulugu/sozluk" target="_blank" rel="noopener noreferrer">GitHub <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </nav>

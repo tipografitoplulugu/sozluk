@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var THEME_STORAGE_KEY = 'ttt-sozluk-theme';
+  var THEME_STORAGE_KEY = 'ttt-theme';
   var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
 
   var themeToggle = document.getElementById('theme-toggle');
@@ -9,7 +9,7 @@
   var apaCopyLabel = document.getElementById('apa-copy-label');
   var apaCitationEl = document.getElementById('apa-citation-text');
   var liveAnnouncer = document.getElementById('live-announcer');
-  var brandHomeLinks = document.querySelectorAll('.brand-logo-link, .brand-name');
+  var brandHomeLinks = document.querySelectorAll('.site-header__brand');
   var prevLink = document.querySelector('.term-page-prev');
   var nextLink = document.querySelector('.term-page-next');
   var figureFrames = document.querySelectorAll('.term-figure-frame');
@@ -36,6 +36,12 @@
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch (e) {}
+
+    var url = new URL(window.location.href);
+    if (url.searchParams.has('theme')) {
+      url.searchParams.delete('theme');
+      window.history.replaceState(window.history.state, '', url);
+    }
     syncThemeUi();
   }
 

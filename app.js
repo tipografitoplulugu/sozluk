@@ -2,7 +2,7 @@
   'use strict';
 
   var VIEW_STORAGE_KEY = 'ttt-sozluk-view';
-  var THEME_STORAGE_KEY = 'ttt-sozluk-theme';
+  var THEME_STORAGE_KEY = 'ttt-theme';
   var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
 
   var trCollator = new Intl.Collator('tr-TR', { sensitivity: 'base', numeric: true });
@@ -27,7 +27,7 @@
 
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
-    brandHomeLinks: Array.from(document.querySelectorAll('.brand-logo-link, .brand-name')),
+    brandHomeLinks: Array.from(document.querySelectorAll('.site-header__brand')),
     heroLead: document.getElementById('hero-lead'),
     heroStatTerms: document.getElementById('hero-stat-terms'),
     heroUpdatedAt: document.getElementById('hero-updated-at'),
@@ -184,7 +184,10 @@
 
   function clearUrlQueryParams() {
     if (window.location.search && window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      var params = new URLSearchParams(window.location.search);
+      var theme = params.get('theme');
+      var search = theme === 'dark' || theme === 'light' ? '?theme=' + theme : '';
+      window.history.replaceState(null, '', window.location.pathname + search + window.location.hash);
     }
   }
 
@@ -254,6 +257,12 @@
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch (e) {}
+
+    var url = new URL(window.location.href);
+    if (url.searchParams.has('theme')) {
+      url.searchParams.delete('theme');
+      window.history.replaceState(window.history.state, '', url);
+    }
     syncThemeUi();
   }
 

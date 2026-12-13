@@ -902,6 +902,62 @@ def parse_sozluk(md_path: Path) -> tuple[dict[str, Any], dict[str, int]]:
     return payload, stats
 
 
+THEME_INIT_HTML = """  <script>
+    (function () {
+      var theme = new URLSearchParams(window.location.search).get('theme');
+      if (theme !== 'dark' && theme !== 'light') {
+        try {
+          theme = localStorage.getItem('ttt-theme');
+          if (theme !== 'dark' && theme !== 'light') {
+            theme = localStorage.getItem('ttt-sozluk-theme');
+          }
+        } catch (e) {}
+      }
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (theme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#121212');
+      }
+    })();
+  </script>"""
+
+
+def render_header_html(home: str) -> str:
+    """Render the site header for generated content and error pages."""
+    return f"""    <header class="site-header">
+      <div class="site-header__top">
+        <a class="site-header__brand" href="{home}" aria-label="Türkçe Tipografi Topluluğu, Sözlük ana sayfası">
+          <img class="site-header__logo" src="{home}assets/logo.png" width="36" height="36" alt="">
+          <span>Türkçe Tipografi Topluluğu</span>
+        </a>
+        <button
+          id="theme-toggle"
+          class="site-header__theme"
+          type="button"
+          aria-label="Koyu temaya geç"
+          aria-pressed="false"
+          title="Tema değiştir"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="site-header__projects" aria-label="Projeler">
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
+        <a class="site-header__project" href="{home}" aria-current="location">Sözlük</a>
+      </nav>
+    </header>"""
+
+
 def render_footer_html() -> str:
     """Render the shared site footer for generated term and 404 pages."""
     return f"""    <footer class="archive-footer">
@@ -924,6 +980,7 @@ def render_footer_html() -> str:
           <p class="footer-col-title">TOPLULUK</p>
           <ul class="footer-link-list">
             <li><a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Bültene Abone Ol <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/tipografitoplulugu/sozluk" target="_blank" rel="noopener noreferrer">GitHub <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </nav>
@@ -1176,18 +1233,7 @@ def render_term_page_html(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap">
   {term_json_ld_tag}
-  <script>
-    (function () {{
-      try {{
-        var saved = localStorage.getItem('ttt-sozluk-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
-          document.documentElement.dataset.theme = 'dark';
-          var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', '#121212');
-        }}
-      }} catch (e) {{}}
-    }})();
-  </script>
+{THEME_INIT_HTML}
   <link rel="stylesheet" href="../../style.css{style_qs}">
 </head>
 <body class="page-term">
@@ -1196,54 +1242,12 @@ def render_term_page_html(
   </div>
 
   <div class="archive-container">
-    <header class="archive-brand-header">
-      <div class="brand-row">
-        <div class="brand-identity">
-          <a href="../../" class="brand-logo-link" aria-label="Ana sayfa">
-            <img class="brand-logo" src="../../assets/logo.png" width="48" height="48" alt="Türkçe Tipografi Topluluğu logosu">
-          </a>
-          <a href="../../" class="brand-name">Türkçe Tipografi Topluluğu</a>
-        </div>
-
-        <nav class="brand-links" aria-label="Topluluk bağlantıları">
-          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="../../" class="is-current">Sözlük</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
-        </nav>
-
-        <div class="header-controls">
-          <button
-            id="theme-toggle"
-            class="theme-toggle-btn"
-            type="button"
-            aria-label="Koyu temaya geç"
-            aria-pressed="false"
-            title="Tema değiştir"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <hr class="hero-rule">
+{render_header_html("../../")}
 
     <main id="terim-icerik" tabindex="-1">
       <div class="term-page-topbar">
         <nav class="term-breadcrumb" aria-label="Konum">
-          <a class="term-back-link" href="../../">← Tipografi Sözlüğü</a>
+          <a class="term-back-link" href="../../">← Sözlüğe dön</a>
           <span class="nav-sep" aria-hidden="true">/</span>
           <a class="term-letter-link" href="../../?harf={letter_url}">{letter_escaped}</a>
         </nav>
@@ -1439,18 +1443,7 @@ def render_404_page_html(asset_versions: dict[str, str] | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap">
-  <script>
-    (function () {{
-      try {{
-        var saved = localStorage.getItem('ttt-sozluk-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
-          document.documentElement.dataset.theme = 'dark';
-          var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', '#121212');
-        }}
-      }} catch (e) {{}}
-    }})();
-  </script>
+{THEME_INIT_HTML}
   <link rel="stylesheet" href="{base}/style.css{style_qs}">
   <style>a.empty-reset-btn {{ display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }}</style>
 </head>
@@ -1460,49 +1453,7 @@ def render_404_page_html(asset_versions: dict[str, str] | None = None) -> str:
   </div>
 
   <div class="archive-container">
-    <header class="archive-brand-header">
-      <div class="brand-row">
-        <div class="brand-identity">
-          <a href="{base}/" class="brand-logo-link" aria-label="Ana sayfa">
-            <img class="brand-logo" src="{base}/assets/logo.png" width="48" height="48" alt="Türkçe Tipografi Topluluğu logosu">
-          </a>
-          <a href="{base}/" class="brand-name">Türkçe Tipografi Topluluğu</a>
-        </div>
-
-        <nav class="brand-links" aria-label="Topluluk bağlantıları">
-          <a href="https://tipografitoplulugu.github.io/turkish-type-index/">Dizin</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografitoplulugu.github.io/bulten-arsivi/">Bülten Arşivi</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="{base}/">Sözlük</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <a href="https://medium.com/tipografi" target="_blank" rel="noopener noreferrer">Medium</a>
-        </nav>
-
-        <div class="header-controls">
-          <button
-            id="theme-toggle"
-            class="theme-toggle-btn"
-            type="button"
-            aria-label="Koyu temaya geç"
-            aria-pressed="false"
-            title="Tema değiştir"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <hr class="hero-rule">
+{render_header_html(base + "/")}
 
     <main id="sozluk-icerik" tabindex="-1">
       <section class="empty-state" aria-labelledby="not-found-title">
