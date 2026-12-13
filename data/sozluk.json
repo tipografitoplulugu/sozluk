@@ -838,7 +838,7 @@
       "term": "Çift Katlı Yapı",
       "slug": "cift-katli-yapi",
       "letter": "Ç",
-      "summaryText": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı. Çift katlı a harfinde alt kâsenin üzerinde açık bir oda oluşturan üst kavisli bölüm yer alır; çift katlı g harfinde ise üst kâse, boyun aracılığıyla taban hattının altındaki ilmiğe bağlanır.",
+      "summaryText": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-cift-katli-yapi.png",
@@ -851,8 +851,8 @@
       ],
       "paragraphs": [
         {
-          "html": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı. Çift katlı a harfinde alt kâsenin üzerinde açık bir oda oluşturan üst kavisli bölüm yer alır; çift katlı g harfinde ise üst kâse, boyun aracılığıyla taban hattının altındaki ilmiğe bağlanır.",
-          "text": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı. Çift katlı a harfinde alt kâsenin üzerinde açık bir oda oluşturan üst kavisli bölüm yer alır; çift katlı g harfinde ise üst kâse, boyun aracılığıyla taban hattının altındaki ilmiğe bağlanır."
+          "html": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı.",
+          "text": "Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı."
         }
       ],
       "senses": [],
@@ -862,11 +862,6 @@
           "hasPointer": true,
           "html": "Tarihî olarak serifli roman yazıyüzlerine dayanan bu yapı, hümanist ve grotesk serifsizlerde de yaygın biçimde kullanılır. Çift katlı g harfindeki alt ilmik çoğunlukla kapalı, bazı tasarımlarda ise açık olabilir. Bu nedenle çift katlılık, iki kapalı odaya sahip olmaktan çok dikeyde iki ayrı yapısal katın bulunmasıyla tanımlanır. Aynı yazıyüzünde a ve g harflerinin birlikte çift katlı olması zorunlu değildir.",
           "text": "Tarihî olarak serifli roman yazıyüzlerine dayanan bu yapı, hümanist ve grotesk serifsizlerde de yaygın biçimde kullanılır. Çift katlı g harfindeki alt ilmik çoğunlukla kapalı, bazı tasarımlarda ise açık olabilir. Bu nedenle çift katlılık, iki kapalı odaya sahip olmaktan çok dikeyde iki ayrı yapısal katın bulunmasıyla tanımlanır. Aynı yazıyüzünde a ve g harflerinin birlikte çift katlı olması zorunlu değildir."
-        },
-        {
-          "hasPointer": true,
-          "html": "İlgili terimler: <a class=\"inline-term-link\" href=\"../tek-katli-yapi/\">Tek Katlı Yapı</a>, <a class=\"inline-term-link\" href=\"../boyun/\">Boyun</a>, <a class=\"inline-term-link\" href=\"../ilmik/\">İlmik</a>.",
-          "text": "İlgili terimler: Tek Katlı Yapı, Boyun, İlmik."
         }
       ],
       "footnotes": [],
@@ -3377,7 +3372,7 @@
       "term": "Tek Katlı Yapı",
       "slug": "tek-katli-yapi",
       "letter": "T",
-      "summaryText": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı. Tek katlı a, üstte ikinci bir kavisli bölüm olmaksızın tek bir kâse ile gövdeden; tek katlı g ise üstteki kâse ile taban hattının altına uzanan bir iniş çizgisinden oluşur.",
+      "summaryText": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-tek-katli-yapi.png",
@@ -3390,8 +3385,8 @@
       ],
       "paragraphs": [
         {
-          "html": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı. Tek katlı a, üstte ikinci bir kavisli bölüm olmaksızın tek bir kâse ile gövdeden; tek katlı g ise üstteki kâse ile taban hattının altına uzanan bir iniş çizgisinden oluşur.",
-          "text": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı. Tek katlı a, üstte ikinci bir kavisli bölüm olmaksızın tek bir kâse ile gövdeden; tek katlı g ise üstteki kâse ile taban hattının altına uzanan bir iniş çizgisinden oluşur."
+          "html": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı.",
+          "text": "Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı."
         }
       ],
       "senses": [],
@@ -3401,11 +3396,6 @@
           "hasPointer": true,
           "html": "El yazısına ve okuma öğreniminde kullanılan temel harf biçimlerine daha yakın olan bu yapı; geometrik serifsizlerde, gerçek eğik (italik) stillerde ve pek çok neo-grotesk yazıyüzünde (özellikle g harfinde) yaygındır. Aynı yazıyüzünde a ve g harflerinin ikisinin de tek katlı olması gerekmez, bir tasarımda çift katlı a ile tek katlı g bir arada bulunabilir.",
           "text": "El yazısına ve okuma öğreniminde kullanılan temel harf biçimlerine daha yakın olan bu yapı; geometrik serifsizlerde, gerçek eğik (italik) stillerde ve pek çok neo-grotesk yazıyüzünde (özellikle g harfinde) yaygındır. Aynı yazıyüzünde a ve g harflerinin ikisinin de tek katlı olması gerekmez, bir tasarımda çift katlı a ile tek katlı g bir arada bulunabilir."
-        },
-        {
-          "hasPointer": true,
-          "html": "İlgili terimler: <a class=\"inline-term-link\" href=\"../cift-katli-yapi/\">Çift Katlı Yapı</a>.",
-          "text": "İlgili terimler: Çift Katlı Yapı."
         }
       ],
       "footnotes": [],

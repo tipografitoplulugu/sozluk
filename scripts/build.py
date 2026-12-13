@@ -30,6 +30,12 @@ TERM_SLUG_REDIRECTS = {
     "zemin-taban-hatti": "taban-hatti-zemin",
 }
 
+# Links shown in the related section independently of the article text.
+EDITORIAL_RELATED_TERMS = {
+    "cift-katli-yapi": ["tek-katli-yapi", "boyun", "ilmik"],
+    "tek-katli-yapi": ["cift-katli-yapi"],
+}
+
 # Explicit equivalents already given in the dictionary text.
 EDITORIAL_ALIASES = {
     "bag": ["Ligatür"],
@@ -802,6 +808,7 @@ def link_cross_references(terms: list[dict[str, Any]]) -> int:
             n["html"] = _link_html_fragment(n["html"], term_name, self_slug, "note")
             _add_related(_validate_inline_term_links(n["html"], term_name, "note"))
 
+        _add_related([slug_lookup[slug] for slug in EDITORIAL_RELATED_TERMS.get(self_slug, [])])
         entry["related"] = related
 
         for fn in entry["footnotes"]:
