@@ -386,6 +386,9 @@ Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek am
 
 **İng.** *ink trap*
 
+**Okuma önerisi:**
+- [Kırpmalar ve ahbapları](https://medium.com/tipografi/k%C4%B1rpmalar-ve-ahbaplar%C4%B1-ccf799df66d7) | Medium
+
 ### Kısa-büyük Harfler
 Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
