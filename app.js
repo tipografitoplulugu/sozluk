@@ -6,7 +6,6 @@
   var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
 
   var trCollator = new Intl.Collator('tr-TR', { sensitivity: 'base', numeric: true });
-  var enCollator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
   var mobileToolbar = window.matchMedia('(max-width: 1100px)');
   var textSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('tr') : null;
   var asciiVariants = { c: 'cç', g: 'gğ', i: 'iı', o: 'oö', s: 'sş', u: 'uü' };
@@ -17,7 +16,7 @@
     bySlug: new Map(),
     query: '',
     letter: null,
-    sort: 'auto',
+    sort: 'az',
     view: 'list',
     illustratedTerms: [],
     spotlightSlug: null,
@@ -453,34 +452,19 @@
     var en = tokens.map(function (token) { return token.en; }).join(' ');
     return {
       text: text,
-      tr: tr,
-      en: en,
       compactTr: compactPhrase(tr),
       compactEn: compactPhrase(en),
-      folded: tokens.every(function (token) { return token.folded; })
-        ? tokens.map(function (token) { return token.folded; }).join(' ')
-        : '',
       tokens: tokens,
       trPattern: trPattern,
       enPattern: enPattern,
     };
   }
 
-  function rankExactPhrase(index, tr, en) {
-    if (tr && index.title === tr) return 7;
-    if (en && index.english.includes(en)) return 6;
-    if ((tr && index.aliases.includes(tr)) || (en && index.englishAliases.includes(en))) return 5;
-    return 0;
-  }
-
-  function rankPhrase(index, tr, en) {
-    var exactRank = rankExactPhrase(index, tr, en);
-    if (exactRank) return exactRank;
-    if (tr && index.title.startsWith(tr)) return 4;
-    if (en && index.english.some(function (field) { return field.startsWith(en); })) return 3;
-    if ((tr && index.aliases.some(function (field) { return field.startsWith(tr); })) ||
-        (en && index.englishAliases.some(function (field) { return field.startsWith(en); }))) return 2;
-    return 0;
+  function matchesCompactPhrase(index, tr, en) {
+    return Boolean(
+      (tr && (index.title === tr || index.aliases.includes(tr))) ||
+      (en && (index.english.includes(en) || index.englishAliases.includes(en)))
+    );
   }
 
   function matchesToken(index, tr, en) {
@@ -492,48 +476,24 @@
     );
   }
 
-  function searchRank(entry, query) {
-    if (!query.tokens.length) return 1;
-
-    var strictRank = rankPhrase(entry._search, query.tr, query.en);
-    var foldedRank = rankPhrase(entry._ascii, query.folded, query.folded);
-    var compactRank = rankExactPhrase(entry._compact, query.compactTr, query.compactEn);
-    // Within each match category, prefer the spelling with its Turkish letters intact.
-    if (strictRank || foldedRank || compactRank) {
-      return Math.max(strictRank ? 2 * strictRank + 1 : 0, 2 * foldedRank, 2 * compactRank);
-    }
-
-    var allStrict = query.tokens.every(function (token) {
-      return matchesToken(entry._search, token.tr, token.en);
-    });
-    if (allStrict) return 3;
-
-    var allMatch = query.tokens.every(function (token) {
-      return matchesToken(entry._search, token.tr, token.en) ||
-        (token.folded && matchesToken(entry._ascii, token.folded, token.folded));
-    });
-    return allMatch ? 2 : 0;
+  function matchesQuery(entry, query) {
+    return matchesCompactPhrase(entry._compact, query.compactTr, query.compactEn) ||
+      query.tokens.every(function (token) {
+        return matchesToken(entry._search, token.tr, token.en) ||
+          (token.folded && matchesToken(entry._ascii, token.folded, token.folded));
+      });
   }
 
   function computeFilteredTerms(query) {
-    var ranked = [];
-    state.terms.forEach(function (entry) {
-      if (state.letter && entry.letter !== state.letter) return;
-      var rank = searchRank(entry, query);
-      if (rank) ranked.push({ entry: entry, rank: rank });
+    var items = state.terms.filter(function (entry) {
+      return (!state.letter || entry.letter === state.letter) && matchesQuery(entry, query);
     });
 
-    ranked.sort(function (a, b) {
-      if (state.sort === 'za') return trCollator.compare(b.entry.term, a.entry.term);
-      if (state.sort === 'en-az') {
-        return enCollator.compare(a.entry.englishRaw, b.entry.englishRaw) ||
-          trCollator.compare(a.entry.term, b.entry.term);
-      }
-      if (state.sort === 'auto' && a.rank !== b.rank) return b.rank - a.rank;
-      return trCollator.compare(a.entry.term, b.entry.term);
+    return items.sort(function (a, b) {
+      return state.sort === 'za'
+        ? trCollator.compare(b.term, a.term)
+        : trCollator.compare(a.term, b.term);
     });
-
-    return ranked.map(function (item) { return item.entry; });
   }
 
   function updateStatusBar(count) {
@@ -670,7 +630,7 @@
     updateStatusBar(items.length);
     els.emptyState.hidden = items.length !== 0;
 
-    var shouldGroupByLetter = state.sort !== 'en-az' && !text;
+    var shouldGroupByLetter = !text;
     var layout = JSON.stringify([state.view, shouldGroupByLetter, items.map(function (entry) {
       return entry.slug;
     })]);
