@@ -3617,8 +3617,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-taban-hatti.png",
           "alt": "Büyük H ile küçük h harflerinin gövdelerinin oturduğu taban hattı işaretlenir.",
-          "captionHtml": "H ile h farklı yüksekliklere ulaşır ve ortak taban hattı iki harfi alttan hizalar.",
-          "captionText": "H ile h farklı yüksekliklere ulaşır ve ortak taban hattı iki harfi alttan hizalar.",
+          "captionHtml": "taban hattı, karakterlerin aynı hizada görünmelerini sağlar.",
+          "captionText": "taban hattı, karakterlerin aynı hizada görünmelerini sağlar.",
           "width": 1500,
           "height": 750
         }
@@ -3689,8 +3689,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-tac.png",
           "alt": "Küçük ğ harfinin üstündeki, uçları yukarı bakan kavisli işaret vurgulanır.",
-          "captionHtml": "ğ’nin üzerindeki taç, uçları yukarı bakan yuvarlak kavisiyle köşeli aksan işaretlerinden ayrılır.",
-          "captionText": "ğ’nin üzerindeki taç, uçları yukarı bakan yuvarlak kavisiyle köşeli aksan işaretlerinden ayrılır.",
+          "captionHtml": "taç, uçları yukarı bakan yuvarlak kavise sahiptir.",
+          "captionText": "taç, uçları yukarı bakan yuvarlak kavise sahiptir.",
           "width": 1500,
           "height": 750
         }
@@ -3868,8 +3868,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-tepe.png",
           "alt": "Büyük A harfinin iki eğik çizgisinin üstte birleştiği tepe işaretlenir.",
-          "captionHtml": "A’da tepe dıştaki birleşme ucunu, çatal ise aynı iki çizginin arasındaki iç açıyı adlandırır.",
-          "captionText": "A’da tepe dıştaki birleşme ucunu, çatal ise aynı iki çizginin arasındaki iç açıyı adlandırır.",
+          "captionHtml": "A'da tepe örneği",
+          "captionText": "A'da tepe örneği",
           "width": 1500,
           "height": 750
         }
@@ -4063,8 +4063,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-top-terminal.png",
           "alt": "Yan yana duran r ve i harflerinde, üstteki kavisli uzantının yuvarlak ucu işaretlenir.",
-          "captionHtml": "Bu örnekte r’nin kavisli ucu, i’nin noktasına denk gelen yuvarlak bir top terminalle sonlanır.",
-          "captionText": "Bu örnekte r’nin kavisli ucu, i’nin noktasına denk gelen yuvarlak bir top terminalle sonlanır.",
+          "captionHtml": "r’nin ucunda, i’nin noktası gibi dairesel ve yuvarlak bir biçim oluşturan top terminal yer alır.",
+          "captionText": "r’nin ucunda, i’nin noktası gibi dairesel ve yuvarlak bir biçim oluşturan top terminal yer alır.",
           "width": 1500,
           "height": 750
         }
@@ -4108,8 +4108,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-uyumlama.png",
           "alt": "Küçük v ve a harfleri arasındaki ayarlanan mesafe, iki harfin arasında kesikli çizgiyle işaretlenir.",
-          "captionHtml": "v ile a arasındaki −40 değeri, yalnızca bu harf çifti için boşluğun azaltıldığını belirtir.",
-          "captionText": "v ile a arasındaki −40 değeri, yalnızca bu harf çifti için boşluğun azaltıldığını belirtir.",
+          "captionHtml": "uyumlama değeri karakter çiftine ve yazıyüzüne göre değişebilir.",
+          "captionText": "uyumlama değeri karakter çiftine ve yazıyüzüne göre değişebilir.",
           "width": 1500,
           "height": 750
         }
@@ -4216,8 +4216,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-x-yuksekligi.png",
           "alt": "Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.",
-          "captionHtml": "Küçük x’in alt ve üst hizası arasındaki ölçü, harflerin ana gövdelerini ortak bir yüksekliğe bağlar.",
-          "captionText": "Küçük x’in alt ve üst hizası arasındaki ölçü, harflerin ana gövdelerini ortak bir yüksekliğe bağlar.",
+          "captionHtml": "inişi ve çıkışı bulunmayan küçük karakterlerin uzunluğunu belirleyen ölçü, karakterlerin gövdelerini ortak bir yüksekliğe bağlar.",
+          "captionText": "inişi ve çıkışı bulunmayan küçük karakterlerin uzunluğunu belirleyen ölçü, karakterlerin gövdelerini ortak bir yüksekliğe bağlar.",
           "width": 1500,
           "height": 750
         }
@@ -4269,8 +4269,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-yay.png",
           "alt": "Küçük o harfinin üstteki kısa kavsi işaretlenir.",
-          "captionHtml": "o’nun tepesindeki yay, tam bir kâse değil, harfin üst bölümünü oluşturan kısa kavisli parçadır.",
-          "captionText": "o’nun tepesindeki yay, tam bir kâse değil, harfin üst bölümünü oluşturan kısa kavisli parçadır.",
+          "captionHtml": "o'da yay örneği",
+          "captionText": "o'da yay örneği",
           "width": 1500,
           "height": 750
         }
@@ -4441,8 +4441,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Türkçe-İngilizce sözlüklerde <em>type foundry</em> teriminin karşılığı olarak <em>hurufat dökümhanesi</em> veya <em>harf dökümhanesi</em> dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle <strong>yazıevi</strong> terimi tercih edilmiştir.",
-          "text": "Türkçe-İngilizce sözlüklerde type foundry teriminin karşılığı olarak hurufat dökümhanesi veya harf dökümhanesi dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle yazıevi terimi tercih edilmiştir."
+          "html": "İngilizce-Türkçe sözlüklerde “type foundry” genellikle “hurufat dökümhanesi” veya “harf dökümhanesi” olarak yer alır. Bu karşılıklar hurufat dökümüne dayalı tarihî üretim modelini yansıtır. Terim bugün dijital ortamda üretim yapan yapılar için de kullanıldığından, üretim biçimini belirtmeyen bir karşılığa ihtiyaç var. Türkçe Tipografi Topluluğu (TTT) olarak “type” kavramının karşılığında “yazı” kökünü benimsedik ve terimleri tek tek değil, bir sistem olarak ele alıyoruz (yazıyüzü, yazı tasarımcısı, yazı numunesi gibi). Bu sistemin içinde “type foundry” için <a href=\"https://tipografitoplulugu.github.io/sozluk/\" target=\"_blank\" rel=\"noopener noreferrer\">yazıevi</a> terimini öneriyoruz.",
+          "text": "İngilizce-Türkçe sözlüklerde “type foundry” genellikle “hurufat dökümhanesi” veya “harf dökümhanesi” olarak yer alır. Bu karşılıklar hurufat dökümüne dayalı tarihî üretim modelini yansıtır. Terim bugün dijital ortamda üretim yapan yapılar için de kullanıldığından, üretim biçimini belirtmeyen bir karşılığa ihtiyaç var. Türkçe Tipografi Topluluğu (TTT) olarak “type” kavramının karşılığında “yazı” kökünü benimsedik ve terimleri tek tek değil, bir sistem olarak ele alıyoruz (yazıyüzü, yazı tasarımcısı, yazı numunesi gibi). Bu sistemin içinde “type foundry” için yazıevi terimini öneriyoruz."
         }
       ],
       "footnotes": [],

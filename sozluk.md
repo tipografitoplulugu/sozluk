@@ -591,7 +591,7 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 
 ### Taban Hattı (Zemin)
 ![Büyük H ile küçük h harflerinin gövdelerinin oturduğu taban hattı işaretlenir.](assets/gorseller/ttt-sozluk-taban-hatti.png)
-*H ile h farklı yüksekliklere ulaşır ve ortak taban hattı iki harfi alttan hizalar.*
+*taban hattı, karakterlerin aynı hizada görünmelerini sağlar.*
 
 Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.
 
@@ -599,7 +599,7 @@ Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizad
 
 ### Taç
 ![Küçük ğ harfinin üstündeki, uçları yukarı bakan kavisli işaret vurgulanır.](assets/gorseller/ttt-sozluk-tac.png)
-*ğ’nin üzerindeki taç, uçları yukarı bakan yuvarlak kavisiyle köşeli aksan işaretlerinden ayrılır.*
+*taç, uçları yukarı bakan yuvarlak kavise sahiptir.*
 
 Türkçedeki *ğ* ve *Ğ* harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (`˘`) [diyakritik](../diyakritik/) işareti.
 
@@ -628,7 +628,7 @@ Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf ya
 
 ### Tepe
 ![Büyük A harfinin iki eğik çizgisinin üstte birleştiği tepe işaretlenir.](assets/gorseller/ttt-sozluk-tepe.png)
-*A’da tepe dıştaki birleşme ucunu, çatal ise aynı iki çizginin arasındaki iç açıyı adlandırır.*
+*A'da tepe örneği*
 
 Karakterin üst kısmında iki çizginin birleştiği nokta.
 
@@ -658,7 +658,7 @@ Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en
 
 ### Top Terminal
 ![Yan yana duran r ve i harflerinde, üstteki kavisli uzantının yuvarlak ucu işaretlenir.](assets/gorseller/ttt-sozluk-top-terminal.png)
-*Bu örnekte r’nin kavisli ucu, i’nin noktasına denk gelen yuvarlak bir top terminalle sonlanır.*
+*r’nin ucunda, i’nin noktası gibi dairesel ve yuvarlak bir biçim oluşturan top terminal yer alır.*
 
 Dairesel biçimde sonlanan terminal.
 
@@ -666,7 +666,7 @@ Dairesel biçimde sonlanan terminal.
 
 ### Uyumlama
 ![Küçük v ve a harfleri arasındaki ayarlanan mesafe, iki harfin arasında kesikli çizgiyle işaretlenir.](assets/gorseller/ttt-sozluk-uyumlama.png)
-*v ile a arasındaki −40 değeri, yalnızca bu harf çifti için boşluğun azaltıldığını belirtir.*
+*uyumlama değeri karakter çiftine ve yazıyüzüne göre değişebilir.*
 
 Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.
 
@@ -684,7 +684,7 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 ### x-yüksekliği
 ![Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
-*Küçük x’in alt ve üst hizası arasındaki ölçü, harflerin ana gövdelerini ortak bir yüksekliğe bağlar.*
+*inişi ve çıkışı bulunmayan küçük karakterlerin uzunluğunu belirleyen ölçü, karakterlerin gövdelerini ortak bir yüksekliğe bağlar.*
 
 [Taban hattı](../taban-hatti-zemin/) ile [ana hat](../ana-hat/) arasında kalan, küçük harf yüksekliğine eşit mesafe.
 
@@ -692,7 +692,7 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 ### Yay
 ![Küçük o harfinin üstteki kısa kavsi işaretlenir.](assets/gorseller/ttt-sozluk-yay.png)
-*o’nun tepesindeki yay, tam bir kâse değil, harfin üst bölümünü oluşturan kısa kavisli parçadır.*
+*o'da yay örneği*
 
 Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü[^1][^2].
 
@@ -718,7 +718,7 @@ Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu g
 ### Yazıevi
 Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.
 
-> ☞ Türkçe-İngilizce sözlüklerde *type foundry* teriminin karşılığı olarak *hurufat dökümhanesi* veya *harf dökümhanesi* dense de günümüzde yazının döküm yöntemiyle üretilmemesi, zamanın ruhuna uygun bir Türkçeleştirme gerekliliği nedeniyle **yazıevi** terimi tercih edilmiştir.
+> ☞ İngilizce-Türkçe sözlüklerde “type foundry” genellikle “hurufat dökümhanesi” veya “harf dökümhanesi” olarak yer alır. Bu karşılıklar hurufat dökümüne dayalı tarihî üretim modelini yansıtır. Terim bugün dijital ortamda üretim yapan yapılar için de kullanıldığından, üretim biçimini belirtmeyen bir karşılığa ihtiyaç var. Türkçe Tipografi Topluluğu (TTT) olarak “type” kavramının karşılığında “yazı” kökünü benimsedik ve terimleri tek tek değil, bir sistem olarak ele alıyoruz (yazıyüzü, yazı tasarımcısı, yazı numunesi gibi). Bu sistemin içinde “type foundry” için [yazıevi](https://tipografitoplulugu.github.io/sozluk/) terimini öneriyoruz.
 
 **İng.** *type foundry*
 
