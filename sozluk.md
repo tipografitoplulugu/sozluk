@@ -434,6 +434,9 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 [^4]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
 
 ### Koyuluk
+![Roboto Serif’in küçük c harfi, ortak x-yüksekliği ve taban hattı kılavuzlarında solda Grad 0, sağda daha kalın kavisli Grad 100 biçimiyle gösterilir.](assets/gorseller/ttt-sozluk-koyuluk.png)
+*Kavsin içe doğru kalınlaşması, harfin dış genişliğini korurken iç boşluğunu daraltır ve algılanan koyuluğunu artırır.*
+
 1. Karakterlerin toplam [genişliğini](../genislik/) ve satır akışını değiştirmeden, çizgi kalınlığı ve kontrast üzerinde yapılan ince ayarlarla metnin algılanan koyuluğunu (tipografik rengini) düzenleyen yazıtipi özelliği.
 2. Değişken yazıtiplerinde bu ayarı sağlayan özel eksen (`GRAD`).
 

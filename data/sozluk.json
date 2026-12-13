@@ -5,7 +5,7 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 90,
     "lastUpdated": "10 Aralık 2026",
-    "imageCount": 47,
+    "imageCount": 48,
     "noteCount": 40,
     "multiSenseCount": 10,
     "exampleCount": 2,
@@ -2655,7 +2655,16 @@
       "slug": "koyuluk",
       "letter": "K",
       "summaryText": "Karakterlerin toplam genişliğini ve satır akışını değiştirmeden, çizgi kalınlığı ve kontrast üzerinde yapılan ince ayarlarla metnin algılanan koyuluğunu (tipografik rengini) düzenleyen yazıtipi özelliği.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-koyuluk.png",
+          "alt": "Roboto Serif’in küçük c harfi, ortak x-yüksekliği ve taban hattı kılavuzlarında solda Grad 0, sağda daha kalın kavisli Grad 100 biçimiyle gösterilir.",
+          "captionHtml": "Kavsin içe doğru kalınlaşması, harfin dış genişliğini korurken iç boşluğunu daraltır ve algılanan koyuluğunu artırır.",
+          "captionText": "Kavsin içe doğru kalınlaşması, harfin dış genişliğini korurken iç boşluğunu daraltır ve algılanan koyuluğunu artırır.",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [],
       "senses": [
         {
@@ -2688,7 +2697,7 @@
       "englishList": [
         "grade"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
