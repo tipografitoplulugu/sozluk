@@ -388,6 +388,70 @@ def build_term_set_json_ld(payload: dict[str, Any]) -> dict[str, Any]:
     return term_set
 
 
+READING_HEADINGS = {"**Okuma önerisi:**", "**Okuma önerileri:**"}
+READING_ITEM = re.compile(r"-\s+\[([^\]]*)\]\((\S+)\)(?:\s*\|\s*(.+))?")
+
+
+def extract_reading_recommendations(
+    lines: list[str], term: str
+) -> tuple[list[str], list[dict[str, str]]]:
+    """Extract reading metadata before parsing the term's editorial content."""
+    body: list[str] = []
+    recommendations: list[dict[str, str]] = []
+    index = 0
+
+    while index < len(lines):
+        line = lines[index].strip()
+        if line not in READING_HEADINGS:
+            misplaced_heading = re.search(r"\*\*Okuma öneri(?:si|leri)\b", line)
+            orphan_link = re.match(r"^(?:>\s*)*-\s*\[", line)
+            if misplaced_heading or orphan_link:
+                raise ValueError(f"{term}: okuma önerisi başlığı veya bağlantısı blok dışında.")
+            body.append(lines[index])
+            index += 1
+            continue
+
+        body.append("")
+        index += 1
+        count = len(recommendations)
+        while index < len(lines):
+            if not lines[index].strip():
+                while index < len(lines) and not lines[index].strip():
+                    index += 1
+                if index == len(lines) or not lines[index].lstrip().startswith("-"):
+                    break
+
+            line = lines[index].strip()
+            match = READING_ITEM.fullmatch(line)
+            if not match or not match[1].strip():
+                raise ValueError(f"{term}: geçersiz okuma önerisi satırı: {line!r}")
+            title, url, source = match.groups()
+            try:
+                address = urllib.parse.urlsplit(url)
+                # Accessing .port also rejects malformed and out-of-range ports.
+                port = address.port
+            except ValueError as exc:
+                raise ValueError(f"{term}: geçersiz okuma önerisi URL'si: {url!r}") from exc
+            if (
+                not url.startswith("https://")
+                or not address.hostname
+                or port == 0
+                or re.search(r'[\s\\<>"\x00-\x1f\x7f]|%(?![0-9a-fA-F]{2})', url)
+            ):
+                raise ValueError(f"{term}: geçersiz okuma önerisi URL'si: {url!r}")
+
+            recommendation = {"title": title.strip(), "url": url}
+            if source:
+                recommendation["source"] = source.strip()
+            recommendations.append(recommendation)
+            index += 1
+
+        if len(recommendations) == count:
+            raise ValueError(f"{term}: okuma önerisi başlığının altında bağlantı yok.")
+
+    return body, recommendations
+
+
 def parse_term_block(block: str) -> dict[str, Any]:
     """Parse a single ### term block into structured verbatim fields and images."""
     lines = block.splitlines()
@@ -407,7 +471,7 @@ def parse_term_block(block: str) -> dict[str, Any]:
     english_raw_parts: list[str] = []
     english_list: list[str] = []
 
-    body_lines = lines[1:]
+    body_lines, reading_recommendations = extract_reading_recommendations(lines[1:], term)
     idx = 0
     current_sense: dict[str, Any] | None = None
 
@@ -615,6 +679,8 @@ def parse_term_block(block: str) -> dict[str, Any]:
         entry["searchAliases"] = search_aliases
     if slug in ENGLISH_SEARCH_ALIASES:
         entry["englishSearchAliases"] = ENGLISH_SEARCH_ALIASES[slug]
+    if reading_recommendations:
+        entry["readingRecommendations"] = reading_recommendations
     link_footnotes_in_entry(entry)
     return entry
 
@@ -1197,6 +1263,30 @@ def render_term_page_html(
                 f'{html.escape(rel["term"], quote=False)} <span aria-hidden="true">→</span></a>'
             )
         body_parts.append("            </div>")
+        body_parts.append("          </section>")
+
+    reading_recommendations = entry.get("readingRecommendations", [])
+    if reading_recommendations:
+        heading = "Okuma önerisi" if len(reading_recommendations) == 1 else "Okuma önerileri"
+        body_parts.append('          <section class="term-reading-section" aria-labelledby="term-reading-heading">')
+        body_parts.append(f'            <h2 id="term-reading-heading" class="term-box-label">{heading}</h2>')
+        body_parts.append('            <ul class="term-reading-list" role="list">')
+        for recommendation in reading_recommendations:
+            url = recommendation["url"]
+            href = html.escape(url, quote=True)
+            title = html.escape(recommendation["title"], quote=False)
+            attributes = ""
+            suffix = ""
+            if not url.startswith("https://tipografitoplulugu.github.io/"):
+                attributes = ' target="_blank" rel="noopener noreferrer"'
+                suffix = ' <span aria-hidden="true">↗</span><span class="sr-only"> (yeni sekmede açılır)</span>'
+            body_parts.append("              <li>")
+            body_parts.append(f'                <a href="{href}"{attributes}>{title}{suffix}</a>')
+            if recommendation.get("source"):
+                source = html.escape(recommendation["source"], quote=False)
+                body_parts.append(f'                <span class="term-reading-source">{source}</span>')
+            body_parts.append("              </li>")
+        body_parts.append("            </ul>")
         body_parts.append("          </section>")
 
     prev_html = '<div class="term-pagination-spacer" aria-hidden="true"></div>'

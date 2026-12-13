@@ -494,6 +494,9 @@ S harfinde bulunan ana kavisli çizgi.
 
 **İng.** *en dash*
 
+**Okuma önerisi:**
+- [Tipografinin Temelleri: Tireleri Doğru Kullanmak](https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044) | Medium
+
 ### Punto
 Yazı boyutunu, satırlamayı ve küçük tipografik mesafeleri ölçmek için kullanılan temel tipografik ölçü birimi.
 
@@ -614,6 +617,9 @@ Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en
 
 **İng.** *hyphen*
 
+**Okuma önerisi:**
+- [Tipografinin Temelleri: Tireleri Doğru Kullanmak](https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044) | Medium
+
 ### Top Terminal
 ![Yan yana duran r ve i harflerinde, üstteki kavisli uzantının yuvarlak ucu işaretlenir.](assets/gorseller/ttt-sozluk-top-terminal.png)
 
@@ -636,6 +642,9 @@ Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziks
 Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasını veya bir cümleyi/düşünceyi ayırmak, cümle parçaları arasında bir mola vermek için kullanılan, iki orta tire genişliğindeki yatay çizgi.
 
 **İng.** *em dash*
+
+**Okuma önerisi:**
+- [Tipografinin Temelleri: Tireleri Doğru Kullanmak](https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044) | Medium
 
 ### x-yüksekliği
 ![Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
