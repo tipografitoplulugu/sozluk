@@ -761,4 +761,4 @@ Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya g
 
 ---
 
-*Son Güncelleme: 10 Aralık 2026*
+*Son Güncelleme: 13 Aralık 2026*
