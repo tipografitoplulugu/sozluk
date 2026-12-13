@@ -1517,7 +1517,7 @@ mark.search-hit {
 }
 
 .term-figures {
-  margin: 1.65rem 0 0;
+  margin: 1.65rem 0 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -1555,12 +1555,15 @@ mark.search-hit {
 }
 
 .term-figcaption {
-  margin-top: 0.65rem;
-  font-family: var(--font-sans, "Inter", sans-serif);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  max-width: 58ch;
+  margin-top: 0.7rem;
+  margin-inline: auto;
+  font-family: var(--font-mono, "DM Mono", monospace);
+  font-size: 0.78rem;
+  line-height: 1.55;
   color: var(--muted);
-  text-align: left;
+  text-align: center;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
