@@ -279,11 +279,51 @@ def check_term_images(path, page, term, errors):
         errors.append(f"{path}: görsel yolları, boyutları veya alt metinleri sozluk.json ile uyuşmuyor")
 
 
+def check_figure_captions(path, page, term, errors):
+    figures = [node for node in page.root.elements("figure") if node.has_class("term-figure")]
+    captions = list(page.root.elements("figcaption"))
+    if len(figures) != len(term["images"]) or len(captions) != len(term["images"]):
+        errors.append(f"{path}: her diyagram için bir figure ve bir figcaption gerekli")
+        return
+
+    for figure, image in zip(figures, term["images"]):
+        expected = normalize_space(image.get("captionText", ""))
+        figure_captions = [
+            child for child in figure.children
+            if isinstance(child, Element) and child.tag == "figcaption"
+        ]
+        if (
+            not expected or len(figure_captions) != 1
+            or not figure_captions[0].has_class("term-figcaption")
+            or normalize_space(figure_captions[0].text()) != expected
+        ):
+            errors.append(f"{path}: {image['src']} için figcaption eksik veya sozluk.json ile uyuşmuyor")
+
+
+def json_text_values(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (list, dict)):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from json_text_values(item)
+
+
+def contains_caption(values, captions):
+    return any(caption in text for text in map(normalize_space, values) for caption in captions)
+
+
 def check_site(dist):
     dist = dist.resolve()
     errors = []
     data = json.loads((dist / "data/sozluk.json").read_text(encoding="utf-8"))
     terms = {term["slug"]: term for term in data["terms"]}
+    caption_texts = {
+        normalize_space(image.get("captionText", ""))
+        for term in terms.values() for image in term["images"]
+    } - {""}
+    for term in terms.values():
+        if contains_caption([term["summaryText"]], caption_texts):
+            errors.append(f"{term['slug']}: diyagram altyazısı summaryText alanına sızmış")
     if len(terms) != len(data["terms"]) or len(terms) != data["meta"]["termCount"]:
         errors.append("sozluk.json: terim sayısı veya slug benzersizliği")
     redirects = data["meta"].get("slugRedirects", {})
@@ -340,6 +380,11 @@ def check_site(dist):
         except json.JSONDecodeError as error:
             errors.append(f"{path}: geçersiz JSON-LD: {error}")
             continue
+        descriptions = [page.meta.get(key, "") for key in ("description", "og:description", "twitter:description")]
+        if contains_caption(descriptions, caption_texts):
+            errors.append(f"{path}: diyagram altyazısı meta açıklamasına sızmış")
+        if contains_caption(json_text_values(records), caption_texts):
+            errors.append(f"{path}: diyagram altyazısı JSON-LD verisine sızmış")
         if canonical in indexable and (len(records) != 1 or not isinstance(records[0], dict)):
             errors.append(f"{path}: tek bir JSON-LD nesnesi bekleniyor")
             continue
@@ -357,13 +402,13 @@ def check_site(dist):
                 url = page_url(term_path)
                 check_term_ld(path, by_url.get(url, {}), term, url, errors)
             overview = normalize_space(page.root.text())
-            descriptions = normalize_space(" ".join(
-                page.meta.get(key, "") for key in ("description", "og:description", "twitter:description")
-            ))
+            if contains_caption((node.text() for node in page.root.elements("main")), caption_texts):
+                errors.append(f"{path}: diyagram altyazısı ana sayfa içeriğine sızmış")
+            description_text = normalize_space(" ".join(descriptions))
             for term in terms.values():
                 for reading in term.get("readingRecommendations", []):
                     if any(normalize_space(reading[key]) in text
-                           for key in ("title", "url") for text in (overview, descriptions)):
+                           for key in ("title", "url") for text in (overview, description_text)):
                         errors.append(f"{path}: {term['slug']} okuma önerisi ana sayfaya sızmış")
         elif path in term_paths:
             term = term_paths[path]
@@ -373,6 +418,7 @@ def check_site(dist):
             check_readings(path, page, term, records, errors)
             check_apa(path, page, term, canonical, errors)
             check_term_images(path, page, term, errors)
+            check_figure_captions(path, page, term, errors)
 
     for name in ("app.js", "term.js"):
         if not THEME_KEY.search((dist / name).read_text(encoding="utf-8")):

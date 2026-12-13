@@ -9,7 +9,8 @@ Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları o
 ---
 
 ### Açıklık
-![Küçük c harfinin sağında, iki uç arasındaki açıklık işaretlenir.](assets/gorseller/ttt-sozluk-aciklik.png)
+![Küçük c’nin sağında iki ucu arasındaki açıklık, küçük h’nin altında iki dikey çizgisi arasındaki açıklık işaretlenir.](assets/gorseller/ttt-sozluk-aciklik.png)
+*c’nin odası sağa, h’nin odası aşağıya açılır ve açıklığın yönü harf biçimine göre değişir.*
 
 Glif anatomisinde [odanın](../oda/) dışarıya doğru açılmasını sağlayan, kısmi açıklık veya boşluk.
 
@@ -19,6 +20,7 @@ Glif anatomisinde [odanın](../oda/) dışarıya doğru açılmasını sağlayan
 
 ### Ana Hat
 ![Küçük x harfinin tepesinden geçen yatay ana hat işaretlenir.](assets/gorseller/ttt-sozluk-ana-hat.png)
+*Küçük x’in üst kenarı ana hattı belirler ve bu hat küçük harflerin ana gövdelerini hizalar.*
 
 Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../taban-hatti-zemin/) (baseline) paralel uzanan ve hem [çıkışı](../cikis/) olmayan [küçük harflerin](../kucuk-harf/) (a, c, e, m, x vb.) hem de [iniş](../inis/) ve çıkışa sahip küçük harflerin (b, d, h, k, p, q, y) ana gövdelerinin ulaştığı üst sınırı belirleyen hayalî yatay çizgi.
 
@@ -27,7 +29,8 @@ Bir [yazıtipinde](../yazitipi-font/), [taban hattına](../taban-hatti-zemin/) (
 **İng.** *mean line, midline, x-line*
 
 ### Aşma
-![h ile karşılaştırılan o harfinin üst ve alt hizayı aştığı noktalar işaretlenir.](assets/gorseller/ttt-sozluk-asma.png)
+![Küçük h’nin omzunda ve küçük o’nun üst kavsinde ana hattı, o’nun alt kavsinde ise taban hattını aşan bölümler işaretlenir.](assets/gorseller/ttt-sozluk-asma.png)
+*h’nin omzu ile o’nun üst ve alt kavisleri, düz hatlarla aynı boyda algılanmak için ana hattı ve taban hattını hafifçe aşar.*
 
 Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz kesimli karakterlerle (H, I, x, ı gibi) görsel olarak aynı boyutta algılanmaları amacıyla taban hattının altına veya x-yüksekliği ile büyük harf hattının üstüne taşırılan kısım.
 
@@ -40,6 +43,7 @@ Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlı
 
 ### Ayak
 ![Küçük r harfinin gövdesinin tabanındaki ayak işaretlenir.](assets/gorseller/ttt-sozluk-ayak.png)
+*r’nin ayağı taban hattına oturur ve serif bu bölgenin yanlara taşan uç biçimini oluşturur.*
 
 Karakterin gövdesinin taban hattına oturan alt kısmı.
 
@@ -47,6 +51,7 @@ Karakterin gövdesinin taban hattına oturan alt kısmı.
 
 ### Bacak
 ![Küçük k harfinin gövdeden sağa ve aşağı uzanan bacağı işaretlenir.](assets/gorseller/ttt-sozluk-bacak.png)
+*k’nin alt uzantısı bacağı, aynı birleşimden yukarı yönelen çizgisi ise kolu oluşturur.*
 
 Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak aşağı doğru uzanan alt çizgi.
 
@@ -54,6 +59,7 @@ Büyük R, büyük K ve küçük k karakterlerinde bulunan, gövdeden ayrılarak
 
 ### Bağ
 ![ff birleşiminde standart bağ, st birleşiminde harflerin üstünden geçen seçmeli bağ işaretlenir.](assets/gorseller/ttt-sozluk-bag.png)
+*ff’deki standart bağ iki f’nin yatay çizgilerini birleştirir ve st’deki seçmeli bağ harflerin üzerinden kavisle geçer.*
 
 Bazı [karakterlerin](../karakter/) yan yana geldiklerinde, yapıları gereği, birbirleriyle olan rahatsız edici etkileşimini azaltmak ya da görsel zenginlik katmak amacıyla bağlanarak tasarlanmış ve tek bir [glif](../glif/) olmuş hâllerine verilen ad. Ligatür.
 
@@ -63,6 +69,7 @@ Bazı [karakterlerin](../karakter/) yan yana geldiklerinde, yapıları gereği, 
 
 ### Bitiş
 ![Küçük c ve e harflerinin alt çizgilerindeki kıvrımlı uçlar işaretlenir.](assets/gorseller/ttt-sozluk-bitis.png)
+*c ve e’nin serifsiz alt uçları, çizginin kavisle incelerek sonlandığı bitiş biçimini gösterir.*
 
 Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 
@@ -74,7 +81,8 @@ Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 [^2]: Lupton, E. (2010). *Thinking with type: A critical guide for designers, writers, editors, & students* (2nd rev. and expanded ed.). Princeton Architectural Press.
 
 ### Boyun
-![Çift katlı g harfinin üst ve alt bölümlerini birleştiren boyun işaretlenir.](assets/gorseller/ttt-sozluk-boyun.png)
+![Çift katlı küçük ğ’nin üst kâsesi ile alt ilmiği arasındaki kısa kavis işaretlenir.](assets/gorseller/ttt-sozluk-boyun.png)
+*ğ’nin boynu üst kâse ile alt ilmik arasında süreklilik kurarak harfin iki katını birbirine bağlar.*
 
 [Çift katlı](../cift-katli-yapi/) g harfinde [kâse](../kase/) ile [ilmiği](../ilmik/) birbirine bağlayan, çoğunlukla kıvrımlı kısa çizgi.
 
@@ -92,6 +100,7 @@ Serif içermeyen bir çizginin kavisli ya da incelerek sonlanan ucu.
 
 ### Çalkantı
 ![Küçük e harfinin alt çizgisinden sağa ve yukarı kıvrılan süs uzantısı işaretlenir.](assets/gorseller/ttt-sozluk-calkanti.png)
+*e’nin alt çizgisi olağan bitiş noktasını geçip yukarı kıvrılarak harfe dekoratif bir uzantı kazandırır.*
 
 Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakterin mevcut çizgisinin uzatılmasıyla oluşturulan dekoratif süsleme.
 
@@ -99,6 +108,7 @@ Karakterlere dekoratif bir görünüm kazandırmak amacıyla eklenen veya karakt
 
 ### Çatal
 ![Küçük y harfinin iki eğik çizgisinin birleştiği iç bölge işaretlenir.](assets/gorseller/ttt-sozluk-catal.png)
+*y’de çatal, iki eğik çizginin dış birleşme noktası değil, aralarında kalan iç açıdır.*
 
 A, K, V, W, Y gibi karakterlerde iki çizginin birleştiği yerin iç açısı veya bu birleşimin oluşturduğu yer.
 
@@ -117,6 +127,7 @@ Büyük harflerin (H, E, T gibi üst kısmı düz olanların) üst kenarlarını
 
 ### Çıkış
 ![Küçük d ve h harflerinin ana hattın üstüne uzanan dikey bölümleri işaretlenir.](assets/gorseller/ttt-sozluk-cikis.png)
+*d ve h’nin ana gövdeleri ana hatta ulaşır ve bu hizanın üstünde kalan çizgileri çıkışı oluşturur.*
 
 Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 
@@ -124,6 +135,7 @@ Karakterin x-yüksekliğinden yukarıya doğru uzanan kısmına verilen ad.
 
 ### Çıkış Hattı
 ![Büyük H ile küçük h yan yana gösterilir ve h’nin ulaştığı çıkış hattı işaretlenir.](assets/gorseller/ttt-sozluk-cikis-hatti.png)
+*h’nin çıkışı bu yazıyüzünde H’nin tepesini geçer ve çıkış hattı büyük harf hattının üzerinde kalır.*
 
 Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ulaştığı en yüksek noktayı belirleyen hayalî yatay çizgi.
 
@@ -133,6 +145,7 @@ Bir yazıtipinde b, d, f, h, k ve l gibi çıkışa sahip küçük harflerin ula
 
 ### Çift Katlı Yapı
 ![Küçük a ve g harflerinin çift katlı biçimleri yan yana gösterilir.](assets/gorseller/ttt-sozluk-cift-katli-yapi.png)
+*a’nın üst kavsiyle g’nin alt ilmiği, çift katlı yapının iki farklı yolla kurulabildiğini gösterir.*
 
 Küçük a ve g harflerinde dikey doğrultuda üst üste iki yapısal bölümden oluşan harf yapısı.
 
@@ -147,6 +160,7 @@ Bir karakterin biçimini oluşturan çizgisel ögelerden her biri.
 
 ### Damla Terminal
 ![Küçük c harfinin üstteki damla biçimli ucu işaretlenir.](assets/gorseller/ttt-sozluk-damla-terminal.png)
+*c’nin üst ucunda terminalin daralan bağlantısı, damla biçimini dairesel top terminalden ayırır.*
 
 Tam daire yerine bir su damlasını andıran biçimde sonlanan terminal.
 
@@ -159,6 +173,7 @@ Tek bir dosya üzerinden ağırlık, genişlik, eğim ve optik boyut gibi eksenl
 
 ### Diken
 ![Küçük b harfinin gövdesiyle kavisinin alt birleşimindeki çıkıntı işaretlenir.](assets/gorseller/ttt-sozluk-diken.png)
+*b’nin dikeni, gövdeyle kavsin birleştiği alt eklemde harfin dış sınırını küçük bir çıkıntıyla değiştirir.*
 
 Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çizginin düz bir gövdeyle birleştiği noktada bulunan küçük çıkıntı.
 
@@ -166,6 +181,7 @@ Karakterin ana çizgisinden dışarı doğru uzanan, çoğunlukla eğri bir çiz
 
 ### Dip
 ![v biçiminin iki eğik çizgisinin altta birleştiği dip işaretlenir.](assets/gorseller/ttt-sozluk-dip.png)
+*v’de dip iki çizginin birleştiği alt ucu, çatal ise birleşimin iç açısını adlandırır.*
 
 Karakterin alt kısmında iki çizginin birleştiği nokta.
 
@@ -175,6 +191,7 @@ Karakterin alt kısmında iki çizginin birleştiği nokta.
 
 ### Dirsek
 ![Küçük n ile l harflerinin tabanında dirsekli ve dirseksiz geçişler işaretlenir.](assets/gorseller/ttt-sozluk-dirsek.png)
+*n’de serif gövdeye dirseğin kavsiyle yumuşak bağlanırken l’de aynı geçiş keskin bir köşeyle gerçekleşir.*
 
 Serif ile gövde arasındaki bağlantıyı sağlayan, genellikle kavisli veya üçgen/kama şeklinde ara biçim.
 
@@ -206,6 +223,7 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 
 ### Eklem
 ![Büyük P harfinin kavisli çizgisinin dikey gövdeye alttan bağlandığı yer işaretlenir.](assets/gorseller/ttt-sozluk-eklem.png)
+*P’de eklem kavsin gövdeye bağlandığı yeri, kâse ise odayı çevreleyen kavisli çizgiyi adlandırır.*
 
 Çizginin gövdeye bağlandığı yer.
 
@@ -213,6 +231,7 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 
 ### Eksen
 ![Küçük o harfinin içinden geçen eksen kesikli çizgiyle işaretlenir.](assets/gorseller/ttt-sozluk-eksen.png)
+*o’da eğik kesikli eksen ile dikey referans çizgisi arasındaki açı, stres açısıdır.*
 
 1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya **stres açısı** denir. (bkz. [stres](../stres/))
 2. Değişken yazıtipinde ağırlık, genişlik, eğim veya optik boyut gibi bir tasarım özelliğinin belirli bir alt ve üst değer arasında değiştirilebildiği parametre.
@@ -228,6 +247,7 @@ Küçük harflerle uyumlu olacak şekilde farklı yüksekliklerde tasarlanan; ba
 
 ### Gaga
 ![Büyük S ve T harflerinin üstündeki kama biçimli uçlar işaretlenir.](assets/gorseller/ttt-sozluk-gaga.png)
+*S ve T’de çizginin sonundaki kama biçimli çıkıntı, harfin üst ucuna sivri bir bitiş kazandırır.*
 
 Karakterlerin uçlarında bulunan üçgen ya da kama biçimli çıkıntı.
 
@@ -254,6 +274,7 @@ Bir [karakteri](../karakter/) veya karakter grubunu temsil eden görsel öge.
 
 ### Gövde
 ![Küçük h harfinin solundaki dikey gövde işaretlenir.](assets/gorseller/ttt-sozluk-govde.png)
+*h’nin sol gövdesi omzu taşır ve ana hattın üzerinde harfin çıkışı olarak devam eder.*
 
 Bir karakterin yapısını taşıyan dikey çizgi.
 
@@ -270,6 +291,7 @@ Bir karakterin yapısını taşıyan dikey çizgi.
 
 ### Göz
 ![Küçük e harfinin üst bölümündeki kapalı iç boşluk işaretlenir.](assets/gorseller/ttt-sozluk-goz.png)
+*Küçük e’nin yatay çizgisi gözün alt sınırını kapatarak onu alttaki açık odadan ayırır.*
 
 Küçük e harfinin içinde bulunan kapalı [oda](../oda/).
 
@@ -295,6 +317,7 @@ Geleneksel veya dijital araçlarla harf çizme eylemi, bu eylemle oluşturulmuş
 
 ### İncelme
 ![Küçük u harfinin alt kavsinin sağ gövdeye yaklaşırken inceldiği bölüm işaretlenir.](assets/gorseller/ttt-sozluk-incelme.png)
+*u’nun alt kavsi sağ gövdeye doğru daralarak iki bölüm arasında kademeli bir kalınlık geçişi oluşturur.*
 
 Bir çizginin sonuna doğru giderek inceldiği kısım.
 
@@ -307,6 +330,7 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 
 ### İlmik
 ![Çift katlı g harfinin alt halkası işaretlenir.](assets/gorseller/ttt-sozluk-ilmik.png)
+*g’nin üst odasını kâse çevreler ve taban hattının altındaki ikinci oda ilmiğin içinde kalır.*
 
 1. [Çift katlı yapıdaki](../cift-katli-yapi/) küçük g harfinin taban hattının altında yer alan, [boyun](../boyun/) aracılığıyla üst kâseye bağlanan ve çoğunlukla kapalı (bazı tasarımlarda açık) bir odayı çevreleyen alt kavisli bölümü.
 2. Özellikle el yazısı ve kaligrafi temelli yazıtiplerinde, harflerin iniş (g, j, y) veya çıkış (b, f, h, k, l) bölümlerinde çizginin kendi üzerine dönerek oluşturduğu halka.
@@ -317,6 +341,7 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 
 ### İniş
 ![Küçük j harfinin taban hattının altına inen kavisli bölümü işaretlenir.](assets/gorseller/ttt-sozluk-inis.png)
+*j’nin çizgisi taban hattını geçtiği noktada iniş başlar ve çizgi hattın altında kıvrılarak sonlanır.*
 
 Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen ad.
 
@@ -324,6 +349,7 @@ Karakterin taban hattından (zeminden) aşağı doğru uzanan kısmına verilen 
 
 ### İniş Hattı
 ![Büyük P ile küçük p yan yana gösterilir ve p’nin ulaştığı alt hiza işaretlenir.](assets/gorseller/ttt-sozluk-inis-hatti.png)
+*P’nin gövdesi taban hattına otururken p’nin taban hattının altına uzanan gövdesi iniş hattına kadar iner.*
 
 Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin [taban hattının](../taban-hatti-zemin/) altına inerek ulaştığı en alt noktayı belirleyen hayalî yatay çizgi.
 
@@ -333,6 +359,7 @@ Bir yazıtipinde g, j, p, q ve y gibi inişe sahip küçük harflerin [taban hat
 
 ### Kanca
 ![Küçük f harfinin üstte sağa kıvrılan ucu işaretlenir.](assets/gorseller/ttt-sozluk-kanca.png)
+*f’nin düz gövdesi üstte sağa dönerek kancayı oluşturur ve kavis serbest bir terminalle sonlanır.*
 
 Gövdenin düz kısmının bittiği yerden başlayıp terminale kadar giden, bir ucu serbest kavisli kısım.
 
@@ -357,6 +384,7 @@ Bir yazıtipinin içerdiği veya desteklediği harf, rakam, noktalama işareti v
 
 ### Kâse
 ![Küçük a harfinin alt boşluğunu çevreleyen kavisli çizgi işaretlenir.](assets/gorseller/ttt-sozluk-kase.png)
+*a’nın alt bölümündeki kâse, çizgisiyle çevrelediği negatif alanın, yani odanın biçimini belirler.*
 
 d, b, o, g, D ve B gibi karakterlerde bulunan, [odayı](../oda/) çevreleyen kısım.
 
@@ -364,13 +392,15 @@ d, b, o, g, D ve B gibi karakterlerde bulunan, [odayı](../oda/) çevreleyen kı
 
 ### Kemer
 ![Küçük m harfinin dikey çizgileri arasında yükselen üst kavisler işaretlenir.](assets/gorseller/ttt-sozluk-kemer.png)
+*m’deki iki kemer komşu gövdeleri birbirine bağlar ve ortadaki gövde her iki kavsi taşır.*
 
 İki gövdeyi birbirine bağlayan, gövdelerin düz kısmı bittiği yerden başlayan kavisli kısım.
 
 **İng.** *arc*
 
 ### Kırpma
-![Küçük h ve g harflerinin birleşim noktalarındaki oyuklar daire içine alınır.](assets/gorseller/ttt-sozluk-kirpma.png)
+![Küçük h’nin gövdesiyle omzunun birleşimindeki oyuk ve küçük q’nun kâsesiyle gövdesinin birleştiği iki oyuk daire içine alınır.](assets/gorseller/ttt-sozluk-kirpma.png)
+*Eklem çevresindeki küçük oyuklar, mürekkep yayıldığında dar boşlukların kapanmasına karşı pay bırakır.*
 
 Kesişme yerlerinde oluşabilecek mürekkep dağılmalarını en aza indirmek amacıyla karakterlerin formlarına yerleştirilen negatif alan.
 
@@ -390,6 +420,7 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
 ### Kol
 ![Büyük F harfinin yatay kolları ve büyük K harfinin yukarı eğimli kolu işaretlenir.](assets/gorseller/ttt-sozluk-kol.png)
+*F’nin yatay uzantıları ve K’nin yukarı eğimli çizgisi, kolun gövdeye farklı açılarla bağlanabildiğini gösterir.*
 
 Çoğunlukla bir karakterin gövde çizgisinden bağımsız, yatay veya çapraz olarak gövdenin bir ya da iki tarafına doğru çıkan çizgiye verilen ad.
 
@@ -421,6 +452,7 @@ A, H, R, e ve f karakterlerinde bulunan yatay veya eğimli çizgi.
 
 ### Kulak
 ![Çift katlı g harfinin üst sağından çıkan küçük uzantı işaretlenir.](assets/gorseller/ttt-sozluk-kulak.png)
+*Çift katlı g’nin üst sağındaki kulak, üst kâseden dışarı uzanan ayırt edici küçük bir çıkıntıdır.*
 
 Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzanan küçük çizgi.
 
@@ -428,6 +460,7 @@ Genellikle küçük g veya r harfinde görülen, gövdeden dışarı doğru uzan
 
 ### Kuyruk
 ![Küçük y harfinin taban hattının altına uzanan kıvrımlı kuyruğu işaretlenir.](assets/gorseller/ttt-sozluk-kuyruk.png)
+*y’nin kuyruğu taban hattının altında kıvrılır ve harfin inişine kendine özgü bir biçim verir.*
 
 Büyük Q ve küçük y gibi harflerde çoğunlukla taban hattının altına uzanan çizgi.
 
@@ -447,6 +480,7 @@ Serifleri kalın, dikdörtgen ya da kare biçimli olan yazı stili.
 
 ### Nokta
 ![Küçük i ve j harflerinin üstündeki noktalar işaretlenir.](assets/gorseller/ttt-sozluk-nokta.png)
+*i ve j’nin üzerindeki nokta, gövdeden ayrı duran ama harfin kendi yapısına ait bir bileşendir.*
 
 Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
 
@@ -454,6 +488,7 @@ Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
 
 ### Oda
 ![Küçük e ve d harflerinde açık ve kapalı oda örnekleri işaretlenir.](assets/gorseller/ttt-sozluk-oda.png)
+*e’nin alt odası dış boşluğa açılırken d’nin odası çevresini saran çizgiyle tümüyle kapalı kalır.*
 
 Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).
 
@@ -461,6 +496,7 @@ Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif 
 
 ### Omuz
 ![Küçük n harfinin gövdesinden sağa doğru kıvrılan üst bölümü işaretlenir.](assets/gorseller/ttt-sozluk-omuz.png)
+*n’nin omzu dikey gövdeden doğar ve sağa dönerek harfin üst dış sınırını oluşturur.*
 
 1. Küçük h, m ve n gibi harflerde gövdeden dışa doğru uzanan, dışbükey kavisli çizgi.
 2. Taşınabilir yazıda hurufatın kabartmalı baskı yüzünü çevreleyen, gövdenin düz üst yüzeyi.
@@ -469,6 +505,7 @@ Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif 
 
 ### Omurga
 ![Büyük S harfinin ortasındaki ana kavis işaretlenir.](assets/gorseller/ttt-sozluk-omurga.png)
+*S’nin ana kavsi, harfin üst ve alt bölümlerini ters yönlerde kıvrılan tek bir çizgide birleştirir.*
 
 S harfinde bulunan ana kavisli çizgi.
 
@@ -512,6 +549,7 @@ Dik (roman) karakterlerin optik düzeltme yapılmadan, otomatik olarak ya da kul
 
 ### Sans Serif
 ![Büyük P harfinin gövde ve çizgi uçlarında serif bulunmaz.](assets/gorseller/ttt-sozluk-sans.png)
+*P’nin gövdesi tabanda düz biter ve Serif maddesindeki çıkıntılı uç yapısını taşımaz.*
 
 Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. Serifsiz.
 
@@ -525,6 +563,7 @@ Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. 
 
 ### Serif
 ![Büyük P harfinin gövdesinin uçlarındaki kısa çıkıntılar işaretlenir.](assets/gorseller/ttt-sozluk-serif.png)
+*P’nin tabanındaki serif gövdenin iki yanına taşarak dikey çizginin taban hattıyla temasını genişletir.*
 
 Karakterlerin gövde ve çizgilerinin uçlarında yer alan kısa çıkıntı ya da bitiş çizgisi.
 
@@ -546,6 +585,7 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 
 ### Taban Hattı (Zemin)
 ![Büyük H ile küçük h harflerinin gövdelerinin oturduğu taban hattı işaretlenir.](assets/gorseller/ttt-sozluk-taban-hatti.png)
+*H ile h farklı yüksekliklere ulaşır ve ortak taban hattı iki harfi alttan hizalar.*
 
 Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.
 
@@ -553,6 +593,7 @@ Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizad
 
 ### Taç
 ![Küçük ğ harfinin üstündeki, uçları yukarı bakan kavisli işaret vurgulanır.](assets/gorseller/ttt-sozluk-tac.png)
+*ğ’nin üzerindeki taç, uçları yukarı bakan yuvarlak kavisiyle köşeli aksan işaretlerinden ayrılır.*
 
 Türkçedeki *ğ* ve *Ğ* harfleri başta olmak üzere bazı Latin kökenli harflerin üstünde yer alan, uçları yukarı bakan yuvarlak kavisli (`˘`) [diyakritik](../diyakritik/) işareti.
 
@@ -571,6 +612,7 @@ Her harfin, rakamın ve noktalama işaretinin, standart bir gövde yüksekliğin
 
 ### Tek Katlı Yapı
 ![Küçük a ve g harflerinin tek katlı biçimleri yan yana gösterilir.](assets/gorseller/ttt-sozluk-tek-katli-yapi.png)
+*a ile g’nin ana biçiminde birer kâse bulunur ve g’nin aşağıdaki çizgisi ayrı bir ilmik oluşturmaz.*
 
 Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf yapısı.
 
@@ -580,6 +622,7 @@ Küçük a ve g harflerinde dikeyde tek bir kâse üzerine kurulu yalın harf ya
 
 ### Tepe
 ![Büyük A harfinin iki eğik çizgisinin üstte birleştiği tepe işaretlenir.](assets/gorseller/ttt-sozluk-tepe.png)
+*A’da tepe dıştaki birleşme ucunu, çatal ise aynı iki çizginin arasındaki iç açıyı adlandırır.*
 
 Karakterin üst kısmında iki çizginin birleştiği nokta.
 
@@ -609,6 +652,7 @@ Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en
 
 ### Top Terminal
 ![Yan yana duran r ve i harflerinde, üstteki kavisli uzantının yuvarlak ucu işaretlenir.](assets/gorseller/ttt-sozluk-top-terminal.png)
+*Bu örnekte r’nin kavisli ucu, i’nin noktasına denk gelen yuvarlak bir top terminalle sonlanır.*
 
 Dairesel biçimde sonlanan terminal.
 
@@ -616,6 +660,7 @@ Dairesel biçimde sonlanan terminal.
 
 ### Uyumlama
 ![Küçük v ve a harfleri arasındaki ayarlanan mesafe, iki harfin arasında kesikli çizgiyle işaretlenir.](assets/gorseller/ttt-sozluk-uyumlama.png)
+*v ile a arasındaki −40 değeri, yalnızca bu harf çifti için boşluğun azaltıldığını belirtir.*
 
 Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziksel (taşınabilir yazı, dizgi, tipo-baskı vb.) ya da dijital olarak ayarlanması işlemi.
 
@@ -633,6 +678,7 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 ### x-yüksekliği
 ![Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
+*Küçük x’in alt ve üst hizası arasındaki ölçü, harflerin ana gövdelerini ortak bir yüksekliğe bağlar.*
 
 [Taban hattı](../taban-hatti-zemin/) ile [ana hat](../ana-hat/) arasında kalan, küçük harf yüksekliğine eşit mesafe.
 
@@ -640,6 +686,7 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 ### Yay
 ![Küçük o harfinin üstteki kısa kavsi işaretlenir.](assets/gorseller/ttt-sozluk-yay.png)
+*o’nun tepesindeki yay, tam bir kâse değil, harfin üst bölümünü oluşturan kısa kavisli parçadır.*
 
 Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu gibi, harfin üst bölümünde yer alan ve genellikle omuzdan daha kısa olan kavisli çizgi ya da üst kavis bölümü[^1][^2].
 
