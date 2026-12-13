@@ -749,6 +749,13 @@ select {
   font-weight: 600;
 }
 
+.results-shortcut {
+  color: var(--link);
+  font-family: var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .reset-filters-btn {
   border: 0;
   background: transparent;
@@ -1070,6 +1077,7 @@ mark.search-hit {
 }
 
 .empty-state-desc {
+  overflow-wrap: anywhere;
   margin: 0 0 1.25rem;
   font-size: 0.94rem;
   color: var(--muted);
@@ -1268,6 +1276,7 @@ mark.search-hit {
 }
 
 .fn-backref {
+  white-space: nowrap;
   margin-left: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.85em;

@@ -23,6 +23,7 @@
   };
   var searchQuery = null;
   var renderedResults = { layout: '', query: '' };
+  var renderedStatus = '';
 
   var els = {
     themeToggle: document.getElementById('theme-toggle'),
@@ -51,6 +52,7 @@
     resetFiltersBtn: document.getElementById('reset-filters-btn'),
     dictionaryRoot: document.getElementById('dictionary-root'),
     emptyState: document.getElementById('empty-state'),
+    emptyStateDesc: document.getElementById('empty-state-desc'),
     emptyResetBtn: document.getElementById('empty-reset-btn'),
     errorState: document.getElementById('error-state'),
     backToTopBtn: document.getElementById('back-to-top'),
@@ -299,7 +301,7 @@
   /* Prepare searchable index */
   function indexTerms(terms) {
     return terms.map(function (entry) {
-      var parts = [entry.summaryText];
+      var parts = [];
       entry.paragraphs.forEach(function (p) {
         parts.push(p.text);
       });
@@ -318,12 +320,20 @@
       (entry.footnotes || []).forEach(function (fn) {
         parts.push(fn.text);
       });
+      if (!parts.includes(entry.summaryText)) parts.unshift(entry.summaryText);
 
       var title = normalizeTr(entry.term);
       var aliases = (entry.searchAliases || []).map(normalizeTr);
       var english = entry.englishList.map(normalizeEn);
       var englishAliases = (entry.englishSearchAliases || []).map(normalizeEn);
       var body = normalizeTr(parts.join(' '));
+      // Only match whole titles and equivalents when ignoring separators.
+      var compact = {
+        title: compactPhrase(title.replace(/\s+\([^)]*\)$/, '')),
+        aliases: aliases.map(compactPhrase),
+        english: english.map(compactPhrase),
+        englishAliases: englishAliases.map(compactPhrase),
+      };
 
       return Object.assign({}, entry, {
         _search: { title: title, aliases: aliases, english: english, englishAliases: englishAliases, body: body },
@@ -334,13 +344,14 @@
           englishAliases: englishAliases.map(foldAscii),
           body: foldAscii(body),
         },
-        // Whole phrases only. Joining every word in definitions would create incidental matches.
-        _compact: {
-          title: compactPhrase(title.replace(/\s+\([^)]*\)$/, '')),
-          aliases: aliases.map(compactPhrase),
-          english: english.map(compactPhrase),
-          englishAliases: englishAliases.map(compactPhrase),
+        _compact: compact,
+        _compactAscii: {
+          title: foldAscii(compact.title),
+          aliases: compact.aliases.map(foldAscii),
+          english: compact.english.map(foldAscii),
+          englishAliases: compact.englishAliases.map(foldAscii),
         },
+        _editorialAliases: (entry.editorialAliases || []).map(normalizeTr).map(compactPhrase),
       });
     });
   }
@@ -450,10 +461,19 @@
     if (enSource !== trSource) enPattern = enSource ? new RegExp(enSource, 'gu') : null;
     var tr = tokens.map(function (token) { return token.tr; }).join(' ');
     var en = tokens.map(function (token) { return token.en; }).join(' ');
+    var compactTr = compactPhrase(tr);
+    var compactEn = compactPhrase(en);
+    var asciiCompact = /^[\x00-\x7f]{2,}$/.test(compactPhrase(text));
     return {
       text: text,
-      compactTr: compactPhrase(tr),
-      compactEn: compactPhrase(en),
+      tr: tr,
+      compactTr: compactTr,
+      compactEn: compactEn,
+      compactAsciiTr: asciiCompact ? foldAscii(compactTr) : '',
+      compactAsciiEn: asciiCompact ? foldAscii(compactEn) : '',
+      symbolTerm: text && state.terms.find(function (entry) {
+        return entry.symbolAliases && entry.symbolAliases.includes(text);
+      }),
       tokens: tokens,
       trPattern: trPattern,
       enPattern: enPattern,
@@ -477,16 +497,18 @@
   }
 
   function matchesQuery(entry, query) {
+    if (query.symbolTerm) return entry === query.symbolTerm;
     return matchesCompactPhrase(entry._compact, query.compactTr, query.compactEn) ||
+      matchesCompactPhrase(entry._compactAscii, query.compactAsciiTr, query.compactAsciiEn) ||
       query.tokens.every(function (token) {
         return matchesToken(entry._search, token.tr, token.en) ||
           (token.folded && matchesToken(entry._ascii, token.folded, token.folded));
       });
   }
 
-  function computeFilteredTerms(query) {
+  function computeFilteredTerms(query, letter) {
     var items = state.terms.filter(function (entry) {
-      return (!state.letter || entry.letter === state.letter) && matchesQuery(entry, query);
+      return (!letter || entry.letter === letter) && matchesQuery(entry, query);
     });
 
     return items.sort(function (a, b) {
@@ -496,21 +518,72 @@
     });
   }
 
-  function updateStatusBar(count) {
+  function findDirectMatch(query) {
+    if (query.symbolTerm || !query.compactTr) return query.symbolTerm || null;
+
+    var best = null;
+    var bestPriority = 0;
+    state.terms.forEach(function (entry) {
+      var priority = 0;
+      if (entry._search.title === query.tr || entry._compact.title === query.compactTr ||
+          entry._compactAscii.title === query.compactAsciiTr) {
+        priority = 3;
+      } else if (entry._compact.english.includes(query.compactEn) ||
+                 entry._compactAscii.english.includes(query.compactAsciiEn)) {
+        priority = 2;
+      } else if (entry._editorialAliases.includes(query.compactTr) ||
+                 entry._editorialAliases.some(function (alias) {
+                   return foldAscii(alias) === query.compactAsciiTr;
+                 })) {
+        priority = 1;
+      }
+      if (!priority || priority < bestPriority) return;
+      if (priority === bestPriority) {
+        var order = trCollator.compare(entry.term, best.term);
+        if (order > 0 || (!order && entry.slug >= best.slug)) return;
+      }
+      best = entry;
+      bestPriority = priority;
+    });
+    return best;
+  }
+
+  function updateStatusBar(count, directMatch) {
     var hasActiveControl = Boolean(state.query.trim() || state.letter);
     els.resetFiltersBtn.hidden = !hasActiveControl;
 
     var parts = [];
     if (state.query.trim()) {
-      parts.push('"' + escapeHtml(state.query.trim()) + '" araması');
+      parts.push('"' + state.query.trim() + '" araması');
     }
     if (state.letter) {
-      parts.push(escapeHtml(state.letter) + ' harfi');
+      parts.push(state.letter + ' harfi');
     }
 
     var label = parts.length ? parts.join(' · ').toLocaleUpperCase('tr-TR') + ' İÇİN' : 'TOPLAM';
-    var status = label + ' <strong>' + count + '</strong> TERİM LİSTELENİYOR';
-    if (els.resultsStatus.innerHTML !== status) els.resultsStatus.innerHTML = status;
+    var status = escapeHtml(label) + ' <strong>' + count + '</strong> TERİM LİSTELENİYOR';
+    if (directMatch) {
+      status += ' · <a class="results-shortcut" href="' + escapeHtml(buildTermHref(directMatch.slug)) +
+        '">' + escapeHtml(directMatch.term) + ' maddesine git →</a>';
+    }
+    if (renderedStatus !== status) {
+      els.resultsStatus.innerHTML = status;
+      renderedStatus = status;
+    }
+  }
+
+  function updateEmptyState(count, query) {
+    els.emptyState.hidden = count !== 0;
+    if (count) return;
+
+    var allCount = state.letter && query.text ? computeFilteredTerms(query, null).length : 0;
+    var description = allCount
+      ? '"' + state.query.trim() + '" araması ' + state.letter +
+        ' harfinde sonuç vermedi. Tüm harflerde ' + allCount + ' sonuç bulundu.'
+      : 'Farklı bir yazım deneyebilir veya etkin filtreleri temizleyebilirsiniz.';
+    if (els.emptyStateDesc.textContent !== description) els.emptyStateDesc.textContent = description;
+    els.emptyResetBtn.textContent = allCount ? 'Tüm harflerde ara' : 'Aramayı ve filtreleri temizle';
+    els.emptyResetBtn.dataset.keepQuery = allCount ? 'true' : 'false';
   }
 
   function escapeRegExp(str) {
@@ -626,9 +699,9 @@
     var text = state.query.trim().normalize('NFC').replace(/\s+/g, ' ');
     if (!searchQuery || searchQuery.text !== text) searchQuery = prepareQuery(text);
 
-    var items = computeFilteredTerms(searchQuery);
-    updateStatusBar(items.length);
-    els.emptyState.hidden = items.length !== 0;
+    var items = computeFilteredTerms(searchQuery, state.letter);
+    updateStatusBar(items.length, findDirectMatch(searchQuery));
+    updateEmptyState(items.length, searchQuery);
 
     var shouldGroupByLetter = !text;
     var layout = JSON.stringify([state.view, shouldGroupByLetter, items.map(function (entry) {
@@ -767,11 +840,13 @@
   }
 
   /* Filter reset */
-  function resetAllControls() {
-    state.query = '';
+  function resetFilters(keepQuery) {
     state.letter = null;
-    els.searchInput.value = '';
-    els.searchClear.hidden = true;
+    if (!keepQuery) {
+      state.query = '';
+      els.searchInput.value = '';
+      els.searchClear.hidden = true;
+    }
 
     clearNavState();
     clearUrlQueryParams();
@@ -848,8 +923,15 @@
       renderTerms();
     });
 
-    els.resetFiltersBtn.addEventListener('click', resetAllControls);
-    els.emptyResetBtn.addEventListener('click', resetAllControls);
+    els.resetFiltersBtn.addEventListener('click', function () {
+      resetFilters(false);
+    });
+    els.emptyResetBtn.addEventListener('click', function () {
+      resetFilters(els.emptyResetBtn.dataset.keepQuery === 'true');
+    });
+    els.resultsStatus.addEventListener('click', function (event) {
+      if (event.target.closest('.results-shortcut')) saveNavState();
+    });
 
     // Delegate inline copy button & save navigation state before leaving to term page
     els.dictionaryRoot.addEventListener('click', function (e) {

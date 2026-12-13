@@ -36,8 +36,6 @@ Genelde yuvarlak hatlı karakterlerde (O, o, C, c gibi), üstü ve altı düz ke
 ### Ağırlık
 Bir karakteri oluşturan çizgilerin, karakterin yüksekliğine oranla kalınlığı.
 
-> ☞ İlgili terimler: [Koyuluk](../koyuluk/).
-
 **İng.** *weight*
 
 ### Ayak
@@ -247,8 +245,6 @@ Bir karakterin kapladığı toplam yatay alan, karakterin kendisi ile sol ve sa�
 
 > ☞ Bir yazı ailesinde genişlik, karakter biçimlerinin yatay ölçüsünü belirtir. Değişken yazıtiplerinde ise genişlik ekseni varsa bu ölçü, **daraltılmış** (condensed) ile **genişletilmiş** (expanded) arasında değiştirilebilir.
 
-> ☞ İlgili terimler: [Ağırlık](../agirlik/), [Koyuluk](../koyuluk/).
-
 **İng.** *width*
 
 ### Glif
@@ -304,8 +300,6 @@ Bir çizginin sonuna doğru giderek inceldiği kısım.
 
 > ☞ Kaynaklarda *taper* terimi, müstakil bir anatomik terimden çok [**serif**](../serif/), [**terminal**](../terminal/) ve [**çizgi**](../cizgi/) biçimlerini niteleyen sıfat hâliyle (*tapered* — incelen/daralan) kullanılır[^1][^2]. Baines ve Haslam, Roma büyük harflerinden ve el yazısından türeyen roman seriflerini *tapered serifs* olarak tanımlar. Ayrıca *c*, *e*, *r* ve *a* harflerinin ayırt edici terminal türleri arasında incelerek sonlanan (*tapered*) uçlara yer verir[^1]. Bringhurst de roman yazıyüzlerindeki serifleri betimleyen sıfatlar arasında *tapered* ifadesini sayar ve *Scala Sans* örneğinde olduğu gibi sans serif yazıtiplerinde de inceltilmiş, daralan çizgilerin (*thinned and tapered strokes*) yer alabildiğini belirtir[^2].
 
-> ☞ İlgili terimler: [Genişleme](../genisleme/).
-
 **İng.** *taper*
 
 [^1]: Baines, P., & Haslam, A. (2002). *Type & typography*. Laurence King Publishing.
@@ -351,8 +345,6 @@ Ağırlıklı olarak Avrupa’nın kuzeyinde görülen; Bastarda, Fraktur, Quadr
 
 ### Karakter
 Tekil olarak bir anlam ifade eden, yazıtipinde yer alan harf, rakam, sembol, [diyakritik](../diyakritik/) veya noktalama işareti gibi her bir öge.
-
-> ☞ İlgili terimler: [Glif](../glif/), [Karakter Seti](../karakter-seti/).
 
 **İng.** *character*
 
@@ -465,8 +457,6 @@ Küçük i, j ve büyük İ harfinin üstünde yer alan öge.
 
 Glif anatomisinde gövde tarafından tamamen veya kısmen çevrelenmiş negatif alan (boşluk).
 
-> ☞ İlgili terimler: [Açıklık](../aciklik/), [Göz](../goz/), [Kâse](../kase/).
-
 **İng.** *counter — open & closed*
 
 ### Omuz
@@ -518,7 +508,7 @@ Dik (roman) karakterlerin optik düzeltme yapılmadan, otomatik olarak ya da kul
 > Mekanik yatırma işlemi, harflerin biçimsel dengesini, çizgi kontrastını ve boşluk oranlarını bozar. Dik harfler doğrudan eğildiğinde yatay çizgilerin kalınlığı değişmezken dikey ve eğik çizgilerin ağırlığı bozulur.
 > Tipografide sahte eğik, iki gerçek stilden ayrılır: Gerçek eğik (true italic), çoğunlukla kaligrafik bir temelle dik biçimden ayrı tasarlanan ve özellikle a, e, f, g gibi harflerde farklı anatomi gösteren bağımsız bir stildir. Eğimli (oblique ya da slanted) stil ise özellikle serifsiz yazıyüzlerinde dik yapının eğilmesiyle oluşturulsa da yazı tasarımcısı tarafından optik olarak düzeltilir. Eğimin yol açtığı biçim ve kalınlık bozulmaları dengelenerek kontrast ve oranlar korunur. Bu nedenle tasarımcı elinden çıkan gerçek eğimli (oblique) stiller sahte eğik sayılmaz. Mekanik eğim ise serifli yazıyüzlerinde kaligrafik yapıyı taklit edemediği, serifsiz yazıyüzlerinde de çizgi kalınlığı ve oran dengesini bozduğu için tipografide kusur kabul edilir.
 
-**İng.** *oblique, slanted*
+**İng.** *faux italic, fake italic, pseudo italic, synthesized italic*
 
 ### Sans Serif
 ![Büyük P harfinin gövde ve çizgi uçlarında serif bulunmaz.](assets/gorseller/ttt-sozluk-sans.png)
@@ -530,8 +520,6 @@ Karakterlerin gövde ve çizgilerinin uçlarında serif bulunmayan yazı stili. 
 ### Satırlama
 1. Bir satırın taban hattı ile altındaki satırın taban hattı arasındaki mesafenin fiziksel ya da dijital olarak ayarlanması. Satır döşemesi.
 2. Bir satırın taban hattı ile altındaki satırın taban hattı arasındaki mesafenin değeri.
-
-> ☞ İlgili terimler: [Döşeme](../doseme/).
 
 **İng.** *leading, line spacing*
 
@@ -547,8 +535,6 @@ Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da diji
 
 > ☞ [Harf döşemesinden](../harf-dosemesi/) farklı olarak yalnızca sözcükleri ayıran boşluğun genişliğini değiştirir, sözcüklerin içindeki karakterlerin aralığına ise dokunmaz.
 
-> ☞ İlgili terimler: [Döşeme](../doseme/).
-
 **İng.** *word spacing*
 
 ### Stres
@@ -562,8 +548,6 @@ Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağıl
 ![Büyük H ile küçük h harflerinin gövdelerinin oturduğu taban hattı işaretlenir.](assets/gorseller/ttt-sozluk-taban-hatti.png)
 
 Dizgi esnasında ve yazı tasarımında, görsel algı açısından, aynı hizada görünmeleri amacıyla karakterlerin oturtulduğu hat. Zemin.
-
-> ☞ İlgili terimler: [Ana Hat](../ana-hat/), [Çatı](../cati/), [İniş Hattı](../inis-hatti/), [Çıkış Hattı](../cikis-hatti/).
 
 **İng.** *baseline*
 
@@ -637,8 +621,6 @@ Karakter çiftleri arasındaki alan uyumunun, karakter yapılarına göre fiziks
 
 > ☞ Uyumlama ile [harf döşemesi](../harf-dosemesi/) birbirine karıştırılmamalıdır. Uyumlama, sadece belirli glif kombinasyonları arasındaki boşluk uyumunun, karakter yapılarına göre fiziksel veya dijital olarak ayarlanması işlemi iken harf döşemesi, her bir glif arasındaki boşluğun, fiziksel ya da dijital olarak ayarlanması işlemidir.
 
-> ☞ İlgili terimler: [Döşeme](../doseme/).
-
 **İng.** *kerning, to kern*
 
 ### Uzun Tire
@@ -653,8 +635,6 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 ![Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
 
 [Taban hattı](../taban-hatti-zemin/) ile [ana hat](../ana-hat/) arasında kalan, küçük harf yüksekliğine eşit mesafe.
-
-> ☞ İlgili terimler: [Büyük Harf Yüksekliği](../buyuk-harf-yuksekligi/).
 
 **İng.** *x-height*
 

@@ -32,8 +32,46 @@ TERM_SLUG_REDIRECTS = {
 
 # Links shown in the related section independently of the article text.
 EDITORIAL_RELATED_TERMS = {
+    "agirlik": ["koyuluk", "genislik"],
+    "bag": ["diyakritik"],
+    "buyuk-harf": ["kucuk-harf", "kisa-buyuk-harfler"],
     "cift-katli-yapi": ["tek-katli-yapi", "boyun", "ilmik"],
+    "damla-terminal": ["terminal", "top-terminal"],
+    "degisken-yazitipi": ["eksen", "optik-boyut"],
+    "diyakritik": ["tac", "bag"],
+    "egik": ["roman", "sahte-egik", "ters-egik"],
+    "eksen": ["degisken-yazitipi", "optik-boyut"],
+    "genislik": ["agirlik", "koyuluk"],
+    "glif": ["bag", "diyakritik"],
+    "harf-dosemesi": ["sozcuk-dosemesi"],
+    "incelme": ["genisleme"],
+    "karakter": ["glif", "karakter-seti", "bag"],
+    "kemer": ["yay"],
+    "kisa-buyuk-harfler": ["buyuk-harf", "kucuk-harf"],
+    "kucuk-harf": ["buyuk-harf", "kisa-buyuk-harfler"],
+    "oda": ["aciklik", "goz", "kase"],
+    "omuz": ["yay"],
+    "optik-boyut": ["degisken-yazitipi", "eksen"],
+    "orta-tire": ["tire", "uzun-tire"],
+    "punto": ["satirlama", "taban-hatti-zemin"],
+    "roman": ["egik", "sahte-egik", "ters-egik"],
+    "sahte-egik": ["roman", "egik", "ters-egik"],
+    "satirlama": ["doseme", "taban-hatti-zemin", "punto"],
+    "sozcuk-dosemesi": ["doseme"],
+    "taban-hatti-zemin": ["ana-hat", "cati", "inis-hatti", "cikis-hatti", "satirlama", "punto"],
     "tek-katli-yapi": ["cift-katli-yapi"],
+    "terminal": ["damla-terminal", "top-terminal", "bitis"],
+    "ters-egik": ["egik", "roman", "sahte-egik"],
+    "tire": ["orta-tire", "uzun-tire"],
+    "top-terminal": ["terminal", "damla-terminal"],
+    "uyumlama": ["doseme"],
+    "uzun-tire": ["tire", "orta-tire"],
+    "x-yuksekligi": ["buyuk-harf-yuksekligi"],
+    "yazi-numunesi": ["yaziyuzu", "yazievi"],
+    "yazievi": ["yazi-numunesi", "yaziyuzu"],
+    "yazitipi-font": ["yaziyuzu", "yuz"],
+    "yaziyuzu": ["yazitipi-font", "yuz", "yazievi", "yazi-numunesi"],
+    "yuz": ["yaziyuzu", "yazitipi-font"],
 }
 
 # Explicit equivalents already given in the dictionary text.
@@ -59,12 +97,14 @@ SEARCH_ALIASES = {
     "genislik": ["ilerleme genişliği"],
     "harf-dosemesi": ["harf aralığı"],
     "kirpma": ["mürekkep tuzağı"],
-    "satirlama": ["satır aralığı"],
+    "satirlama": ["satır aralığı", "satırarası"],
     "serif": ["tırnak"],
     "sozcuk-dosemesi": ["kelime aralığı"],
     "taban-hatti-zemin": ["taban çizgisi"],
     "tasinabilir-yazi": ["hareketli harf"],
+    "ters-egik": ["ters italik"],
     "uyumlama": ["kernleme", "kerning ayarı"],
+    "uzun-tire": ["konuşma çizgisi"],
     "yazi-numunesi": ["font numunesi"],
     "yazievi": ["font dökümhanesi"],
     "yazitipi-font": ["font dosyası"],
@@ -75,20 +115,33 @@ ENGLISH_SEARCH_ALIASES = {
     "agirlik": ["font weight"],
     "asma": ["optical overshoot"],
     "bag": ["ligatura"],
+    "buyuk-harf": ["majuscule"],
     "cift-katli-yapi": ["double-storey", "double story"],
+    "degisken-yazitipi": ["variable fonts"],
+    "egik": ["italics"],
     "eski-bicem-rakamlar": ["old-style figures", "text figures"],
     "genislik": ["advance width"],
     "harf-dosemesi": ["letter-spacing"],
     "kisa-buyuk-harfler": ["small capitals"],
+    "kucuk-harf": ["minuscule"],
     "optik-boyut": ["opsz"],
     "orta-tire": ["en dash"],
+    "sahte-egik": ["synthetic italic"],
     "sozcuk-dosemesi": ["word-spacing"],
     "tasinabilir-yazi": ["moveable type"],
     "tek-katli-yapi": ["single-storey", "single story"],
+    "tire": ["hyphenation"],
     "uzun-tire": ["em dash"],
     "yazi-numunesi": ["font specimen"],
     "yazievi": ["font foundry"],
     "yaziyuzu": ["font family"],
+}
+
+SYMBOL_ALIASES = {
+    "tire": ["-", "‐"],
+    "orta-tire": ["–"],
+    "uzun-tire": ["—"],
+    "tac": ["˘"],
 }
 
 # Standalone descriptions for entries that need more context or a shorter summary.
@@ -97,6 +150,7 @@ META_DESCRIPTIONS = {
     "asma": "Aşma, yuvarlak harflerin düz kenarlı harflerle aynı hizada görünmesi için referans çizgisini hafifçe geçmesidir.",
     "bag": "Bağ (ligature), yan yana gelen karakterlerin etkileşimini düzenlemek veya görsel zenginlik katmak için tasarlanan birleşik gliftir.",
     "eski-bicem-rakamlar": "Eski biçem rakamlar, küçük harflerle uyum için farklı yüksekliklerde tasarlanan rakamlardır. Bazıları taban hattının altına iner.",
+    "ilmik": "Çift katlı küçük g harfinin alt bölümünü veya el yazısında çizginin kendi üzerine dönerek oluşturduğu halkayı tanımlayan tipografi terimi.",
     "kisa-buyuk-harfler": "Kısa-büyük harfler (small caps), metinde kullanılmak üzere daha kısa boyda tasarlanmış büyük harflerdir.",
     "koyuluk": "Koyuluk (grade), karakter genişliğini ve satır akışını koruyarak metnin algılanan koyuluğunu ayarlayan yazıtipi özelliğidir.",
     "sahte-egik": "Sahte eğik, dik (roman) karakterlerin optik düzeltme yapılmadan mekanik biçimde yana yatırılmasıyla oluşturulan yapay eğik biçimdir.",
@@ -677,8 +731,12 @@ def parse_term_block(block: str) -> dict[str, Any]:
     search_aliases = EDITORIAL_ALIASES.get(slug, []) + SEARCH_ALIASES.get(slug, [])
     if search_aliases:
         entry["searchAliases"] = search_aliases
+    if slug in EDITORIAL_ALIASES:
+        entry["editorialAliases"] = EDITORIAL_ALIASES[slug]
     if slug in ENGLISH_SEARCH_ALIASES:
         entry["englishSearchAliases"] = ENGLISH_SEARCH_ALIASES[slug]
+    if slug in SYMBOL_ALIASES:
+        entry["symbolAliases"] = SYMBOL_ALIASES[slug]
     if reading_recommendations:
         entry["readingRecommendations"] = reading_recommendations
     link_footnotes_in_entry(entry)
@@ -692,9 +750,10 @@ def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
         safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "-", fn["id"]).strip("-") or str(idx)
         fn["safeId"] = safe_id
         fn["number"] = idx
+        fn["refIds"] = []
         fn_map[fn["id"]] = (idx, safe_id)
 
-    ref_counts: dict[str, int] = {}
+    used_ref_ids = {f"fnref-{safe_id}" for _, safe_id in fn_map.values()}
     fn_ref_pattern = re.compile(r"\[\^([^\]]+)\]")
 
     def _replace_refs(fragment: str) -> str:
@@ -703,9 +762,14 @@ def link_footnotes_in_entry(entry: dict[str, Any]) -> None:
             if fn_id not in fn_map:
                 raise ValueError(f"Undefined footnote [^{fn_id}] in term: {entry['term']}")
             num, safe_id = fn_map[fn_id]
-            count = ref_counts.get(fn_id, 0) + 1
-            ref_counts[fn_id] = count
-            ref_dom_id = f"fnref-{safe_id}" if count == 1 else f"fnref-{safe_id}-{count}"
+            ref_ids = entry["footnotes"][num - 1]["refIds"]
+            ref_dom_id = f"fnref-{safe_id}"
+            if ref_ids:
+                ref_dom_id += f"-{len(ref_ids) + 1}"
+                while ref_dom_id in used_ref_ids:
+                    ref_dom_id += "-"
+            used_ref_ids.add(ref_dom_id)
+            ref_ids.append(ref_dom_id)
             return (
                 f'<sup class="fn-ref" id="{ref_dom_id}">'
                 f'<a href="#fn-{safe_id}" aria-label="Dipnot {num}">{num}</a></sup>'
@@ -1083,6 +1147,15 @@ def render_footer_html() -> str:
     </footer>"""
 
 
+def term_meta_description(entry: dict[str, Any]) -> str:
+    description = META_DESCRIPTIONS.get(entry["slug"], entry["summaryText"])
+    if len(description) < 60 and entry["englishList"]:
+        if not description.endswith((".", "!", "?")):
+            description += "."
+        description += f' İngilizce karşılığı: {entry["englishList"][0]}.'
+    return description
+
+
 def render_term_page_html(
     entry: dict[str, Any],
     prev_entry: dict[str, Any] | None,
@@ -1093,12 +1166,7 @@ def render_term_page_html(
     """Render a standalone static HTML page for a single dictionary term."""
     term_escaped = html.escape(entry["term"], quote=False)
     term_attr = html.escape(entry["term"], quote=True)
-    description = META_DESCRIPTIONS.get(entry["slug"], entry["summaryText"])
-    if len(description) < 60 and entry["englishList"]:
-        if not description.endswith((".", "!", "?")):
-            description += "."
-        description += f' İngilizce karşılığı: {entry["englishList"][0]}.'
-    desc_attr = html.escape(description, quote=True)
+    desc_attr = html.escape(term_meta_description(entry), quote=True)
     letter_escaped = html.escape(entry["letter"], quote=False)
     letter_url = urllib.parse.quote(entry["letter"], safe="")
     canonical_url = f"{CANONICAL_BASE}/terim/{entry['slug']}/"
@@ -1133,6 +1201,7 @@ def render_term_page_html(
         f'\n  <meta name="twitter:title" content="{term_attr} — Tipografi Sözlüğü">'
         f'\n  <meta name="twitter:description" content="{desc_attr}">'
         f'\n  <meta name="twitter:image" content="{og_src_attr}">'
+        f'\n  <meta name="twitter:image:alt" content="{og_alt_attr}">'
     )
 
     term_json_ld: dict[str, Any] = {
@@ -1245,10 +1314,17 @@ def render_term_page_html(
             safe_id = fn["safeId"]
             body_parts.append(f'              <li id="fn-{safe_id}" class="term-footnote-item">')
             body_parts.append(f'                <span class="term-footnote-text">{fn["html"]}</span>')
-            body_parts.append(
-                f'                <a class="fn-backref" href="#fnref-{safe_id}" '
-                f'aria-label="Metne dön" title="Metne dön">↩</a>'
-            )
+            ref_ids = fn["refIds"]
+            for position, ref_id in enumerate(ref_ids, 1):
+                label = "Metne dön"
+                text = "↩"
+                if len(ref_ids) > 1:
+                    label = f'Dipnot {fn["number"]} için metindeki {position}. atfa dön'
+                    text = f"↩ {position}"
+                body_parts.append(
+                    f'                <a class="fn-backref" href="#{ref_id}" '
+                    f'aria-label="{label}" title="{label}">{text}</a>'
+                )
             body_parts.append("              </li>")
         body_parts.append("            </ol>")
         body_parts.append("          </section>")
@@ -1703,6 +1779,19 @@ def main() -> int:
     rendered_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
     if args.check:
+        for entry in payload["terms"]:
+            if any(tr_lower(note["text"]).startswith("ilgili terimler:") for note in entry["notes"]):
+                print(
+                    f'ERROR: {entry["term"]}: "İlgili terimler:" bağlantılarını '
+                    "EDITORIAL_RELATED_TERMS haritasına taşıyın.",
+                    file=sys.stderr,
+                )
+                return 1
+            length = len(term_meta_description(entry))
+            if length > 160:
+                print(f'ERROR: {entry["term"]}: meta açıklaması {length} karakter (en çok 160).', file=sys.stderr)
+                return 1
+
         if not DATA_JSON.exists():
             print(f"ERROR: {DATA_JSON} does not exist. Run python3 scripts/build.py", file=sys.stderr)
             return 1
