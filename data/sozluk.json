@@ -1088,8 +1088,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-diken.png",
           "alt": "Küçük b harfinin gövdesiyle kavisinin alt birleşimindeki çıkıntı işaretlenir.",
-          "captionHtml": "b’nin dikeni, gövdeyle kavsin birleştiği alt eklemde harfin dış sınırını küçük bir çıkıntıyla değiştirir.",
-          "captionText": "b’nin dikeni, gövdeyle kavsin birleştiği alt eklemde harfin dış sınırını küçük bir çıkıntıyla değiştirir.",
+          "captionHtml": "diken, büyük G harfinin alt kısmında, bazen de f, a, c, j, r, y harflerinin uçlarında veya küçük l harfinin gövdesinde bulunabilir.",
+          "captionText": "diken, büyük G harfinin alt kısmında, bazen de f, a, c, j, r, y harflerinin uçlarında veya küçük l harfinin gövdesinde bulunabilir.",
           "width": 1500,
           "height": 750
         }
@@ -1129,8 +1129,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-dip.png",
           "alt": "v biçiminin iki eğik çizgisinin altta birleştiği dip işaretlenir.",
-          "captionHtml": "v’de dip iki çizginin birleştiği alt ucu, çatal ise birleşimin iç açısını adlandırır.",
-          "captionText": "v’de dip iki çizginin birleştiği alt ucu, çatal ise birleşimin iç açısını adlandırır.",
+          "captionHtml": "v'de dip örneği",
+          "captionText": "v'de dip örneği",
           "width": 1500,
           "height": 750
         }
@@ -1176,8 +1176,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-dirsek.png",
           "alt": "Küçük n ile l harflerinin tabanında dirsekli ve dirseksiz geçişler işaretlenir.",
-          "captionHtml": "n’de serif gövdeye dirseğin kavsiyle yumuşak bağlanırken l’de aynı geçiş keskin bir köşeyle gerçekleşir.",
-          "captionText": "n’de serif gövdeye dirseğin kavsiyle yumuşak bağlanırken l’de aynı geçiş keskin bir köşeyle gerçekleşir.",
+          "captionHtml": "n'de serif gövdeye kavisle bağlanırken l’de aynı geçiş keskin bir köşeyle gerçekleşir.",
+          "captionText": "n'de serif gövdeye kavisle bağlanırken l’de aynı geçiş keskin bir köşeyle gerçekleşir.",
           "width": 1500,
           "height": 750
         }
@@ -1403,8 +1403,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-eklem.png",
           "alt": "Büyük P harfinin kavisli çizgisinin dikey gövdeye alttan bağlandığı yer işaretlenir.",
-          "captionHtml": "P’de eklem kavsin gövdeye bağlandığı yeri, kâse ise odayı çevreleyen kavisli çizgiyi adlandırır.",
-          "captionText": "P’de eklem kavsin gövdeye bağlandığı yeri, kâse ise odayı çevreleyen kavisli çizgiyi adlandırır.",
+          "captionHtml": "P'de eklem kasenin gövdeye bağlandığı yer",
+          "captionText": "P'de eklem kasenin gövdeye bağlandığı yer",
           "width": 1500,
           "height": 750
         }
@@ -1452,8 +1452,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-eksen.png",
           "alt": "Küçük o harfinin içinden geçen eksen kesikli çizgiyle işaretlenir.",
-          "captionHtml": "o’da eğik kesikli eksen ile dikey referans çizgisi arasındaki açı, stres açısıdır.",
-          "captionText": "o’da eğik kesikli eksen ile dikey referans çizgisi arasındaki açı, stres açısıdır.",
+          "captionHtml": "o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.",
+          "captionText": "o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.",
           "width": 1500,
           "height": 750
         }
@@ -1556,8 +1556,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-gaga.png",
           "alt": "Büyük S ve T harflerinin üstündeki kama biçimli uçlar işaretlenir.",
-          "captionHtml": "S ve T’de çizginin sonundaki kama biçimli çıkıntı, harfin üst ucuna sivri bir bitiş kazandırır.",
-          "captionText": "S ve T’de çizginin sonundaki kama biçimli çıkıntı, harfin üst ucuna sivri bir bitiş kazandırır.",
+          "captionHtml": "S ve T harflerinin üst vuruş uçlarında yer alan gaga, kola ve çizgi sonuna sivri bir bitiş kazandırır.",
+          "captionText": "S ve T harflerinin üst vuruş uçlarında yer alan gaga, kola ve çizgi sonuna sivri bir bitiş kazandırır.",
           "width": 1500,
           "height": 750
         }
@@ -1723,8 +1723,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-govde.png",
           "alt": "Küçük h harfinin solundaki dikey gövde işaretlenir.",
-          "captionHtml": "h’nin sol gövdesi omzu taşır ve ana hattın üzerinde harfin çıkışı olarak devam eder.",
-          "captionText": "h’nin sol gövdesi omzu taşır ve ana hattın üzerinde harfin çıkışı olarak devam eder.",
+          "captionHtml": "h'deki gövde örneği",
+          "captionText": "h'deki gövde örneği",
           "width": 1500,
           "height": 750
         }
@@ -1840,8 +1840,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-goz.png",
           "alt": "Küçük e harfinin üst bölümündeki kapalı iç boşluk işaretlenir.",
-          "captionHtml": "Küçük e’nin yatay çizgisi gözün alt sınırını kapatarak onu alttaki açık odadan ayırır.",
-          "captionText": "Küçük e’nin yatay çizgisi gözün alt sınırını kapatarak onu alttaki açık odadan ayırır.",
+          "captionHtml": "e'deki göz örneği",
+          "captionText": "e'deki göz örneği",
           "width": 1500,
           "height": 750
         }
@@ -2197,8 +2197,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-inis-hatti.png",
           "alt": "Büyük P ile küçük p yan yana gösterilir ve p’nin ulaştığı alt hiza işaretlenir.",
-          "captionHtml": "P’nin gövdesi taban hattına otururken p’nin taban hattının altına uzanan gövdesi iniş hattına kadar iner.",
-          "captionText": "P’nin gövdesi taban hattına otururken p’nin taban hattının altına uzanan gövdesi iniş hattına kadar iner.",
+          "captionHtml": "p’nin taban hattının altına uzanan gövdesi iniş hattına kadar iner.",
+          "captionText": "p’nin taban hattının altına uzanan gövdesi iniş hattına kadar iner.",
           "width": 1500,
           "height": 750
         }
@@ -2250,8 +2250,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-kanca.png",
           "alt": "Küçük f harfinin üstte sağa kıvrılan ucu işaretlenir.",
-          "captionHtml": "f’nin düz gövdesi üstte sağa dönerek kancayı oluşturur ve kavis serbest bir terminalle sonlanır.",
-          "captionText": "f’nin düz gövdesi üstte sağa dönerek kancayı oluşturur ve kavis serbest bir terminalle sonlanır.",
+          "captionHtml": "f’nin gövdesi sağa dönerek kancayı oluşturur ve kavis bir terminalle sonlanır.",
+          "captionText": "f’nin gövdesi sağa dönerek kancayı oluşturur ve kavis bir terminalle sonlanır.",
           "width": 1500,
           "height": 750
         }
@@ -2441,8 +2441,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-kemer.png",
           "alt": "Küçük m harfinin dikey çizgileri arasında yükselen üst kavisler işaretlenir.",
-          "captionHtml": "m’deki iki kemer komşu gövdeleri birbirine bağlar ve ortadaki gövde her iki kavsi taşır.",
-          "captionText": "m’deki iki kemer komşu gövdeleri birbirine bağlar ve ortadaki gövde her iki kavsi taşır.",
+          "captionHtml": "m’deki iki kemer komşu gövdeleri birbirine bağlar.",
+          "captionText": "m’deki iki kemer komşu gövdeleri birbirine bağlar.",
           "width": 1500,
           "height": 750
         }
@@ -2584,8 +2584,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-kol.png",
           "alt": "Büyük F harfinin yatay kolları ve büyük K harfinin yukarı eğimli kolu işaretlenir.",
-          "captionHtml": "F’nin yatay uzantıları ve K’nin yukarı eğimli çizgisi, kolun gövdeye farklı açılarla bağlanabildiğini gösterir.",
-          "captionText": "F’nin yatay uzantıları ve K’nin yukarı eğimli çizgisi, kolun gövdeye farklı açılarla bağlanabildiğini gösterir.",
+          "captionHtml": "F’nin yatay çizgileri ve K’nin yukarı eğimli çizgisi, kolun gövdeye farklı açılarla bağlanabildiğini gösterir.",
+          "captionText": "F’nin yatay çizgileri ve K’nin yukarı eğimli çizgisi, kolun gövdeye farklı açılarla bağlanabildiğini gösterir.",
           "width": 1500,
           "height": 750
         }
@@ -2678,8 +2678,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-koyuluk.png",
           "alt": "Roboto Serif’in küçük c harfi, ortak x-yüksekliği ve taban hattı kılavuzlarında solda Grad 0, sağda daha kalın kavisli Grad 100 biçimiyle gösterilir.",
-          "captionHtml": "Kavsin içe doğru kalınlaşması, harfin dış genişliğini korurken iç boşluğunu daraltır ve algılanan koyuluğunu artırır.",
-          "captionText": "Kavsin içe doğru kalınlaşması, harfin dış genişliğini korurken iç boşluğunu daraltır ve algılanan koyuluğunu artırır.",
+          "captionHtml": "İki farklı GRAD ekseni, c'nin farklı koyuluk değerini gösterir.",
+          "captionText": "İki farklı GRAD ekseni, c'nin farklı koyuluk değerini gösterir.",
           "width": 1500,
           "height": 750
         }
@@ -3035,8 +3035,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-omuz.png",
           "alt": "Küçük n harfinin gövdesinden sağa doğru kıvrılan üst bölümü işaretlenir.",
-          "captionHtml": "n’nin omzu dikey gövdeden doğar ve sağa dönerek harfin üst dış sınırını oluşturur.",
-          "captionText": "n’nin omzu dikey gövdeden doğar ve sağa dönerek harfin üst dış sınırını oluşturur.",
+          "captionHtml": "n’nin omzu ana gövdeden doğar ve sağa dönerek komşu çizgiyle birleşir.",
+          "captionText": "n’nin omzu ana gövdeden doğar ve sağa dönerek komşu çizgiyle birleşir.",
           "width": 1500,
           "height": 750
         }
@@ -3371,8 +3371,8 @@
         {
           "src": "assets/gorseller/ttt-sozluk-sans.png",
           "alt": "Büyük P harfinin gövde ve çizgi uçlarında serif bulunmaz.",
-          "captionHtml": "P’nin gövdesi tabanda düz biter ve Serif maddesindeki çıkıntılı uç yapısını taşımaz.",
-          "captionText": "P’nin gövdesi tabanda düz biter ve Serif maddesindeki çıkıntılı uç yapısını taşımaz.",
+          "captionHtml": "P’nin gövdesi tabanda düz bir şekilde oturur, serif yapısını taşımaz.",
+          "captionText": "P’nin gövdesi tabanda düz bir şekilde oturur, serif yapısını taşımaz.",
           "width": 1500,
           "height": 750
         }
