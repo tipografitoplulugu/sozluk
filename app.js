@@ -4,6 +4,7 @@
   var VIEW_STORAGE_KEY = 'ttt-sozluk-view';
   var THEME_STORAGE_KEY = 'ttt-theme';
   var NAV_STATE_KEY = 'ttt-sozluk-nav-state';
+  var DISCOVER_HISTORY_KEY = 'ttt-sozluk-discover-history';
 
   var trCollator = new Intl.Collator('tr-TR', { sensitivity: 'base', numeric: true });
   var mobileToolbar = window.matchMedia('(max-width: 1100px)');
@@ -18,8 +19,7 @@
     letter: null,
     sort: 'az',
     view: 'list',
-    illustratedTerms: [],
-    spotlightSlug: null,
+    discoverHistory: null,
   };
   var searchQuery = null;
   var renderedResults = { layout: '', query: '' };
@@ -33,11 +33,12 @@
     heroUpdatedAt: document.getElementById('hero-updated-at'),
     discoverBtn: document.getElementById('discover-term-btn'),
     discoverPanel: document.getElementById('discover-panel'),
+    discoverBody: document.getElementById('discover-panel-body'),
     discoverShuffle: document.getElementById('discover-shuffle'),
     discoverClose: document.getElementById('discover-close'),
     discoverMediaLink: document.getElementById('discover-media-link'),
     discoverFrame: document.getElementById('discover-frame'),
-    discoverImg: document.getElementById('discover-img'),
+    discoverTitle: document.getElementById('discover-title'),
     discoverTitleLink: document.getElementById('discover-title-link'),
     discoverEnglish: document.getElementById('discover-english'),
     discoverExcerpt: document.getElementById('discover-excerpt'),
@@ -299,58 +300,57 @@
   }
 
   /* Prepare searchable index */
+  function searchField(source, text, options) {
+    options = options || {};
+    var normalize = options.english ? normalizeEn : normalizeTr;
+    var value = normalize(text);
+    var compact = compactPhrase(normalize(options.compactText || text));
+    return {
+      source: source,
+      text: text,
+      visible: Boolean(options.visible),
+      english: Boolean(options.english),
+      value: value,
+      folded: foldAscii(value),
+      compact: compact,
+      compactAscii: foldAscii(compact),
+    };
+  }
+
   function indexTerms(terms) {
     return terms.map(function (entry) {
-      var parts = [];
-      entry.paragraphs.forEach(function (p) {
-        parts.push(p.text);
+      var fields = [
+        searchField('title', entry.term, {
+          visible: true,
+          compactText: entry.term.replace(/\s+\([^)]*\)$/, ''),
+        }),
+        searchField('summary', entry.summaryText, { visible: true }),
+      ];
+      entry.englishList.forEach(function (text) {
+        fields.push(searchField('english', text, { visible: true, english: true }));
       });
-      entry.senses.forEach(function (s) {
-        parts.push(s.text);
-        s.examples.forEach(function (ex) {
-          parts.push(ex.text);
-        });
+      (entry.searchAliases || []).forEach(function (text) {
+        fields.push(searchField('alias', text));
       });
-      entry.examples.forEach(function (ex) {
-        parts.push(ex.text);
+      (entry.englishSearchAliases || []).forEach(function (text) {
+        fields.push(searchField('alias', text, { english: true }));
       });
-      entry.notes.forEach(function (n) {
-        parts.push(n.text);
+      entry.paragraphs.concat(entry.senses).forEach(function (part) {
+        if (part.text !== entry.summaryText) fields.push(searchField('summary', part.text));
       });
-      (entry.footnotes || []).forEach(function (fn) {
-        parts.push(fn.text);
+      // When a name occurs in both a note and its citation, show the citation.
+      (entry.footnotes || []).forEach(function (part) {
+        fields.push(searchField('footnote', part.text));
       });
-      if (!parts.includes(entry.summaryText)) parts.unshift(entry.summaryText);
-
-      var title = normalizeTr(entry.term);
-      var aliases = (entry.searchAliases || []).map(normalizeTr);
-      var english = entry.englishList.map(normalizeEn);
-      var englishAliases = (entry.englishSearchAliases || []).map(normalizeEn);
-      var body = normalizeTr(parts.join(' '));
-      // Only match whole titles and equivalents when ignoring separators.
-      var compact = {
-        title: compactPhrase(title.replace(/\s+\([^)]*\)$/, '')),
-        aliases: aliases.map(compactPhrase),
-        english: english.map(compactPhrase),
-        englishAliases: englishAliases.map(compactPhrase),
-      };
+      entry.notes.forEach(function (part) {
+        fields.push(searchField('note', part.text));
+      });
+      entry.examples.concat(entry.senses.flatMap(function (sense) { return sense.examples; })).forEach(function (part) {
+        fields.push(searchField('example', part.text));
+      });
 
       return Object.assign({}, entry, {
-        _search: { title: title, aliases: aliases, english: english, englishAliases: englishAliases, body: body },
-        _ascii: {
-          title: foldAscii(title),
-          aliases: aliases.map(foldAscii),
-          english: english.map(foldAscii),
-          englishAliases: englishAliases.map(foldAscii),
-          body: foldAscii(body),
-        },
-        _compact: compact,
-        _compactAscii: {
-          title: foldAscii(compact.title),
-          aliases: compact.aliases.map(foldAscii),
-          english: compact.english.map(foldAscii),
-          englishAliases: compact.englishAliases.map(foldAscii),
-        },
+        _searchFields: fields,
         _editorialAliases: (entry.editorialAliases || []).map(normalizeTr).map(compactPhrase),
       });
     });
@@ -480,41 +480,55 @@
     };
   }
 
-  function matchesCompactPhrase(index, tr, en) {
-    return Boolean(
-      (tr && (index.title === tr || index.aliases.includes(tr))) ||
-      (en && (index.english.includes(en) || index.englishAliases.includes(en)))
-    );
-  }
-
-  function matchesToken(index, tr, en) {
-    return Boolean(
-      (tr && (index.title.includes(tr) || index.body.includes(tr) ||
-        index.aliases.some(function (field) { return field.includes(tr); }))) ||
-      (en && (index.english.some(function (field) { return field.includes(en); }) ||
-        index.englishAliases.some(function (field) { return field.includes(en); })))
-    );
+  function matchesCompactField(field, query) {
+    var compact = field.english ? query.compactEn : query.compactTr;
+    var ascii = field.english ? query.compactAsciiEn : query.compactAsciiTr;
+    return Boolean((compact && field.compact === compact) || (ascii && field.compactAscii === ascii));
   }
 
   function matchesQuery(entry, query) {
-    if (query.symbolTerm) return entry === query.symbolTerm;
-    return matchesCompactPhrase(entry._compact, query.compactTr, query.compactEn) ||
-      matchesCompactPhrase(entry._compactAscii, query.compactAsciiTr, query.compactAsciiEn) ||
-      query.tokens.every(function (token) {
-        return matchesToken(entry._search, token.tr, token.en) ||
-          (token.folded && matchesToken(entry._ascii, token.folded, token.folded));
+    if (query.symbolTerm) {
+      return entry === query.symbolTerm
+        ? { field: searchField('symbol', query.text), whole: true } : null;
+    }
+    if (!query.tokens.length) return { field: null, whole: false };
+
+    var compact = entry._searchFields.find(function (field) {
+      return ['title', 'english', 'alias'].includes(field.source) && matchesCompactField(field, query);
+    });
+    var tokenFields = query.tokens.map(function (token) {
+      return entry._searchFields.find(function (field) {
+        var value = field.english ? token.en : token.tr;
+        return (value && field.value.includes(value)) ||
+          (token.folded && field.folded.includes(token.folded));
       });
+    });
+
+    // Prefer original text that already explains the match on the result.
+    if (compact && (compact.visible || !tokenFields.every(function (field) { return field && field.visible; }))) {
+      return { field: compact, whole: true };
+    }
+    if (tokenFields.every(Boolean)) {
+      return {
+        field: tokenFields.find(function (field) { return !field.visible; }) || tokenFields[0],
+        whole: false,
+      };
+    }
+    return null;
   }
 
   function computeFilteredTerms(query, letter) {
-    var items = state.terms.filter(function (entry) {
-      return (!letter || entry.letter === letter) && matchesQuery(entry, query);
+    var items = [];
+    state.terms.forEach(function (entry) {
+      if (letter && entry.letter !== letter) return;
+      var match = matchesQuery(entry, query);
+      if (match) items.push({ entry: entry, match: match });
     });
 
     return items.sort(function (a, b) {
       return state.sort === 'za'
-        ? trCollator.compare(b.term, a.term)
-        : trCollator.compare(a.term, b.term);
+        ? trCollator.compare(b.entry.term, a.entry.term)
+        : trCollator.compare(a.entry.term, b.entry.term);
     });
   }
 
@@ -525,11 +539,12 @@
     var bestPriority = 0;
     state.terms.forEach(function (entry) {
       var priority = 0;
-      if (entry._search.title === query.tr || entry._compact.title === query.compactTr ||
-          entry._compactAscii.title === query.compactAsciiTr) {
+      var title = entry._searchFields[0];
+      if (title.value === query.tr || matchesCompactField(title, query)) {
         priority = 3;
-      } else if (entry._compact.english.includes(query.compactEn) ||
-                 entry._compactAscii.english.includes(query.compactAsciiEn)) {
+      } else if (entry._searchFields.some(function (field) {
+        return field.source === 'english' && matchesCompactField(field, query);
+      })) {
         priority = 2;
       } else if (entry._editorialAliases.includes(query.compactTr) ||
                  entry._editorialAliases.some(function (alias) {
@@ -591,14 +606,14 @@
   }
 
   /* Match normalized text while escaping and marking the original characters. */
-  function highlightPlainText(text, query, isEnglish) {
+  function highlightRanges(text, query, isEnglish) {
     var pattern = isEnglish ? query.enPattern : query.trPattern;
-    if (!pattern) return escapeHtml(text);
+    if (!pattern) return [];
 
     var normalize = isEnglish ? normalizeEn : normalizeTr;
     var normalized = normalize(text);
     var matches = Array.from(normalized.matchAll(pattern));
-    if (!matches.length) return escapeHtml(text);
+    if (!matches.length) return [];
 
     var offsets = null;
     if (normalized.length !== text.length || text !== text.normalize('NFC')) {
@@ -612,7 +627,7 @@
           offsets.push({ start: segment.index, end: end });
         }
       }
-      if (offsets.length !== normalized.length) return escapeHtml(text);
+      if (offsets.length !== normalized.length) return [];
     }
 
     var ranges = [];
@@ -627,6 +642,10 @@
         ranges.push({ start: start, end: end });
       }
     });
+    return ranges;
+  }
+
+  function markRanges(text, ranges) {
     var result = '';
     var lastIndex = 0;
     ranges.forEach(function (range) {
@@ -637,21 +656,74 @@
     return result + escapeHtml(text.slice(lastIndex));
   }
 
-  function createCardElement(entry, query) {
+  function renderMatchText(text, query, isEnglish, wholeText) {
+    var start = wholeText ? text.indexOf(wholeText) : -1;
+    var ranges = start === -1
+      ? highlightRanges(text, query, isEnglish)
+      : [{ start: start, end: start + wholeText.length }];
+    return markRanges(text, ranges);
+  }
+
+  function renderSnippet(text, ranges) {
+    var first = ranges[0];
+    var start = 0;
+    if (first && first.start > 36) {
+      var wordStart = text.lastIndexOf(' ', first.start - 20) + 1;
+      start = wordStart >= first.start - 36 ? wordStart : first.start;
+    }
+    var limit = Math.max(start + 104, first ? first.end + 12 : 0);
+    var end = text.length > limit ? text.lastIndexOf(' ', limit) : text.length;
+    if (end <= start || (first && end < first.end)) end = Math.min(limit, text.length);
+
+    var cropped = ranges.filter(function (range) {
+      return range.start >= start && range.end <= end;
+    }).map(function (range) {
+      return { start: range.start - start, end: range.end - start };
+    });
+    return (start ? '…' : '') + markRanges(text.slice(start, end), cropped) + (end < text.length ? '…' : '');
+  }
+
+  function formatSearchResult(item, query) {
+    var entry = item.entry;
+    var field = item.match.field;
+    var whole = item.match.whole && field && field.text;
+    var title = renderMatchText(entry.term, query, false, field && field.source === 'title' ? whole : '');
+    var english = renderMatchText(entry.englishRaw, query, true, field && field.source === 'english' ? whole : '');
+    var summaryRanges = highlightRanges(entry.summaryText, query, false);
+    var excerpt = summaryRanges.length ? renderSnippet(entry.summaryText, summaryRanges) : escapeHtml(entry.summaryText);
+
+    if (field && !field.visible && (field.source !== 'symbol' || !summaryRanges.length)) {
+      var labels = {
+        alias: 'Eşleşen karşılık',
+        summary: 'Tanım',
+        note: 'Not',
+        example: 'Örnek',
+        footnote: 'Dipnot',
+        symbol: 'Eşleşen işaret',
+      };
+      var context = whole ? markRanges(field.text, [{ start: 0, end: field.text.length }])
+        : renderSnippet(field.text, highlightRanges(field.text, query, field.english));
+      excerpt = '<span class="search-excerpt-text">' + excerpt + '</span>' +
+        '<span class="search-match-context"><span class="search-match-label">' + labels[field.source] + ':</span> ' +
+        (field.english ? '<span lang="en">' + context + '</span>' : context) + '</span>';
+    }
+    return { title: title, english: english, excerpt: excerpt };
+  }
+
+  function createCardElement(item, query) {
+    var entry = item.entry;
     var card = document.createElement('article');
     card.className = 'term-card';
     card.dataset.slug = entry.slug;
 
     var href = buildTermHref(entry.slug);
-    var titleHtml = highlightPlainText(entry.term, query);
-    var engHtml = highlightPlainText(entry.englishRaw, query, true);
-    var excerptHtml = highlightPlainText(entry.summaryText, query);
+    var formatted = formatSearchResult(item, query);
 
     card.innerHTML =
       '<div class="term-card-top">' +
       '  <div class="term-card-header">' +
       '    <h3 class="term-card-title">' +
-      '      <a class="term-card-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
+      '      <a class="term-card-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + formatted.title + '</a>' +
       '    </h3>' +
       '    <button class="term-card-copy-btn" type="button" data-copy-slug="' + escapeHtml(entry.slug) + '" aria-label="' + escapeHtml(entry.term) + ' bağlantısını kopyala" title="Bağlantıyı kopyala">' +
       '      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -660,8 +732,8 @@
       '      </svg>' +
       '    </button>' +
       '  </div>' +
-      '  <p class="term-english-line" lang="en">' + engHtml + '</p>' +
-      '  <p class="term-card-excerpt">' + excerptHtml + '</p>' +
+      '  <p class="term-english-line" lang="en">' + formatted.english + '</p>' +
+      '  <p class="term-card-excerpt">' + formatted.excerpt + '</p>' +
       '</div>' +
       '<div class="term-card-footer">' +
       '  <span class="term-card-cta" aria-hidden="true">Detay →</span>' +
@@ -670,24 +742,23 @@
     return card;
   }
 
-  function createListRowElement(entry, query) {
+  function createListRowElement(item, query) {
+    var entry = item.entry;
     var row = document.createElement('article');
     row.className = 'term-list-row';
     row.dataset.slug = entry.slug;
 
     var href = buildTermHref(entry.slug);
-    var titleHtml = highlightPlainText(entry.term, query);
-    var engHtml = highlightPlainText(entry.englishRaw, query, true);
-    var excerptHtml = highlightPlainText(entry.summaryText, query);
+    var formatted = formatSearchResult(item, query);
 
     row.innerHTML =
       '<div class="term-list-main">' +
       '  <h3 class="term-list-title">' +
-      '    <a class="term-list-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + titleHtml + '</a>' +
+      '    <a class="term-list-link" href="' + escapeHtml(href) + '" data-term-slug="' + escapeHtml(entry.slug) + '">' + formatted.title + '</a>' +
       '  </h3>' +
-      '  <p class="term-list-english" lang="en">' + engHtml + '</p>' +
+      '  <p class="term-list-english" lang="en">' + formatted.english + '</p>' +
       '</div>' +
-      '<p class="term-list-excerpt">' + excerptHtml + '</p>' +
+      '<p class="term-list-excerpt">' + formatted.excerpt + '</p>' +
       '<div class="term-list-meta">' +
       '  <span class="term-list-arrow" aria-hidden="true">→</span>' +
       '</div>';
@@ -704,8 +775,8 @@
     updateEmptyState(items.length, searchQuery);
 
     var shouldGroupByLetter = !text;
-    var layout = JSON.stringify([state.view, shouldGroupByLetter, items.map(function (entry) {
-      return entry.slug;
+    var layout = JSON.stringify([state.view, shouldGroupByLetter, items.map(function (item) {
+      return item.entry.slug;
     })]);
     if (renderedResults.layout === layout) {
       if (renderedResults.query !== text) {
@@ -724,13 +795,14 @@
       var groups = [];
       var groupMap = new Map();
 
-      items.forEach(function (entry) {
+      items.forEach(function (item) {
+        var entry = item.entry;
         if (!groupMap.has(entry.letter)) {
           var group = { letter: entry.letter, items: [] };
           groupMap.set(entry.letter, group);
           groups.push(group);
         }
-        groupMap.get(entry.letter).items.push(entry);
+        groupMap.get(entry.letter).items.push(item);
       });
 
       groups.forEach(function (group) {
@@ -747,11 +819,11 @@
         var container = document.createElement('div');
         container.className = state.view === 'card' ? 'dictionary-grid' : 'dictionary-list';
 
-        group.items.forEach(function (entry) {
+        group.items.forEach(function (item) {
           container.appendChild(
             state.view === 'card'
-              ? createCardElement(entry, searchQuery)
-              : createListRowElement(entry, searchQuery)
+              ? createCardElement(item, searchQuery)
+              : createListRowElement(item, searchQuery)
           );
         });
 
@@ -767,11 +839,11 @@
       var flatContainer = document.createElement('div');
       flatContainer.className = state.view === 'card' ? 'dictionary-grid' : 'dictionary-list';
 
-      items.forEach(function (entry) {
+      items.forEach(function (item) {
         flatContainer.appendChild(
           state.view === 'card'
-            ? createCardElement(entry, searchQuery)
-            : createListRowElement(entry, searchQuery)
+            ? createCardElement(item, searchQuery)
+            : createListRowElement(item, searchQuery)
         );
       });
 
@@ -783,11 +855,11 @@
 
   function refreshHighlights(items, query) {
     els.dictionaryRoot.querySelectorAll('article').forEach(function (article, index) {
-      var entry = items[index];
+      var formatted = formatSearchResult(items[index], query);
       var fields = [
-        [article.querySelector('h3 a'), highlightPlainText(entry.term, query)],
-        [article.querySelector('[lang="en"]'), highlightPlainText(entry.englishRaw, query, true)],
-        [article.querySelector('.term-list-excerpt, .term-card-excerpt'), highlightPlainText(entry.summaryText, query)],
+        [article.querySelector('h3 a'), formatted.title],
+        [article.querySelector('[lang="en"]'), formatted.english],
+        [article.querySelector('.term-list-excerpt, .term-card-excerpt'), formatted.excerpt],
       ];
       fields.forEach(function (field) {
         if (field[0].innerHTML !== field[1]) field[0].innerHTML = field[1];
@@ -796,29 +868,67 @@
   }
 
   /* Discover Term Panel */
-  function openDiscoverPanel(avoidSlug) {
-    if (!els.discoverPanel || !state.illustratedTerms.length) return;
-    var pool = state.illustratedTerms;
-    if (avoidSlug && pool.length > 1) {
-      pool = pool.filter(function (item) {
-        return item.slug !== avoidSlug;
-      });
+  function pickDiscovery() {
+    if (!state.terms.length) return null;
+    if (!state.discoverHistory) {
+      try {
+        var saved = JSON.parse(sessionStorage.getItem(DISCOVER_HISTORY_KEY));
+        state.discoverHistory = Array.isArray(saved)
+          ? saved.filter(function (slug) { return typeof slug === 'string'; }).slice(-8)
+          : [];
+      } catch (error) {
+        state.discoverHistory = [];
+      }
+    }
+
+    var history = state.discoverHistory;
+    var pool = state.terms.filter(function (entry) { return !history.includes(entry.slug); });
+    if (!pool.length) {
+      var last = history[history.length - 1];
+      history = state.terms.length > 1 ? [last] : [];
+      pool = state.terms.filter(function (entry) { return !history.includes(entry.slug); });
     }
     var chosen = pool[Math.floor(Math.random() * pool.length)];
-    if (!chosen || !chosen.images || !chosen.images.length) return;
-    var img = chosen.images[0];
+    state.discoverHistory = history.concat(chosen.slug).slice(-8);
+    try {
+      sessionStorage.setItem(DISCOVER_HISTORY_KEY, JSON.stringify(state.discoverHistory));
+    } catch (error) {
+      // The in-memory history still applies when storage is unavailable.
+    }
+    return chosen;
+  }
+
+  function openDiscoverPanel() {
+    if (!els.discoverPanel) return;
+    var chosen = pickDiscovery();
+    if (!chosen) return;
+    var opening = els.discoverPanel.hidden;
+    var image = chosen.images && chosen.images[0];
     var href = buildTermHref(chosen.slug);
 
-    state.spotlightSlug = chosen.slug;
-    els.discoverMediaLink.href = href;
-    els.discoverMediaLink.dataset.termSlug = chosen.slug;
+    els.discoverMediaLink.hidden = !image;
+    els.discoverBody.classList.toggle('is-text-only', !image);
+    els.discoverFrame.replaceChildren();
+    if (image) {
+      var img = document.createElement('img');
+      img.src = './' + image.src;
+      img.alt = image.alt || chosen.term;
+      img.width = image.width;
+      img.height = image.height;
+      img.draggable = false;
+      img.decoding = 'async';
+      els.discoverMediaLink.href = href;
+      els.discoverMediaLink.dataset.termSlug = chosen.slug;
+      els.discoverFrame.appendChild(img);
+    } else {
+      els.discoverMediaLink.removeAttribute('href');
+      delete els.discoverMediaLink.dataset.termSlug;
+    }
     els.discoverTitleLink.href = href;
     els.discoverTitleLink.dataset.termSlug = chosen.slug;
     els.discoverCta.href = href;
     els.discoverCta.dataset.termSlug = chosen.slug;
 
-    els.discoverImg.src = './' + img.src;
-    els.discoverImg.alt = img.alt || chosen.term;
     els.discoverTitleLink.textContent = chosen.term;
     els.discoverEnglish.textContent = chosen.englishRaw || '';
     els.discoverExcerpt.textContent = chosen.summaryText || '';
@@ -827,7 +937,8 @@
     if (els.discoverBtn) {
       els.discoverBtn.setAttribute('aria-expanded', 'true');
     }
-    announce(chosen.term + ' terimi keşif alanında gösteriliyor.');
+    if (opening) els.discoverTitle.focus();
+    else announce(chosen.term + ' terimi keşif alanında gösteriliyor.');
   }
 
   function closeDiscoverPanel(restoreFocus) {
@@ -995,15 +1106,11 @@
     });
 
     if (els.discoverBtn) {
-      els.discoverBtn.addEventListener('click', function () {
-        openDiscoverPanel(state.spotlightSlug);
-      });
+      els.discoverBtn.addEventListener('click', openDiscoverPanel);
     }
 
     if (els.discoverShuffle) {
-      els.discoverShuffle.addEventListener('click', function () {
-        openDiscoverPanel(state.spotlightSlug);
-      });
+      els.discoverShuffle.addEventListener('click', openDiscoverPanel);
     }
 
     if (els.discoverClose) {
@@ -1065,10 +1172,6 @@
         if (state.meta.lastUpdated) {
           els.heroUpdatedAt.textContent = 'SON GÜNCELLEME: ' + state.meta.lastUpdated.toLocaleUpperCase('tr-TR');
         }
-
-        state.illustratedTerms = state.terms.filter(function (t) {
-          return Array.isArray(t.images) && t.images.length > 0;
-        });
 
         var savedScrollY = restoreNavState();
         renderAlphabetBar();

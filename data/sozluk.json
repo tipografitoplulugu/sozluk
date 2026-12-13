@@ -311,7 +311,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "govde",
+          "term": "Gövde"
+        },
+        {
+          "slug": "taban-hatti-zemin",
+          "term": "Taban Hattı (Zemin)"
+        }
+      ]
     },
     {
       "term": "Bacak",
@@ -347,7 +356,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "kuyruk",
+          "term": "Kuyruk"
+        },
+        {
+          "slug": "kol",
+          "term": "Kol"
+        }
+      ]
     },
     {
       "term": "Bağ",
@@ -919,6 +937,10 @@
         {
           "slug": "ilmik",
           "term": "İlmik"
+        },
+        {
+          "slug": "kulak",
+          "term": "Kulak"
         }
       ],
       "englishSearchAliases": [
@@ -1072,7 +1094,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "eklem",
+          "term": "Eklem"
+        }
+      ]
     },
     {
       "term": "Dip",
@@ -1161,7 +1188,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "serif",
+          "term": "Serif"
+        },
+        {
+          "slug": "govde",
+          "term": "Gövde"
+        }
+      ]
     },
     {
       "term": "Diyakritik",
@@ -1373,7 +1409,20 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "govde",
+          "term": "Gövde"
+        },
+        {
+          "slug": "diken",
+          "term": "Diken"
+        },
+        {
+          "slug": "kirpma",
+          "term": "Kırpma"
+        }
+      ]
     },
     {
       "term": "Eksen",
@@ -1468,7 +1517,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [],
+      "related": [
+        {
+          "slug": "x-yuksekligi",
+          "term": "x-yüksekliği"
+        }
+      ],
       "englishSearchAliases": [
         "old-style figures",
         "text figures"
@@ -1508,7 +1562,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "terminal",
+          "term": "Terminal"
+        }
+      ]
     },
     {
       "term": "Genişleme",
@@ -1738,7 +1797,20 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "ayak",
+          "term": "Ayak"
+        },
+        {
+          "slug": "dirsek",
+          "term": "Dirsek"
+        },
+        {
+          "slug": "eklem",
+          "term": "Eklem"
+        }
+      ]
     },
     {
       "term": "Göz",
@@ -2090,7 +2162,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "kuyruk",
+          "term": "Kuyruk"
+        }
+      ]
     },
     {
       "term": "İniş Hattı",
@@ -2179,7 +2256,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "terminal",
+          "term": "Terminal"
+        }
+      ]
     },
     {
       "term": "Karaharf",
@@ -2412,7 +2494,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [],
+      "related": [
+        {
+          "slug": "eklem",
+          "term": "Eklem"
+        }
+      ],
       "searchAliases": [
         "mürekkep tuzağı"
       ],
@@ -2552,7 +2639,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": true,
-      "related": []
+      "related": [
+        {
+          "slug": "bacak",
+          "term": "Bacak"
+        },
+        {
+          "slug": "kopru",
+          "term": "Köprü"
+        }
+      ]
     },
     {
       "term": "Koyuluk",
@@ -2640,7 +2736,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "kol",
+          "term": "Kol"
+        }
+      ]
     },
     {
       "term": "Kulak",
@@ -2676,7 +2777,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "cift-katli-yapi",
+          "term": "Çift Katlı Yapı"
+        }
+      ]
     },
     {
       "term": "Kuyruk",
@@ -2718,7 +2824,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "bacak",
+          "term": "Bacak"
+        },
+        {
+          "slug": "inis",
+          "term": "İniş"
+        }
+      ]
     },
     {
       "term": "Küçük Harf",
@@ -2790,7 +2905,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "serif",
+          "term": "Serif"
+        }
+      ]
     },
     {
       "term": "Nokta",
@@ -3248,7 +3368,12 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [],
+      "related": [
+        {
+          "slug": "serif",
+          "term": "Serif"
+        }
+      ],
       "searchAliases": [
         "Serifsiz"
       ],
@@ -3351,7 +3476,20 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": [],
+      "related": [
+        {
+          "slug": "dirsek",
+          "term": "Dirsek"
+        },
+        {
+          "slug": "levha-serif",
+          "term": "Levha Serif"
+        },
+        {
+          "slug": "sans-serif",
+          "term": "Sans Serif"
+        }
+      ],
       "searchAliases": [
         "tırnak"
       ]
@@ -3500,6 +3638,10 @@
         {
           "slug": "punto",
           "term": "Punto"
+        },
+        {
+          "slug": "ayak",
+          "term": "Ayak"
         }
       ],
       "searchAliases": [
@@ -3773,6 +3915,14 @@
         {
           "slug": "bitis",
           "term": "Bitiş"
+        },
+        {
+          "slug": "gaga",
+          "term": "Gaga"
+        },
+        {
+          "slug": "kanca",
+          "term": "Kanca"
         }
       ]
     },
@@ -4075,6 +4225,10 @@
         {
           "slug": "buyuk-harf-yuksekligi",
           "term": "Büyük Harf Yüksekliği"
+        },
+        {
+          "slug": "eski-bicem-rakamlar",
+          "term": "Eski Biçem Rakamlar"
         }
       ]
     },

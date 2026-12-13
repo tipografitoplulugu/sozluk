@@ -518,6 +518,14 @@ select {
   display: block;
 }
 
+.discover-media-link[hidden] {
+  display: none;
+}
+
+.discover-panel-body.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .discover-frame {
   background: #FFFFFF;
   border: 1px solid var(--line);
@@ -919,12 +927,13 @@ select {
 }
 
 .term-card-excerpt {
+  --excerpt-lines: 4;
   margin: 0;
   font-size: 0.93rem;
   line-height: 1.6;
   color: var(--ink);
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: var(--excerpt-lines);
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1011,14 +1020,45 @@ select {
 }
 
 .term-list-excerpt {
+  --excerpt-lines: 2;
   margin: 0;
   font-size: 0.91rem;
   line-height: 1.55;
   color: var(--muted);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: var(--excerpt-lines);
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.term-card-excerpt:has(mark, .search-match-context),
+.term-list-excerpt:has(mark, .search-match-context) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.search-excerpt-text {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--excerpt-lines);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-excerpt-text:has(mark) {
+  display: block;
+}
+
+.search-match-context {
+  display: block;
+  margin-top: 0.3em;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.search-match-label {
+  font-family: var(--font-mono);
+  color: var(--muted);
 }
 
 .term-list-meta {
