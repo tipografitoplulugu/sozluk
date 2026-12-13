@@ -12,6 +12,7 @@ import shutil
 import struct
 import sys
 import urllib.parse
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -293,15 +294,6 @@ def parse_footer_section(footer_text: str) -> str:
     return m.group(1).strip() if m else cleaned
 
 
-def format_apa7_date(last_updated: str) -> str:
-    """Convert a Turkish date like '1 Kasım 2026' into APA 7 format '(2026, 1 Kasım)'."""
-    cleaned = (last_updated or "").strip()
-    m = re.match(r"^(\d{1,2}\s+\S+)\s+(\d{4})$", cleaned)
-    if m:
-        return f"({m.group(2)}, {m.group(1)})"
-    return "(t.y.)"
-
-
 TR_MONTHS = {
     "ocak": "01",
     "şubat": "02",
@@ -316,6 +308,12 @@ TR_MONTHS = {
     "kasım": "11",
     "aralık": "12",
 }
+
+
+def format_access_date(day: date) -> str:
+    """Format the fallback access date in Turkish."""
+    month = next(name for name, number in TR_MONTHS.items() if number == f"{day.month:02d}")
+    return f"{day.day} {month.capitalize()} {day.year}"
 
 
 def format_iso_date(last_updated: str) -> str:
@@ -1016,7 +1014,7 @@ def render_term_page_html(
     entry: dict[str, Any],
     prev_entry: dict[str, Any] | None,
     next_entry: dict[str, Any] | None,
-    last_updated: str = "",
+    access_date: str,
     asset_versions: dict[str, str] | None = None,
 ) -> str:
     """Render a standalone static HTML page for a single dictionary term."""
@@ -1271,8 +1269,8 @@ def render_term_page_html(
           </svg>
         </summary>
         <div class="term-citation-body">
-          <p id="apa-citation-text" class="term-citation-text" data-citation-plain="Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=True)}. {term_attr}. Tipografi Sözlüğü içinde. {canonical_url}">
-            Türkçe Tipografi Topluluğu. {html.escape(format_apa7_date(last_updated), quote=False)}. {term_escaped}. <em>Tipografi Sözlüğü</em> içinde. <span class="term-citation-url">{canonical_url}</span>
+          <p id="apa-citation-text" class="term-citation-text">
+            Türkçe Tipografi Topluluğu. (t.y.). {term_escaped}. <em>Tipografi Sözlüğü</em> içinde. Erişim tarihi: <span class="apa-access-date">{access_date}</span>, <span class="term-citation-url">{canonical_url}</span>
           </p>
           <button id="apa-copy-btn" class="term-action-btn" type="button">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1327,7 +1325,6 @@ def render_term_redirect_html(target_entry: dict[str, Any]) -> str:
 def write_term_pages(
     target_dir: Path,
     terms: list[dict[str, Any]],
-    last_updated: str = "",
     asset_versions: dict[str, str] | None = None,
 ) -> None:
     """Generate all static per-term HTML pages under target_dir/<slug>/index.html."""
@@ -1335,6 +1332,7 @@ def write_term_pages(
         shutil.rmtree(target_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
 
+    access_date = format_access_date(date.today())
     sorted_terms = sorted(terms, key=lambda t: tr_sort_key(t["term"]))
     for idx, entry in enumerate(sorted_terms):
         prev_entry = sorted_terms[idx - 1] if idx > 0 else None
@@ -1342,7 +1340,7 @@ def write_term_pages(
         page_dir = target_dir / entry["slug"]
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(
-            render_term_page_html(entry, prev_entry, next_entry, last_updated, asset_versions),
+            render_term_page_html(entry, prev_entry, next_entry, access_date, asset_versions),
             encoding="utf-8",
         )
 
@@ -1589,7 +1587,7 @@ def write_dist_bundle(
         "style.css": style_version,
         "term.js": term_js_version,
     }
-    write_term_pages(safe_dist_dir / "terim", terms, last_updated, dist_versions)
+    write_term_pages(safe_dist_dir / "terim", terms, dist_versions)
     (safe_dist_dir / "sitemap.xml").write_text(render_sitemap_xml(payload), encoding="utf-8")
     (safe_dist_dir / "404.html").write_text(render_404_page_html(dist_versions), encoding="utf-8")
 
@@ -1628,8 +1626,7 @@ def main() -> int:
         "term.js": file_short_hash(ROOT_DIR / "term.js"),
         "data/sozluk.json": file_short_hash(DATA_JSON),
     }
-    last_updated = payload["meta"].get("lastUpdated", "")
-    write_term_pages(TERIM_DIR, payload["terms"], last_updated, asset_versions)
+    write_term_pages(TERIM_DIR, payload["terms"], asset_versions)
     print(
         f"BUILT data/sozluk.json + {stats['terms']} term pages: {stats['images']} illustrated, "
         f"{stats['notes']} notes, {stats['multiSense']} multi-sense, {stats['examples']} examples, "

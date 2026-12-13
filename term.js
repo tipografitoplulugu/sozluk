@@ -73,48 +73,27 @@
     });
   }
 
-  function copyCitation(plainText, htmlText) {
-    if (
-      navigator.clipboard &&
-      typeof navigator.clipboard.write === 'function' &&
-      typeof window.ClipboardItem === 'function'
-    ) {
-      try {
-        var item = new window.ClipboardItem({
-          'text/plain': new Blob([plainText], { type: 'text/plain' }),
-          'text/html': new Blob([htmlText], { type: 'text/html' }),
-        });
-        return navigator.clipboard.write([item]).then(
-          function () {
-            return true;
-          },
-          function () {
-            if (typeof navigator.clipboard.writeText === 'function') {
-              return navigator.clipboard.writeText(plainText).then(
-                function () {
-                  return true;
-                },
-                function () {
-                  return fallbackCopy(plainText);
-                }
-              );
-            }
-            return fallbackCopy(plainText);
-          }
-        );
-      } catch (e) {}
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(plainText).then(
+  function copyCitation(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(
         function () {
           return true;
         },
         function () {
-          return fallbackCopy(plainText);
+          return fallbackCopy(text);
         }
       );
     }
-    return fallbackCopy(plainText);
+    return fallbackCopy(text);
+  }
+
+  function updateApaAccessDate() {
+    var accessDate = apaCitationEl.querySelector('.apa-access-date');
+    if (accessDate) {
+      accessDate.textContent = new Intl.DateTimeFormat('tr-TR', {
+        day: 'numeric', month: 'long', year: 'numeric',
+      }).format(new Date());
+    }
   }
 
   syncThemeUi();
@@ -123,11 +102,12 @@
     themeToggle.addEventListener('click', toggleTheme);
   }
 
+  if (apaCitationEl) updateApaAccessDate();
+
   if (apaCopyBtn && apaCopyLabel && apaCitationEl) {
     apaCopyBtn.addEventListener('click', function () {
-      var plain = apaCitationEl.dataset.citationPlain || apaCitationEl.textContent.trim();
-      var html = '<span>' + apaCitationEl.innerHTML.trim() + '</span>';
-      copyCitation(plain, html).then(function (ok) {
+      updateApaAccessDate();
+      copyCitation(apaCitationEl.textContent.trim()).then(function (ok) {
         if (!ok) return;
         apaCopyBtn.classList.add('is-copied');
         apaCopyLabel.textContent = 'Kopyalandı';
