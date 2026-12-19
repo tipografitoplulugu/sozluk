@@ -718,7 +718,7 @@ Küçük *o*, *h*, *n* harfleri ile çift katlı küçük *a* harfinde olduğu g
 ### Yazıevi
 Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, geliştiren ve yayımlayan kuruluş.
 
-> ☞ İngilizce-Türkçe sözlüklerde “type foundry” genellikle “hurufat dökümhanesi” veya “harf dökümhanesi” olarak yer alır. Bu karşılıklar hurufat dökümüne dayalı tarihî üretim modelini yansıtır. Terim bugün dijital ortamda üretim yapan yapılar için de kullanıldığından, üretim biçimini belirtmeyen bir karşılığa ihtiyaç var. Türkçe Tipografi Topluluğu (TTT) olarak “type” kavramının karşılığında “yazı” kökünü benimsedik ve terimleri tek tek değil, bir sistem olarak ele alıyoruz (yazıyüzü, yazı tasarımcısı, yazı numunesi gibi). Bu sistemin içinde “type foundry” için [yazıevi](https://tipografitoplulugu.github.io/sozluk/) terimini öneriyoruz.
+> ☞ İngilizce-Türkçe sözlüklerde “type foundry” genellikle “hurufat dökümhanesi” veya “harf dökümhanesi” olarak yer alır. Bu karşılıklar hurufat dökümüne dayalı tarihî üretim modelini yansıtır. Terim bugün dijital ortamda üretim yapan yapılar için de kullanıldığından, üretim biçimini belirtmeyen bir karşılığa ihtiyaç var. Türkçe Tipografi Topluluğu (TTT) olarak “type” kavramının karşılığında “yazı” kökünü benimsedik ve terimleri tek tek değil, bir sistem olarak ele alıyoruz (yazıyüzü, yazı tasarımcısı, yazı numunesi gibi). Bu sistemin içinde “type foundry” için yazıevi terimini öneriyoruz.
 
 **İng.** *type foundry*
 
