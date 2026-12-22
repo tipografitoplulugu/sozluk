@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 90
+**Sözlükte yer alan terim sayısı:** 91
 
 ---
 
@@ -435,6 +435,14 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 [^2]: Strizver, I. (2006). *Type rules!: The designer’s guide to professional typography* (2nd ed.). John Wiley & Sons.
 [^3]: Carter, R., Meggs, P. B., Day, B., Maxa, S., & Sanders, M. (2015). *Typographic design: Form and communication* (6th ed.). John Wiley & Sons.
 [^4]: Bringhurst, R. (1996). *The elements of typographic style* (2nd ed.). Hartley & Marks.
+
+### Kontrast
+![Nyte ve PP Neue Machina yazıyüzlerinden iki küçük o yan yana durur. Oklar her harfin üstteki en ince ve yandaki en kalın çizgisini işaretler.](assets/gorseller/ttt-sozluk-kontrast.png)
+*Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.*
+
+Bir karakterin en kalın ve en ince çizgileri arasındaki oran.
+
+**İng.** *contrast*
 
 ### Koyuluk
 ![Roboto Serif’in küçük c harfi, ortak x-yüksekliği ve taban hattı kılavuzlarında solda Grad 0, sağda daha kalın kavisli Grad 100 biçimiyle gösterilir.](assets/gorseller/ttt-sozluk-koyuluk.png)

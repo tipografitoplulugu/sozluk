@@ -3,9 +3,9 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 90,
+    "termCount": 91,
     "lastUpdated": "13 Aralık 2026",
-    "imageCount": 48,
+    "imageCount": 49,
     "noteCount": 41,
     "multiSenseCount": 11,
     "exampleCount": 2,
@@ -53,7 +53,7 @@
       "I": 0,
       "İ": 4,
       "J": 0,
-      "K": 14,
+      "K": 15,
       "L": 1,
       "M": 0,
       "N": 1,
@@ -2668,6 +2668,42 @@
           "term": "Köprü"
         }
       ]
+    },
+    {
+      "term": "Kontrast",
+      "slug": "kontrast",
+      "letter": "K",
+      "summaryText": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran.",
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-kontrast.png",
+          "alt": "Nyte ve PP Neue Machina yazıyüzlerinden iki küçük o yan yana durur. Oklar her harfin üstteki en ince ve yandaki en kalın çizgisini işaretler.",
+          "captionHtml": "Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.",
+          "captionText": "Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.",
+          "width": 1500,
+          "height": 750
+        }
+      ],
+      "paragraphs": [
+        {
+          "html": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran.",
+          "text": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [],
+      "footnotes": [],
+      "englishRaw": "contrast",
+      "englishList": [
+        "contrast"
+      ],
+      "hasImages": true,
+      "hasNote": false,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": []
     },
     {
       "term": "Koyuluk",
