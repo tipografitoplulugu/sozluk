@@ -61,17 +61,19 @@
       "Ö": 0,
       "P": 1,
       "R": 1,
-      "S": 6,
+      "S": 5,
       "Ş": 0,
       "T": 10,
       "U": 2,
       "Ü": 0,
-      "V": 0,
+      "V": 1,
       "X": 1,
       "Y": 7,
       "Z": 0
     },
     "slugRedirects": {
+      "stres": "vurgu",
+      "ters-stres": "ters-vurgu",
       "zemin-taban-hatti": "taban-hatti-zemin"
     }
   },
@@ -1451,9 +1453,9 @@
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-eksen.png",
-          "alt": "Küçük o harfinin içinden geçen eksen kesikli çizgiyle işaretlenir.",
-          "captionHtml": "o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.",
-          "captionText": "o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.",
+          "alt": "Küçük o harfinin içinden geçen eğik ve dikey kesikli çizgiler arasındaki dar açı “vurgu açısı” etiketiyle işaretlenir.",
+          "captionHtml": "o’nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, vurgu açısını ifade eder.",
+          "captionText": "o’nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, vurgu açısını ifade eder.",
           "width": 1500,
           "height": 750
         }
@@ -1481,8 +1483,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Küçük <em>o</em> harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü <a class=\"inline-term-link\" href=\"../stres/\">stresi</a>, dikeyle yaptığı açı ise <strong>stres açısını</strong> ifade eder. <a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a> çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.",
-          "text": "Küçük o harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü stresi, dikeyle yaptığı açı ise stres açısını ifade eder. Kontrast çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir."
+          "html": "Küçük <em>o</em> harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü <a class=\"inline-term-link\" href=\"../vurgu/\">vurguyu</a>, dikeyle yaptığı açı ise <strong>vurgu açısını</strong> ifade eder. <a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a> çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.",
+          "text": "Küçük o harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü vurguyu, dikeyle yaptığı açı ise vurgu açısını ifade eder. Kontrast çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir."
         }
       ],
       "footnotes": [],
@@ -1497,8 +1499,8 @@
       "hasFootnotes": false,
       "related": [
         {
-          "slug": "stres",
-          "term": "Stres"
+          "slug": "vurgu",
+          "term": "Vurgu"
         },
         {
           "slug": "kontrast",
@@ -2705,8 +2707,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Kontrast, çizgi kalınlıkları arasındaki oranı, <a class=\"inline-term-link\" href=\"../stres/\">stres</a> ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük <em>o</em> harfinden birinin <a class=\"inline-term-link\" href=\"../eksen/\">ekseni</a> eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.",
-          "text": "Kontrast, çizgi kalınlıkları arasındaki oranı, stres ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük o harfinden birinin ekseni eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler."
+          "html": "Kontrast, çizgi kalınlıkları arasındaki oranı, <a class=\"inline-term-link\" href=\"../vurgu/\">vurgu</a> ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin vurgu yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük <em>o</em> harfinden birinin <a class=\"inline-term-link\" href=\"../eksen/\">ekseni</a> eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.",
+          "text": "Kontrast, çizgi kalınlıkları arasındaki oranı, vurgu ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin vurgu yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük o harfinden birinin ekseni eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler."
         }
       ],
       "footnotes": [],
@@ -2721,8 +2723,8 @@
       "hasFootnotes": false,
       "related": [
         {
-          "slug": "stres",
-          "term": "Stres"
+          "slug": "vurgu",
+          "term": "Vurgu"
         },
         {
           "slug": "eksen",
@@ -3632,57 +3634,6 @@
       ]
     },
     {
-      "term": "Stres",
-      "slug": "stres",
-      "letter": "S",
-      "summaryText": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
-      "images": [
-        {
-          "src": "assets/gorseller/ttt-sozluk-stres.png",
-          "alt": "Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik stres” ve “dikey stres” yazar.",
-          "captionHtml": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
-          "captionText": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
-          "width": 1500,
-          "height": 750
-        }
-      ],
-      "paragraphs": [
-        {
-          "html": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
-          "text": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü."
-        }
-      ],
-      "senses": [],
-      "examples": [],
-      "notes": [
-        {
-          "hasPointer": true,
-          "html": "<a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a>, en kalın çizginin en ince çizgiye oranıdır. <a class=\"inline-term-link\" href=\"../eksen/\">Eksen</a>, en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.",
-          "text": "Kontrast, en kalın çizginin en ince çizgiye oranıdır. Eksen, en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur."
-        }
-      ],
-      "footnotes": [],
-      "englishRaw": "stress",
-      "englishList": [
-        "stress"
-      ],
-      "hasImages": true,
-      "hasNote": true,
-      "hasMultipleSenses": false,
-      "hasExamples": false,
-      "hasFootnotes": false,
-      "related": [
-        {
-          "slug": "kontrast",
-          "term": "Kontrast"
-        },
-        {
-          "slug": "eksen",
-          "term": "Eksen"
-        }
-      ]
-    },
-    {
       "term": "Taban Hattı (Zemin)",
       "slug": "taban-hatti-zemin",
       "letter": "T",
@@ -4073,24 +4024,24 @@
       ]
     },
     {
-      "term": "Ters Stres",
-      "slug": "ters-stres",
+      "term": "Ters Vurgu",
+      "slug": "ters-vurgu",
       "letter": "T",
-      "summaryText": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.",
+      "summaryText": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan vurgu biçimi.",
       "images": [
         {
-          "src": "assets/gorseller/ttt-sozluk-ters-stres.png",
+          "src": "assets/gorseller/ttt-sozluk-ters-vurgu.png",
           "alt": "İki büyük T aynı taban hattında yan yana durur. Soldaki Savate örneğinde gövde ince, kollar kalındır. Sağdaki Bodoni örneğinde gövde kalın, kollar incedir.",
-          "captionHtml": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.",
-          "captionText": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.",
+          "captionHtml": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters vurguyu gösterir.",
+          "captionText": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters vurguyu gösterir.",
           "width": 1500,
           "height": 750
         }
       ],
       "paragraphs": [
         {
-          "html": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.",
-          "text": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi."
+          "html": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan vurgu biçimi.",
+          "text": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan vurgu biçimi."
         }
       ],
       "senses": [],
@@ -4098,8 +4049,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Geleneksel Latin yazıyüzlerinde büyük <em>T</em> harfinin dikey <a class=\"inline-term-link\" href=\"../govde/\">gövdesi</a> genellikle yatay <a class=\"inline-term-link\" href=\"../kol/\">kollarından</a> daha kalındır. Ters stresli bir <em>T</em> harfinde ise kollar daha kalındır. <a class=\"inline-term-link\" href=\"../stres/\">Stresin</a> yönü değişirken <a class=\"inline-term-link\" href=\"../kontrast/\">kontrast</a> oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için <em>reverse contrast</em> (ters kontrast) ifadesi de kullanılır.",
-          "text": "Geleneksel Latin yazıyüzlerinde büyük T harfinin dikey gövdesi genellikle yatay kollarından daha kalındır. Ters stresli bir T harfinde ise kollar daha kalındır. Stresin yönü değişirken kontrast oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için reverse contrast (ters kontrast) ifadesi de kullanılır."
+          "html": "Geleneksel Latin yazıyüzlerinde büyük <em>T</em> harfinin dikey <a class=\"inline-term-link\" href=\"../govde/\">gövdesi</a> genellikle yatay <a class=\"inline-term-link\" href=\"../kol/\">kollarından</a> daha kalındır. Ters vurgulu bir <em>T</em> harfinde ise kollar daha kalındır. <a class=\"inline-term-link\" href=\"../vurgu/\">Vurgunun</a> yönü değişirken <a class=\"inline-term-link\" href=\"../kontrast/\">kontrast</a> oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için <em>reverse contrast</em> (ters kontrast) ifadesi de kullanılır.",
+          "text": "Geleneksel Latin yazıyüzlerinde büyük T harfinin dikey gövdesi genellikle yatay kollarından daha kalındır. Ters vurgulu bir T harfinde ise kollar daha kalındır. Vurgunun yönü değişirken kontrast oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için reverse contrast (ters kontrast) ifadesi de kullanılır."
         }
       ],
       "footnotes": [],
@@ -4122,13 +4073,16 @@
           "term": "Kol"
         },
         {
-          "slug": "stres",
-          "term": "Stres"
+          "slug": "vurgu",
+          "term": "Vurgu"
         },
         {
           "slug": "kontrast",
           "term": "Kontrast"
         }
+      ],
+      "searchAliases": [
+        "ters stres"
       ]
     },
     {
@@ -4338,6 +4292,60 @@
           "url": "https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044",
           "source": "Medium"
         }
+      ]
+    },
+    {
+      "term": "Vurgu",
+      "slug": "vurgu",
+      "letter": "V",
+      "summaryText": "Bir karakterde kalın ve ince çizgilerin dağılımıyla belirginleşen yön.",
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-vurgu.png",
+          "alt": "Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik vurgu” ve “dikey vurgu” yazar.",
+          "captionHtml": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
+          "captionText": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
+          "width": 1500,
+          "height": 750
+        }
+      ],
+      "paragraphs": [
+        {
+          "html": "Bir karakterde kalın ve ince çizgilerin dağılımıyla belirginleşen yön.",
+          "text": "Bir karakterde kalın ve ince çizgilerin dağılımıyla belirginleşen yön."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "<a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a>, en kalın çizginin en ince çizgiye oranıdır. <a class=\"inline-term-link\" href=\"../eksen/\">Eksen</a>, en ince noktaları birleştiren hayalî doğrudur. Vurgu ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde vurgu genellikle eğiktir. Didone yazıyüzlerinde ise dikey vurgu belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda vurgunun yönünü saptamak güçleşir. Vurgu ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.",
+          "text": "Kontrast, en kalın çizginin en ince çizgiye oranıdır. Eksen, en ince noktaları birleştiren hayalî doğrudur. Vurgu ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde vurgu genellikle eğiktir. Didone yazıyüzlerinde ise dikey vurgu belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda vurgunun yönünü saptamak güçleşir. Vurgu ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur."
+        }
+      ],
+      "footnotes": [],
+      "englishRaw": "stress",
+      "englishList": [
+        "stress"
+      ],
+      "hasImages": true,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "kontrast",
+          "term": "Kontrast"
+        },
+        {
+          "slug": "eksen",
+          "term": "Eksen"
+        }
+      ],
+      "searchAliases": [
+        "stres"
       ]
     },
     {

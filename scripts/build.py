@@ -27,6 +27,8 @@ LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 LICENSE_DEED_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.tr"
 
 TERM_SLUG_REDIRECTS = {
+    "stres": "vurgu",
+    "ters-stres": "ters-vurgu",
     "zemin-taban-hatti": "taban-hatti-zemin",
 }
 
@@ -121,8 +123,10 @@ SEARCH_ALIASES = {
     "taban-hatti-zemin": ["taban çizgisi"],
     "tasinabilir-yazi": ["hareketli harf"],
     "ters-egik": ["ters italik"],
+    "ters-vurgu": ["ters stres"],
     "uyumlama": ["kernleme", "kerning ayarı"],
     "uzun-tire": ["konuşma çizgisi"],
+    "vurgu": ["stres"],
     "yazi-numunesi": ["font numunesi"],
     "yazievi": ["font dökümhanesi"],
     "yazitipi-font": ["font dosyası"],

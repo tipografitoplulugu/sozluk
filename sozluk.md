@@ -233,13 +233,13 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 **İng.** *joint*
 
 ### Eksen
-![Küçük o harfinin içinden geçen eksen kesikli çizgiyle işaretlenir.](assets/gorseller/ttt-sozluk-eksen.png)
-*o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.*
+![Küçük o harfinin içinden geçen eğik ve dikey kesikli çizgiler arasındaki dar açı “vurgu açısı” etiketiyle işaretlenir.](assets/gorseller/ttt-sozluk-eksen.png)
+*o’nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, vurgu açısını ifade eder.*
 
 1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru.
 2. Değişken yazıtipinde ağırlık, genişlik, eğim veya optik boyut gibi bir tasarım özelliğinin belirli bir alt ve üst değer arasında değiştirilebildiği parametre.
 
-> ☞ Küçük *o* harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü [stresi](../stres/), dikeyle yaptığı açı ise **stres açısını** ifade eder. [Kontrast](../kontrast/) çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.
+> ☞ Küçük *o* harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü [vurguyu](../vurgu/), dikeyle yaptığı açı ise **vurgu açısını** ifade eder. [Kontrast](../kontrast/) çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.
 
 **İng.** *axis*
 
@@ -444,7 +444,7 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
 Bir karakterin en kalın çizgisinin en ince çizgisine oranı.
 
-> ☞ Kontrast, çizgi kalınlıkları arasındaki oranı, [stres](../stres/) ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük *o* harfinden birinin [ekseni](../eksen/) eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır.
+> ☞ Kontrast, çizgi kalınlıkları arasındaki oranı, [vurgu](../vurgu/) ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin vurgu yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük *o* harfinden birinin [ekseni](../eksen/) eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır.
 > Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.
 
 **İng.** *contrast*
@@ -595,17 +595,6 @@ Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da diji
 
 **İng.** *word spacing*
 
-### Stres
-![Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik stres” ve “dikey stres” yazar.](assets/gorseller/ttt-sozluk-stres.png)
-*Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.*
-
-Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.
-
-> ☞ [Kontrast](../kontrast/), en kalın çizginin en ince çizgiye oranıdır. [Eksen](../eksen/), en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür.
-> Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.
-
-**İng.** *stress*
-
 ### Taban Hattı (Zemin)
 ![Büyük H ile küçük h harflerinin gövdelerinin oturduğu taban hattı işaretlenir.](assets/gorseller/ttt-sozluk-taban-hatti.png)
 *taban hattı, karakterlerin aynı hizada görünmelerini sağlar.*
@@ -663,13 +652,13 @@ Karakterleri sola eğimli olan yazı stili.
 
 **İng.** *backslant, reverse italic*
 
-### Ters Stres
-![İki büyük T aynı taban hattında yan yana durur. Soldaki Savate örneğinde gövde ince, kollar kalındır. Sağdaki Bodoni örneğinde gövde kalın, kollar incedir.](assets/gorseller/ttt-sozluk-ters-stres.png)
-*Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.*
+### Ters Vurgu
+![İki büyük T aynı taban hattında yan yana durur. Soldaki Savate örneğinde gövde ince, kollar kalındır. Sağdaki Bodoni örneğinde gövde kalın, kollar incedir.](assets/gorseller/ttt-sozluk-ters-vurgu.png)
+*Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters vurguyu gösterir.*
 
-Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.
+Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan vurgu biçimi.
 
-> ☞ Geleneksel Latin yazıyüzlerinde büyük *T* harfinin dikey [gövdesi](../govde/) genellikle yatay [kollarından](../kol/) daha kalındır. Ters stresli bir *T* harfinde ise kollar daha kalındır. [Stresin](../stres/) yönü değişirken [kontrast](../kontrast/) oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için *reverse contrast* (ters kontrast) ifadesi de kullanılır.
+> ☞ Geleneksel Latin yazıyüzlerinde büyük *T* harfinin dikey [gövdesi](../govde/) genellikle yatay [kollarından](../kol/) daha kalındır. Ters vurgulu bir *T* harfinde ise kollar daha kalındır. [Vurgunun](../vurgu/) yönü değişirken [kontrast](../kontrast/) oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için *reverse contrast* (ters kontrast) ifadesi de kullanılır.
 
 **İng.** *reverse stress*
 
@@ -708,6 +697,17 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 **Okuma önerisi:**
 - [Tipografinin Temelleri: Tireleri Doğru Kullanmak](https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044) | Medium
+
+### Vurgu
+![Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik vurgu” ve “dikey vurgu” yazar.](assets/gorseller/ttt-sozluk-vurgu.png)
+*Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.*
+
+Bir karakterde kalın ve ince çizgilerin dağılımıyla belirginleşen yön.
+
+> ☞ [Kontrast](../kontrast/), en kalın çizginin en ince çizgiye oranıdır. [Eksen](../eksen/), en ince noktaları birleştiren hayalî doğrudur. Vurgu ise bu doğrunun yönüdür.
+> Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde vurgu genellikle eğiktir. Didone yazıyüzlerinde ise dikey vurgu belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda vurgunun yönünü saptamak güçleşir. Vurgu ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.
+
+**İng.** *stress*
 
 ### x-yüksekliği
 ![Küçük x harfinde taban hattı ile harfin üst hizası arasındaki mesafe işaretlenir.](assets/gorseller/ttt-sozluk-x-yuksekligi.png)
