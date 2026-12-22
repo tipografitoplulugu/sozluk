@@ -6,7 +6,7 @@
     "termCount": 91,
     "lastUpdated": "13 Aralık 2026",
     "imageCount": 49,
-    "noteCount": 41,
+    "noteCount": 42,
     "multiSenseCount": 11,
     "exampleCount": 2,
     "alphabet": [
@@ -2673,33 +2673,39 @@
       "term": "Kontrast",
       "slug": "kontrast",
       "letter": "K",
-      "summaryText": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran.",
+      "summaryText": "Bir karakterin en kalın çizgisinin en ince çizgisine oranı.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-kontrast.png",
           "alt": "Nyte ve PP Neue Machina yazıyüzlerinden iki küçük o yan yana durur. Oklar her harfin üstteki en ince ve yandaki en kalın çizgisini işaretler.",
-          "captionHtml": "Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.",
-          "captionText": "Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.",
+          "captionHtml": "Nyte yüksek kontrastlı, PP Neue Machina ise düşük kontrastlı bir çizgi yapısına sahiptir.",
+          "captionText": "Nyte yüksek kontrastlı, PP Neue Machina ise düşük kontrastlı bir çizgi yapısına sahiptir.",
           "width": 1500,
           "height": 750
         }
       ],
       "paragraphs": [
         {
-          "html": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran.",
-          "text": "Bir karakterin en kalın ve en ince çizgileri arasındaki oran."
+          "html": "Bir karakterin en kalın çizgisinin en ince çizgisine oranı.",
+          "text": "Bir karakterin en kalın çizgisinin en ince çizgisine oranı."
         }
       ],
       "senses": [],
       "examples": [],
-      "notes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.",
+          "text": "Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler."
+        }
+      ],
       "footnotes": [],
       "englishRaw": "contrast",
       "englishList": [
         "contrast"
       ],
       "hasImages": true,
-      "hasNote": false,
+      "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,

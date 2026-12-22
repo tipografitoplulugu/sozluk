@@ -438,9 +438,11 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
 ### Kontrast
 ![Nyte ve PP Neue Machina yazıyüzlerinden iki küçük o yan yana durur. Oklar her harfin üstteki en ince ve yandaki en kalın çizgisini işaretler.](assets/gorseller/ttt-sozluk-kontrast.png)
-*Nyte örneğinde çizgi kalınlığı belirgin biçimde değişirken PP Neue Machina örneğinde kalın ve ince bölgeler birbirine daha yakındır.*
+*Nyte yüksek kontrastlı, PP Neue Machina ise düşük kontrastlı bir çizgi yapısına sahiptir.*
 
-Bir karakterin en kalın ve en ince çizgileri arasındaki oran.
+Bir karakterin en kalın çizgisinin en ince çizgisine oranı.
+
+> ☞ Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.
 
 **İng.** *contrast*
 
