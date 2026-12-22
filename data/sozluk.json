@@ -4089,26 +4089,30 @@
       "term": "Tipografi",
       "slug": "tipografi",
       "letter": "T",
-      "summaryText": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi kararlarını kapsayan zanaat ve tasarım alanı.",
+      "summaryText": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi ve düzen kararlarını kapsayan zanaat ve tasarım alanı.",
       "images": [],
       "paragraphs": [],
       "senses": [
         {
           "number": 1,
-          "html": "Önceden tasarlanmış <a class=\"inline-term-link\" href=\"../glif/\">gliflerle</a> dile görsel biçim veren, <a class=\"inline-term-link\" href=\"../yaziyuzu/\">yazıyüzü</a> seçimi ile <a class=\"inline-term-link\" href=\"../dizgi/\">dizgi</a> kararlarını kapsayan zanaat ve tasarım alanı.",
-          "text": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi kararlarını kapsayan zanaat ve tasarım alanı.",
+          "html": "Önceden tasarlanmış <a class=\"inline-term-link\" href=\"../glif/\">gliflerle</a> dile görsel biçim veren, <a class=\"inline-term-link\" href=\"../yaziyuzu/\">yazıyüzü</a> seçimi ile <a class=\"inline-term-link\" href=\"../dizgi/\">dizgi</a> ve düzen kararlarını kapsayan zanaat ve tasarım alanı.",
+          "text": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi ve düzen kararlarını kapsayan zanaat ve tasarım alanı.",
           "examples": [],
           "english": [],
           "englishRaw": ""
         },
         {
           "number": 2,
-          "html": "Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.",
-          "text": "Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.",
+          "html": "Bir metinde, yayında veya mekânda kullanılan yazının biçim ve düzen bakımından taşıdığı görsel özelliklerin bütünü. Geniş anlamda elle yazılan veya çizilen harfler için de kullanılır.",
+          "text": "Bir metinde, yayında veya mekânda kullanılan yazının biçim ve düzen bakımından taşıdığı görsel özelliklerin bütünü. Geniş anlamda elle yazılan veya çizilen harfler için de kullanılır.",
           "examples": [
             {
               "html": "<em>Derginin yeni tipografisi okumayı kolaylaştırıyor.</em>",
               "text": "Derginin yeni tipografisi okumayı kolaylaştırıyor."
+            },
+            {
+              "html": "<em>Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir.</em>",
+              "text": "Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir."
             }
           ],
           "english": [],

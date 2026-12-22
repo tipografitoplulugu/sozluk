@@ -663,9 +663,10 @@ Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine
 **İng.** *reverse stress*
 
 ### Tipografi
-1. Önceden tasarlanmış [gliflerle](../glif/) dile görsel biçim veren, [yazıyüzü](../yaziyuzu/) seçimi ile [dizgi](../dizgi/) kararlarını kapsayan zanaat ve tasarım alanı.
-2. Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.
+1. Önceden tasarlanmış [gliflerle](../glif/) dile görsel biçim veren, [yazıyüzü](../yaziyuzu/) seçimi ile [dizgi](../dizgi/) ve düzen kararlarını kapsayan zanaat ve tasarım alanı.
+2. Bir metinde, yayında veya mekânda kullanılan yazının biçim ve düzen bakımından taşıdığı görsel özelliklerin bütünü. Geniş anlamda elle yazılan veya çizilen harfler için de kullanılır.
    * **Örnek:** *Derginin yeni tipografisi okumayı kolaylaştırıyor.*
+   * **Örnek:** *Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir.*
 
 **İng.** *typography*
 
