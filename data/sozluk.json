@@ -3,10 +3,10 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 95,
+    "termCount": 96,
     "lastUpdated": "22 Aralık 2026",
     "imageCount": 51,
-    "noteCount": 46,
+    "noteCount": 47,
     "multiSenseCount": 12,
     "exampleCount": 3,
     "alphabet": [
@@ -66,7 +66,7 @@
       "T": 11,
       "U": 2,
       "Ü": 0,
-      "V": 1,
+      "V": 2,
       "X": 1,
       "Y": 9,
       "Z": 0
@@ -4111,7 +4111,7 @@
               "text": "Derginin yeni tipografisi okumayı kolaylaştırıyor."
             },
             {
-              "html": "<em>Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir.</em>",
+              "html": "<em>Fırçayla yazılmış dükkân tabelaları, kentin <a class=\"inline-term-link\" href=\"../vernakuler-tipografi/\">vernaküler tipografisinin</a> önemli örneklerindendir.</em>",
               "text": "Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir."
             }
           ],
@@ -4143,6 +4143,10 @@
         {
           "slug": "dizgi",
           "term": "Dizgi"
+        },
+        {
+          "slug": "vernakuler-tipografi",
+          "term": "Vernaküler Tipografi"
         }
       ]
     },
@@ -4352,6 +4356,44 @@
           "title": "Tipografinin Temelleri: Tireleri Doğru Kullanmak",
           "url": "https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044",
           "source": "Medium"
+        }
+      ]
+    },
+    {
+      "term": "Vernaküler Tipografi",
+      "slug": "vernakuler-tipografi",
+      "letter": "V",
+      "summaryText": "Belirli bir coğrafyanın veya topluluğun gündelik yaşamı içinde gelişen, yerel üretim geleneklerini ve görsel kültürünü yansıtan yazı biçimleri ve düzenlemelerinin bütünü.",
+      "images": [],
+      "paragraphs": [
+        {
+          "html": "Belirli bir coğrafyanın veya topluluğun gündelik yaşamı içinde gelişen, yerel üretim geleneklerini ve görsel kültürünü yansıtan yazı biçimleri ve düzenlemelerinin bütünü.",
+          "text": "Belirli bir coğrafyanın veya topluluğun gündelik yaşamı içinde gelişen, yerel üretim geleneklerini ve görsel kültürünü yansıtan yazı biçimleri ve düzenlemelerinin bütünü."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "El boyaması dükkân tabelaları, duvar reklamları, araç yazıları ve pazar tezgâhlarındaki fiyat levhaları vernaküler tipografinin örnekleri arasında yer alır.",
+          "text": "El boyaması dükkân tabelaları, duvar reklamları, araç yazıları ve pazar tezgâhlarındaki fiyat levhaları vernaküler tipografinin örnekleri arasında yer alır."
+        }
+      ],
+      "footnotes": [],
+      "englishRaw": "vernacular typography",
+      "englishList": [
+        "vernacular typography"
+      ],
+      "hasImages": false,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "tipografi",
+          "term": "Tipografi"
         }
       ]
     },

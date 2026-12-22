@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 95
+**Sözlükte yer alan terim sayısı:** 96
 
 ---
 
@@ -666,7 +666,7 @@ Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine
 1. Önceden tasarlanmış [gliflerle](../glif/) dile görsel biçim veren, [yazıyüzü](../yaziyuzu/) seçimi ile [dizgi](../dizgi/) ve düzen kararlarını kapsayan zanaat ve tasarım alanı.
 2. Bir metinde, yayında veya mekânda kullanılan yazının biçim ve düzen bakımından taşıdığı görsel özelliklerin bütünü. Geniş anlamda elle yazılan veya çizilen harfler için de kullanılır.
    * **Örnek:** *Derginin yeni tipografisi okumayı kolaylaştırıyor.*
-   * **Örnek:** *Fırçayla yazılmış dükkân tabelaları, kentin vernaküler tipografisinin önemli örneklerindendir.*
+   * **Örnek:** *Fırçayla yazılmış dükkân tabelaları, kentin [vernaküler tipografisinin](../vernakuler-tipografi/) önemli örneklerindendir.*
 
 **İng.** *typography*
 
@@ -705,6 +705,13 @@ Genel kullanımda bir cümle içerisinde duraklamayı, düşünce kırılmasın�
 
 **Okuma önerisi:**
 - [Tipografinin Temelleri: Tireleri Doğru Kullanmak](https://medium.com/tipografi/tipografinin-temelleri-tireleri-do%C4%9Fru-kullanmak-fc16f76e3044) | Medium
+
+### Vernaküler Tipografi
+Belirli bir coğrafyanın veya topluluğun gündelik yaşamı içinde gelişen, yerel üretim geleneklerini ve görsel kültürünü yansıtan yazı biçimleri ve düzenlemelerinin bütünü.
+
+> ☞ El boyaması dükkân tabelaları, duvar reklamları, araç yazıları ve pazar tezgâhlarındaki fiyat levhaları vernaküler tipografinin örnekleri arasında yer alır.
+
+**İng.** *vernacular typography*
 
 ### Vurgu
 ![Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik vurgu” ve “dikey vurgu” yazar.](assets/gorseller/ttt-sozluk-vurgu.png)
