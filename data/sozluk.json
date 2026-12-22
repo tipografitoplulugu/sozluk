@@ -5,8 +5,8 @@
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 91,
     "lastUpdated": "22 Aralık 2026",
-    "imageCount": 49,
-    "noteCount": 42,
+    "imageCount": 50,
+    "noteCount": 43,
     "multiSenseCount": 11,
     "exampleCount": 2,
     "alphabet": [
@@ -1447,7 +1447,7 @@
       "term": "Eksen",
       "slug": "eksen",
       "letter": "E",
-      "summaryText": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya stres açısı denir. (bkz. stres)",
+      "summaryText": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru.",
       "images": [
         {
           "src": "assets/gorseller/ttt-sozluk-eksen.png",
@@ -1462,8 +1462,8 @@
       "senses": [
         {
           "number": 1,
-          "html": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya <strong>stres açısı</strong> denir. (bkz. <a class=\"inline-term-link\" href=\"../stres/\">stres</a>)",
-          "text": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya stres açısı denir. (bkz. stres)",
+          "html": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru.",
+          "text": "Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru.",
           "examples": [],
           "english": [],
           "englishRaw": ""
@@ -1478,14 +1478,20 @@
         }
       ],
       "examples": [],
-      "notes": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Küçük <em>o</em> harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü <a class=\"inline-term-link\" href=\"../stres/\">stresi</a>, dikeyle yaptığı açı ise <strong>stres açısını</strong> ifade eder. <a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a> çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.",
+          "text": "Küçük o harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü stresi, dikeyle yaptığı açı ise stres açısını ifade eder. Kontrast çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir."
+        }
+      ],
       "footnotes": [],
       "englishRaw": "axis",
       "englishList": [
         "axis"
       ],
       "hasImages": true,
-      "hasNote": false,
+      "hasNote": true,
       "hasMultipleSenses": true,
       "hasExamples": false,
       "hasFootnotes": false,
@@ -1493,6 +1499,10 @@
         {
           "slug": "stres",
           "term": "Stres"
+        },
+        {
+          "slug": "kontrast",
+          "term": "Kontrast"
         },
         {
           "slug": "degisken-yazitipi",
@@ -2695,8 +2705,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.",
-          "text": "Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler."
+          "html": "Kontrast, çizgi kalınlıkları arasındaki oranı, <a class=\"inline-term-link\" href=\"../stres/\">stres</a> ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük <em>o</em> harfinden birinin <a class=\"inline-term-link\" href=\"../eksen/\">ekseni</a> eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.",
+          "text": "Kontrast, çizgi kalınlıkları arasındaki oranı, stres ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük o harfinden birinin ekseni eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler."
         }
       ],
       "footnotes": [],
@@ -2709,7 +2719,16 @@
       "hasMultipleSenses": false,
       "hasExamples": false,
       "hasFootnotes": false,
-      "related": []
+      "related": [
+        {
+          "slug": "stres",
+          "term": "Stres"
+        },
+        {
+          "slug": "eksen",
+          "term": "Eksen"
+        }
+      ]
     },
     {
       "term": "Koyuluk",
@@ -3617,7 +3636,16 @@
       "slug": "stres",
       "letter": "S",
       "summaryText": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
-      "images": [],
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-stres.png",
+          "alt": "Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik stres” ve “dikey stres” yazar.",
+          "captionHtml": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
+          "captionText": "Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.",
+          "width": 1500,
+          "height": 750
+        }
+      ],
       "paragraphs": [
         {
           "html": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
@@ -3629,8 +3657,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "<a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a>, en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren <a class=\"inline-term-link\" href=\"../eksen/\">eksenin</a> dikeyle yaptığı açıya <strong>stres açısı</strong> denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.",
-          "text": "Kontrast, en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren eksenin dikeyle yaptığı açıya stres açısı denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur."
+          "html": "<a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a>, en kalın çizginin en ince çizgiye oranıdır. <a class=\"inline-term-link\" href=\"../eksen/\">Eksen</a>, en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.",
+          "text": "Kontrast, en kalın çizginin en ince çizgiye oranıdır. Eksen, en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur."
         }
       ],
       "footnotes": [],
@@ -3638,7 +3666,7 @@
       "englishList": [
         "stress"
       ],
-      "hasImages": false,
+      "hasImages": true,
       "hasNote": true,
       "hasMultipleSenses": false,
       "hasExamples": false,

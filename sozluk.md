@@ -236,8 +236,10 @@ Dik (roman) karşılığından ayrı tasarlanan, genellikle sağa eğimli yazı 
 ![Küçük o harfinin içinden geçen eksen kesikli çizgiyle işaretlenir.](assets/gorseller/ttt-sozluk-eksen.png)
 *o'nun eksenini gösteren kırmızı çizgi ile mavi dikey referans çizgisi arasındaki açı, stres açısını ifade eder.*
 
-1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru. Bu doğrunun dikeyle yaptığı açıya **stres açısı** denir. (bkz. [stres](../stres/))
+1. Kavisli çizgilerde kalınlığın en az olduğu noktalardan geçen hayalî doğru.
 2. Değişken yazıtipinde ağırlık, genişlik, eğim veya optik boyut gibi bir tasarım özelliğinin belirli bir alt ve üst değer arasında değiştirilebildiği parametre.
+
+> ☞ Küçük *o* harfinde eksen, kavsin en ince iki noktasını birleştiren hayalî doğrudur. Bu doğrunun yönü [stresi](../stres/), dikeyle yaptığı açı ise **stres açısını** ifade eder. [Kontrast](../kontrast/) çok düşük olduğunda bu iki noktayı ayırt etmek güçleşir.
 
 **İng.** *axis*
 
@@ -442,7 +444,8 @@ Standart büyük harflerden daha kısa boyda tasarlanmış büyük harfler.
 
 Bir karakterin en kalın çizgisinin en ince çizgisine oranı.
 
-> ☞ Çizgi kalınlıkları arasındaki fark arttıkça kontrast yükselir. En kalın çizgi, en ince çizginin altı katıysa kontrast 6:1’dir. Oran 1:1’e yaklaştıkça kontrast azalır. Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.
+> ☞ Kontrast, çizgi kalınlıkları arasındaki oranı, [stres](../stres/) ise bu kalınlıkların yönsel dağılımını ifade eder. Aynı kontrasta sahip iki karakterin stres yönleri farklı olabilir. Örneğin kontrastı 6:1 olan iki küçük *o* harfinden birinin [ekseni](../eksen/) eğik, diğerininki dikey olabilir. Her iki harfte de en kalın çizgi en ince çizginin altı katıdır. Oran 1:1’e yaklaştıkça kontrast azalır.
+> Yüksek kontrastlı yazıyüzlerinde ince çizgiler küçük boyutlarda, düşük çözünürlüklü ekranlarda veya elverişsiz baskı koşullarında kaybolabilir. Bu nedenle kontrast, yazıyüzünün görsel karakterinin yanı sıra hangi boyutlarda ve ortamlarda kullanılmaya elverişli olduğunu da etkiler.
 
 **İng.** *contrast*
 
@@ -593,9 +596,13 @@ Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da diji
 **İng.** *word spacing*
 
 ### Stres
+![Yan yana iki küçük o harfinden soldakini sol üstten sağ alta uzanan bir çizgi, sağdakini dikey bir çizgi keser. Altlarında sırasıyla “eğik stres” ve “dikey stres” yazar.](assets/gorseller/ttt-sozluk-stres.png)
+*Soldaki o harfinde en ince noktaları birleştiren eksen eğik, sağdakinde ise dikeydir.*
+
 Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.
 
-> ☞ [Kontrast](../kontrast/), en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren [eksenin](../eksen/) dikeyle yaptığı açıya **stres açısı** denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.
+> ☞ [Kontrast](../kontrast/), en kalın çizginin en ince çizgiye oranıdır. [Eksen](../eksen/), en ince noktaları birleştiren hayalî doğrudur. Stres ise bu doğrunun yönüdür.
+> Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.
 
 **İng.** *stress*
 
