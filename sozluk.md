@@ -593,9 +593,9 @@ Seçilen metindeki sözcükler arasında bulunan boşluğun, fiziksel ya da diji
 **İng.** *word spacing*
 
 ### Stres
-Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. [eksen](../eksen/))
+Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.
 
-> ☞ Stres, kalınlığın kavisli çizgilerde nasıl dağıldığını ve hangi yönde değiştiğini anlatan görsel özelliktir. Eksen, bu yönü okunabilir kılan hayalî doğrudur. Çizgilerin en ince noktalarından geçer ve dikeyle yaptığı açıya **stres açısı** denir. Kalın ve ince bölgeler arasındaki farkın derecesi **kontrast** olarak adlandırılır ve stresten ayrı bir kavramdır.
+> ☞ [Kontrast](../kontrast/), en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren [eksenin](../eksen/) dikeyle yaptığı açıya **stres açısı** denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.
 
 **İng.** *stress*
 
@@ -771,4 +771,4 @@ Bir veya birden fazla yazıtipinin, değişik biçem ve ağırlıkta bir araya g
 
 ---
 
-*Son Güncelleme: 13 Aralık 2026*
+*Son Güncelleme: 22 Aralık 2026*

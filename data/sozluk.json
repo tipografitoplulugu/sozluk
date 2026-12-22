@@ -4,7 +4,7 @@
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
     "termCount": 91,
-    "lastUpdated": "13 Aralık 2026",
+    "lastUpdated": "22 Aralık 2026",
     "imageCount": 49,
     "noteCount": 42,
     "multiSenseCount": 11,
@@ -3616,12 +3616,12 @@
       "term": "Stres",
       "slug": "stres",
       "letter": "S",
-      "summaryText": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. eksen)",
+      "summaryText": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
       "images": [],
       "paragraphs": [
         {
-          "html": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. <a class=\"inline-term-link\" href=\"../eksen/\">eksen</a>)",
-          "text": "Kavisli çizgilerde kalınlığın en fazla ve en az olduğu bölgelerin dağılımı ve yönü. (bkz. eksen)"
+          "html": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü.",
+          "text": "Bir karakterin kavisli çizgilerindeki en ince noktaları birleştiren eksenin yönü."
         }
       ],
       "senses": [],
@@ -3629,8 +3629,8 @@
       "notes": [
         {
           "hasPointer": true,
-          "html": "Stres, kalınlığın kavisli çizgilerde nasıl dağıldığını ve hangi yönde değiştiğini anlatan görsel özelliktir. Eksen, bu yönü okunabilir kılan hayalî doğrudur. Çizgilerin en ince noktalarından geçer ve dikeyle yaptığı açıya <strong>stres açısı</strong> denir. Kalın ve ince bölgeler arasındaki farkın derecesi <strong>kontrast</strong> olarak adlandırılır ve stresten ayrı bir kavramdır.",
-          "text": "Stres, kalınlığın kavisli çizgilerde nasıl dağıldığını ve hangi yönde değiştiğini anlatan görsel özelliktir. Eksen, bu yönü okunabilir kılan hayalî doğrudur. Çizgilerin en ince noktalarından geçer ve dikeyle yaptığı açıya stres açısı denir. Kalın ve ince bölgeler arasındaki farkın derecesi kontrast olarak adlandırılır ve stresten ayrı bir kavramdır."
+          "html": "<a class=\"inline-term-link\" href=\"../kontrast/\">Kontrast</a>, en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren <a class=\"inline-term-link\" href=\"../eksen/\">eksenin</a> dikeyle yaptığı açıya <strong>stres açısı</strong> denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur.",
+          "text": "Kontrast, en kalın çizginin en ince çizgiye oranını, stres ise çizgi kalınlıklarının harf üzerindeki yönsel dağılımını ifade eder. En ince noktaları birleştiren eksenin dikeyle yaptığı açıya stres açısı denir. Geniş uçlu kalemin izini taşıyan eski biçemli serifli yazıyüzlerinde stres genellikle eğiktir. Didone yazıyüzlerinde ise dikey stres belirgindir. Çizgi kalınlıkları birbirine çok yakın olduğunda belirgin bir stres yönü saptamak güçleşir. Stres ve kontrast birlikte değerlendirildiğinde yazıyüzünün tarihsel üslubunu ve biçimsel özelliklerini anlamaya yardımcı olur."
         }
       ],
       "footnotes": [],
@@ -3644,6 +3644,10 @@
       "hasExamples": false,
       "hasFootnotes": false,
       "related": [
+        {
+          "slug": "kontrast",
+          "term": "Kontrast"
+        },
         {
           "slug": "eksen",
           "term": "Eksen"
