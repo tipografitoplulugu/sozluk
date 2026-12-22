@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 92
+**Sözlükte yer alan terim sayısı:** 94
 
 ---
 
@@ -753,6 +753,20 @@ Yazı tasarımı alanında faaliyet gösteren, yazıyüzleri tasarlayan, gelişt
 Belirli bir yazıyüzünün genel özelliklerinin, yazıyüzünü oluşturan yazıtiplerinin, tek tek karakterlerin sergilenmesi veya sunulması amacıyla hazırlanan basılı veya dijital yayın.
 
 **İng.** *type specimen*
+
+### Yazı Tasarımı
+Bir [yazıyüzünü](../yaziyuzu/) oluşturan [gliflerin](../glif/) biçimlerinin, oranlarının ve aralıklarının bir bütün olarak tasarlanması süreci.
+
+> ☞ Yazı tasarımında amaç, farklı dizilimlerde birbiriyle uyumlu biçimde kullanılabilen bir karakter takımı oluşturmaktır. [Harflemede](../harfleme/) (*lettering*) ise harfler çoğunlukla belirli bir sözcük veya kompozisyon için çizilir. Yazı tasarımı, tek tek karakterlerin biçimsel özelliklerinin yanı sıra karakterler arasındaki boşlukların, metnin ritminin ve tipografik renginin belirlenmesini de kapsar.
+
+**İng.** *type design*
+
+### Yazı Tasarımcısı
+Bir [yazıyüzünün](../yaziyuzu/) biçimsel ve işlevsel özelliklerini belirleyen, [gliflerini](../glif/) tasarlayan ve aralarındaki ilişkileri düzenleyen kişi.
+
+> ☞ Yazı tasarımcısı, karakterlerin biçimleri, oranları, [ağırlıkları](../agirlik/), [kontrastları](../kontrast/) ve yan boşlukları gibi özellikleri belirler. Bir yazıyüzünün farklı ağırlık, genişlik, eğim ve [optik boyutlardaki](../optik-boyut/) çeşitlerini de tasarlayabilir. Tipograf (*typographer*) ise yazıyüzlerini seçerek metnin belirli bir amaç doğrultusunda görsel ve işlevsel olarak düzenlenmesini sağlar. Her iki işi aynı kişi üstlenebilir.
+
+**İng.** *type designer*
 
 ### Yazıtipi (Font)
 1. **Taşınabilir Yazıtipi:** Geleneksel tipografide belirli bir yazıyüzünün, belirli bir ölçü, ağırlık ve biçemde bir araya gelmesiyle oluşan ve taşınabilir yazı elde etme yöntemleriyle ortaya çıkarılan, karakter grubuna verilen ad.

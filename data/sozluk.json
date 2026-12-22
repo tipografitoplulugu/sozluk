@@ -3,10 +3,10 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 92,
+    "termCount": 94,
     "lastUpdated": "22 Aralık 2026",
     "imageCount": 51,
-    "noteCount": 44,
+    "noteCount": 46,
     "multiSenseCount": 11,
     "exampleCount": 2,
     "alphabet": [
@@ -68,7 +68,7 @@
       "Ü": 0,
       "V": 1,
       "X": 1,
-      "Y": 7,
+      "Y": 9,
       "Z": 0
     },
     "slugRedirects": {
@@ -4653,6 +4653,114 @@
       ],
       "englishSearchAliases": [
         "font specimen"
+      ]
+    },
+    {
+      "term": "Yazı Tasarımı",
+      "slug": "yazi-tasarimi",
+      "letter": "Y",
+      "summaryText": "Bir yazıyüzünü oluşturan gliflerin biçimlerinin, oranlarının ve aralıklarının bir bütün olarak tasarlanması süreci.",
+      "images": [],
+      "paragraphs": [
+        {
+          "html": "Bir <a class=\"inline-term-link\" href=\"../yaziyuzu/\">yazıyüzünü</a> oluşturan <a class=\"inline-term-link\" href=\"../glif/\">gliflerin</a> biçimlerinin, oranlarının ve aralıklarının bir bütün olarak tasarlanması süreci.",
+          "text": "Bir yazıyüzünü oluşturan gliflerin biçimlerinin, oranlarının ve aralıklarının bir bütün olarak tasarlanması süreci."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Yazı tasarımında amaç, farklı dizilimlerde birbiriyle uyumlu biçimde kullanılabilen bir karakter takımı oluşturmaktır. <a class=\"inline-term-link\" href=\"../harfleme/\">Harflemede</a> (<em>lettering</em>) ise harfler çoğunlukla belirli bir sözcük veya kompozisyon için çizilir. Yazı tasarımı, tek tek karakterlerin biçimsel özelliklerinin yanı sıra karakterler arasındaki boşlukların, metnin ritminin ve tipografik renginin belirlenmesini de kapsar.",
+          "text": "Yazı tasarımında amaç, farklı dizilimlerde birbiriyle uyumlu biçimde kullanılabilen bir karakter takımı oluşturmaktır. Harflemede (lettering) ise harfler çoğunlukla belirli bir sözcük veya kompozisyon için çizilir. Yazı tasarımı, tek tek karakterlerin biçimsel özelliklerinin yanı sıra karakterler arasındaki boşlukların, metnin ritminin ve tipografik renginin belirlenmesini de kapsar."
+        }
+      ],
+      "footnotes": [],
+      "englishRaw": "type design",
+      "englishList": [
+        "type design"
+      ],
+      "hasImages": false,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "yaziyuzu",
+          "term": "Yazıyüzü"
+        },
+        {
+          "slug": "glif",
+          "term": "Glif"
+        },
+        {
+          "slug": "harfleme",
+          "term": "Harfleme"
+        },
+        {
+          "slug": "yazi-tasarimcisi",
+          "term": "Yazı Tasarımcısı"
+        }
+      ]
+    },
+    {
+      "term": "Yazı Tasarımcısı",
+      "slug": "yazi-tasarimcisi",
+      "letter": "Y",
+      "summaryText": "Bir yazıyüzünün biçimsel ve işlevsel özelliklerini belirleyen, gliflerini tasarlayan ve aralarındaki ilişkileri düzenleyen kişi.",
+      "images": [],
+      "paragraphs": [
+        {
+          "html": "Bir <a class=\"inline-term-link\" href=\"../yaziyuzu/\">yazıyüzünün</a> biçimsel ve işlevsel özelliklerini belirleyen, <a class=\"inline-term-link\" href=\"../glif/\">gliflerini</a> tasarlayan ve aralarındaki ilişkileri düzenleyen kişi.",
+          "text": "Bir yazıyüzünün biçimsel ve işlevsel özelliklerini belirleyen, gliflerini tasarlayan ve aralarındaki ilişkileri düzenleyen kişi."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Yazı tasarımcısı, karakterlerin biçimleri, oranları, <a class=\"inline-term-link\" href=\"../agirlik/\">ağırlıkları</a>, <a class=\"inline-term-link\" href=\"../kontrast/\">kontrastları</a> ve yan boşlukları gibi özellikleri belirler. Bir yazıyüzünün farklı ağırlık, genişlik, eğim ve <a class=\"inline-term-link\" href=\"../optik-boyut/\">optik boyutlardaki</a> çeşitlerini de tasarlayabilir. Tipograf (<em>typographer</em>) ise yazıyüzlerini seçerek metnin belirli bir amaç doğrultusunda görsel ve işlevsel olarak düzenlenmesini sağlar. Her iki işi aynı kişi üstlenebilir.",
+          "text": "Yazı tasarımcısı, karakterlerin biçimleri, oranları, ağırlıkları, kontrastları ve yan boşlukları gibi özellikleri belirler. Bir yazıyüzünün farklı ağırlık, genişlik, eğim ve optik boyutlardaki çeşitlerini de tasarlayabilir. Tipograf (typographer) ise yazıyüzlerini seçerek metnin belirli bir amaç doğrultusunda görsel ve işlevsel olarak düzenlenmesini sağlar. Her iki işi aynı kişi üstlenebilir."
+        }
+      ],
+      "footnotes": [],
+      "englishRaw": "type designer",
+      "englishList": [
+        "type designer"
+      ],
+      "hasImages": false,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "yaziyuzu",
+          "term": "Yazıyüzü"
+        },
+        {
+          "slug": "glif",
+          "term": "Glif"
+        },
+        {
+          "slug": "agirlik",
+          "term": "Ağırlık"
+        },
+        {
+          "slug": "kontrast",
+          "term": "Kontrast"
+        },
+        {
+          "slug": "optik-boyut",
+          "term": "Optik Boyut"
+        },
+        {
+          "slug": "yazi-tasarimi",
+          "term": "Yazı Tasarımı"
+        }
       ]
     },
     {

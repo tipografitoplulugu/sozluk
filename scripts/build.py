@@ -88,6 +88,8 @@ EDITORIAL_RELATED_TERMS = {
     "uzun-tire": ["tire", "orta-tire"],
     "x-yuksekligi": ["buyuk-harf-yuksekligi", "eski-bicem-rakamlar"],
     "yazi-numunesi": ["yaziyuzu", "yazievi"],
+    "yazi-tasarimi": ["yazi-tasarimcisi"],
+    "yazi-tasarimcisi": ["yazi-tasarimi"],
     "yazievi": ["yazi-numunesi", "yaziyuzu"],
     "yazitipi-font": ["yaziyuzu", "yuz"],
     "yaziyuzu": ["yazitipi-font", "yuz", "yazievi", "yazi-numunesi"],
