@@ -3,12 +3,12 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 94,
+    "termCount": 95,
     "lastUpdated": "22 Aralık 2026",
     "imageCount": 51,
     "noteCount": 46,
-    "multiSenseCount": 11,
-    "exampleCount": 2,
+    "multiSenseCount": 12,
+    "exampleCount": 3,
     "alphabet": [
       "A",
       "B",
@@ -63,7 +63,7 @@
       "R": 1,
       "S": 5,
       "Ş": 0,
-      "T": 10,
+      "T": 11,
       "U": 2,
       "Ü": 0,
       "V": 1,
@@ -4083,6 +4083,63 @@
       ],
       "searchAliases": [
         "ters stres"
+      ]
+    },
+    {
+      "term": "Tipografi",
+      "slug": "tipografi",
+      "letter": "T",
+      "summaryText": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi kararlarını kapsayan zanaat ve tasarım alanı.",
+      "images": [],
+      "paragraphs": [],
+      "senses": [
+        {
+          "number": 1,
+          "html": "Önceden tasarlanmış <a class=\"inline-term-link\" href=\"../glif/\">gliflerle</a> dile görsel biçim veren, <a class=\"inline-term-link\" href=\"../yaziyuzu/\">yazıyüzü</a> seçimi ile <a class=\"inline-term-link\" href=\"../dizgi/\">dizgi</a> kararlarını kapsayan zanaat ve tasarım alanı.",
+          "text": "Önceden tasarlanmış gliflerle dile görsel biçim veren, yazıyüzü seçimi ile dizgi kararlarını kapsayan zanaat ve tasarım alanı.",
+          "examples": [],
+          "english": [],
+          "englishRaw": ""
+        },
+        {
+          "number": 2,
+          "html": "Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.",
+          "text": "Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.",
+          "examples": [
+            {
+              "html": "<em>Derginin yeni tipografisi okumayı kolaylaştırıyor.</em>",
+              "text": "Derginin yeni tipografisi okumayı kolaylaştırıyor."
+            }
+          ],
+          "english": [],
+          "englishRaw": ""
+        }
+      ],
+      "examples": [],
+      "notes": [],
+      "footnotes": [],
+      "englishRaw": "typography",
+      "englishList": [
+        "typography"
+      ],
+      "hasImages": false,
+      "hasNote": false,
+      "hasMultipleSenses": true,
+      "hasExamples": true,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "glif",
+          "term": "Glif"
+        },
+        {
+          "slug": "yaziyuzu",
+          "term": "Yazıyüzü"
+        },
+        {
+          "slug": "dizgi",
+          "term": "Dizgi"
+        }
       ]
     },
     {

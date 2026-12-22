@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 94
+**Sözlükte yer alan terim sayısı:** 95
 
 ---
 
@@ -661,6 +661,13 @@ Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine
 > ☞ Geleneksel Latin yazıyüzlerinde büyük *T* harfinin dikey [gövdesi](../govde/) genellikle yatay [kollarından](../kol/) daha kalındır. Ters vurgulu bir *T* harfinde ise kollar daha kalındır. [Vurgunun](../vurgu/) yönü değişirken [kontrast](../kontrast/) oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için *reverse contrast* (ters kontrast) ifadesi de kullanılır.
 
 **İng.** *reverse stress*
+
+### Tipografi
+1. Önceden tasarlanmış [gliflerle](../glif/) dile görsel biçim veren, [yazıyüzü](../yaziyuzu/) seçimi ile [dizgi](../dizgi/) kararlarını kapsayan zanaat ve tasarım alanı.
+2. Bir metnin yazıyüzü, dizgi ve düzen seçimleriyle kazandığı görsel biçim.
+   * **Örnek:** *Derginin yeni tipografisi okumayı kolaylaştırıyor.*
+
+**İng.** *typography*
 
 ### Tire
 Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.
