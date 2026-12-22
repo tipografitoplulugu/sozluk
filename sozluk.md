@@ -4,7 +4,7 @@
 
 Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.
 
-**Sözlükte yer alan terim sayısı:** 91
+**Sözlükte yer alan terim sayısı:** 92
 
 ---
 
@@ -662,6 +662,16 @@ Serif ile sonlanmayan bir çizginin ucu.
 Karakterleri sola eğimli olan yazı stili.
 
 **İng.** *backslant, reverse italic*
+
+### Ters Stres
+![İki büyük T aynı taban hattında yan yana durur. Soldaki Savate örneğinde gövde ince, kollar kalındır. Sağdaki Bodoni örneğinde gövde kalın, kollar incedir.](assets/gorseller/ttt-sozluk-ters-stres.png)
+*Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.*
+
+Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.
+
+> ☞ Geleneksel Latin yazıyüzlerinde büyük *T* harfinin dikey [gövdesi](../govde/) genellikle yatay [kollarından](../kol/) daha kalındır. Ters stresli bir *T* harfinde ise kollar daha kalındır. [Stresin](../stres/) yönü değişirken [kontrast](../kontrast/) oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için *reverse contrast* (ters kontrast) ifadesi de kullanılır.
+
+**İng.** *reverse stress*
 
 ### Tire
 Satıra sığmayan sözcüklerin bölünmesinde kullanılan yatay çizgilerin en kısası.

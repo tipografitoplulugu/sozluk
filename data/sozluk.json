@@ -3,10 +3,10 @@
     "title": "Tipografi Sözlüğü: Temel Terimler",
     "lead": "Türkçe tipografi terminolojisine katkı sunmaya yönelik çalışmalarımızı, temel terimleri İngilizce karşılıklarıyla birlikte ele aldığımız sözlükçeyle sürdürüyoruz.",
     "description": "Türkiye’de tipografi terminoloji geliştirilmesine yönelik çalışmaları ortaya koymak, problemleri tespit etmek, yapılacak tartışmalara katkı sağlamak, tipografi alanındaki düşüncelerin bir temele oturması açısından önemlidir. Bu amaçla tipografi terimlerini Türkçeleştirme çalışmalarına özellikle harflerin anatomik yapılarına yönelik hazırladığımız Tipografik Anatomi ile katkı sunmuştuk. Bu çalışmalara, İngilizce karşılıklarıyla birlikte temel terimlere yer verdiğimiz sözlükçe ile devam ediyoruz.",
-    "termCount": 91,
+    "termCount": 92,
     "lastUpdated": "22 Aralık 2026",
-    "imageCount": 50,
-    "noteCount": 43,
+    "imageCount": 51,
+    "noteCount": 44,
     "multiSenseCount": 11,
     "exampleCount": 2,
     "alphabet": [
@@ -63,7 +63,7 @@
       "R": 1,
       "S": 6,
       "Ş": 0,
-      "T": 9,
+      "T": 10,
       "U": 2,
       "Ü": 0,
       "V": 0,
@@ -4070,6 +4070,65 @@
       ],
       "searchAliases": [
         "ters italik"
+      ]
+    },
+    {
+      "term": "Ters Stres",
+      "slug": "ters-stres",
+      "letter": "T",
+      "summaryText": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.",
+      "images": [
+        {
+          "src": "assets/gorseller/ttt-sozluk-ters-stres.png",
+          "alt": "İki büyük T aynı taban hattında yan yana durur. Soldaki Savate örneğinde gövde ince, kollar kalındır. Sağdaki Bodoni örneğinde gövde kalın, kollar incedir.",
+          "captionHtml": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.",
+          "captionText": "Soldaki T’de yatay kolların dikey gövdeden daha kalın olması ters stresi gösterir.",
+          "width": 1500,
+          "height": 750
+        }
+      ],
+      "paragraphs": [
+        {
+          "html": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi.",
+          "text": "Latin harflerinde kalın ve ince çizgilerin geleneksel dağılımının tersine çevrilmesiyle ortaya çıkan stres biçimi."
+        }
+      ],
+      "senses": [],
+      "examples": [],
+      "notes": [
+        {
+          "hasPointer": true,
+          "html": "Geleneksel Latin yazıyüzlerinde büyük <em>T</em> harfinin dikey <a class=\"inline-term-link\" href=\"../govde/\">gövdesi</a> genellikle yatay <a class=\"inline-term-link\" href=\"../kol/\">kollarından</a> daha kalındır. Ters stresli bir <em>T</em> harfinde ise kollar daha kalındır. <a class=\"inline-term-link\" href=\"../stres/\">Stresin</a> yönü değişirken <a class=\"inline-term-link\" href=\"../kontrast/\">kontrast</a> oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için <em>reverse contrast</em> (ters kontrast) ifadesi de kullanılır.",
+          "text": "Geleneksel Latin yazıyüzlerinde büyük T harfinin dikey gövdesi genellikle yatay kollarından daha kalındır. Ters stresli bir T harfinde ise kollar daha kalındır. Stresin yönü değişirken kontrast oranı aynı kalabilir. İngilizce kaynaklarda bu özellik için reverse contrast (ters kontrast) ifadesi de kullanılır."
+        }
+      ],
+      "footnotes": [],
+      "englishRaw": "reverse stress",
+      "englishList": [
+        "reverse stress"
+      ],
+      "hasImages": true,
+      "hasNote": true,
+      "hasMultipleSenses": false,
+      "hasExamples": false,
+      "hasFootnotes": false,
+      "related": [
+        {
+          "slug": "govde",
+          "term": "Gövde"
+        },
+        {
+          "slug": "kol",
+          "term": "Kol"
+        },
+        {
+          "slug": "stres",
+          "term": "Stres"
+        },
+        {
+          "slug": "kontrast",
+          "term": "Kontrast"
+        }
       ]
     },
     {
